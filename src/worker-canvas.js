@@ -1,0 +1,1 @@
+typeof document>"u"&&typeof OffscreenCanvas<"u"&&(globalThis.document={createElement(e){if(String(e).toLowerCase()!=="canvas")throw new Error(`no <${e}> in a worker`);return new OffscreenCanvas(1,1)}});
