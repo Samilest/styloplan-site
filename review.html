@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-Jc/isErUVHsRyR9GIOytXHQlUplZJfqXpIAOX5PtyHA=' 'sha256-ghUEo3D8yzgROr/3uNO6qrO12kCmjOlBhrY22ZAJnRs=' 'sha256-fXMsWQMkL8zo3PYoBkQ5QqkKyN6MUv0qvjy0oO71eeo=' 'sha256-MEPLiSIvava+cWv5xIpQ8gNPJ2nJ6XPIOBN2v2Xilr4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<script>(function(){try{if(window.top===window.self||window.top.location.origin===location.origin)return}catch(e){}document.documentElement.style.setProperty("display","none","important");try{window.top.location.replace(location.href)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Review · StyloPlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;500&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Lato:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/ui.css?v=d6e592eb1c61">
+<script>try{var t=localStorage.getItem("pr-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+  
+  body { --page-max: 1600px; }
+
+  
+  #roomTableBody { overflow-x: auto; }
+  .roomtable { width: 100%; border-collapse: collapse; margin: 8px 0 10px; font-size: 13px; }
+  .roomtable th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: .04em;
+                  text-transform: uppercase; color: var(--ink-3); padding: 0 0 6px;
+                  border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .roomtable td { padding: 6px 0; border-bottom: 1px solid var(--line);
+                  vertical-align: top; }
+  .roomtable td + td, .roomtable th + th { padding-left: 10px; }
+  .roomtable td .dim { font-size: 12px; margin-top: 1px; }
+  .roomtable .num { text-align: right; white-space: nowrap; }
+  .roomtable .muted { color: var(--ink-3); }
+  .roomtable-sum { display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+                   font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+  
+  .roomtable-sum .num { white-space: nowrap; }
+  
+  main { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--s-5); padding: 8px 24px 32px;
+         align-items: start; }
+  
+  #toolColumn { position: sticky; top: calc(var(--s-8) + var(--s-2));
+                max-height: calc(100dvh - var(--s-8) - var(--s-5)); overflow-y: auto;
+                overscroll-behavior: contain; }
+  body.docked #toolColumn { max-height: calc(100dvh - var(--s-8) - var(--s-5) - 84px); }
+  #toolColumn > .panel + .panel { margin-top: var(--s-4); }
+  #toolColumn > .panel.intro-once[hidden] + .panel { margin-top: 0; }
+  .intro-once h3 { margin: 0 0 8px; font-size: 15px; }
+  .intro-once p { margin: 0 0 12px; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+  .finding-list { margin: .4em 0 0 1.1em; }
+  .finding-list li { margin: 0 0 .45em; }
+  .finding-list li.on { color: var(--ink); }
+  .show-room { background: none; border: 0; padding: 0 2px; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  @media (pointer: coarse) { .show-room { min-height: 44px; padding: 0 8px; } }
+  .steps-folded { display: none; width: 100%; align-items: center; justify-content: space-between; gap: var(--s-2);
+                  padding: 8px 0; background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; }
+  .steps-folded .sf-show { color: var(--accent); font-size: var(--t-12); font-weight: 600; }
+  #toolColumn.fixing #checkPanel > :not(#stepsFolded) { display: none !important; }
+  #toolColumn.fixing #stepsFolded { display: flex; }
+  
+  #toolPanel > .tool { margin: 0 0 var(--s-4); padding: 0; background: none; border-radius: 0; }
+  
+  #toolPanel > .more { margin-top: 0; border-top: 0; padding-top: 0; }
+  #toolPanel > .tool.open ~ .more { border-top: 1px solid var(--line); padding-top: var(--s-2); }
+  #toolPanel > .more > summary { display: grid; grid-template-columns: auto 1fr; align-items: baseline;
+    column-gap: var(--s-2); row-gap: var(--s-1); min-height: 44px; padding: var(--s-1) 0;
+    color: var(--ink); }
+  #toolPanel > .more > summary::before { margin: 0; color: var(--ink-2); }
+  #toolPanel > .more > summary .fold-title { font-size: var(--t-15); font-weight: 600;
+    letter-spacing: -0.005em; line-height: 1.3; }
+  #toolPanel > .more > summary .fold-title #fixSummary { font-size: var(--t-12); font-weight: 400; }
+  #toolPanel > .more > summary .fold-hint { grid-column: 2; font-size: var(--t-12); color: var(--ink-2); line-height: 1.4; }
+  #toolPanel > .more[open] > summary .fold-hint { display: none; }
+  #toolPanel > .more[open] > summary { margin-bottom: var(--s-2); }
+  
+  #stairHeading { gap: var(--s-1); }
+  
+  .stage { position: relative; overflow: hidden; width: 100%; height: 360px;
+           border: 1px solid var(--line); border-radius: var(--r-ctl);
+           background: #fff; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .stage > canvas { position: absolute; left: 0; top: 0; display: block; }
+  .stage.can-pan, .stage.can-pan > canvas { cursor: grab; }
+  .stage.panning, .stage.panning > canvas { cursor: grabbing; }
+  
+  .stage-tag { position: absolute; top: var(--s-2); z-index: 3; pointer-events: none;
+               padding: 0 var(--s-2); border-radius: var(--r-chip);
+               font-size: var(--t-12); font-weight: 600; line-height: 24px;
+               background: rgba(255,255,255,.92); color: #211e19;
+               box-shadow: 0 0 0 1px rgba(33,30,25,.16); }
+  .stage-tag--l { left: var(--s-2); }
+  .stage-tag--r { right: var(--s-2); }
+  .stage .sweep-handle { z-index: 2; }
+  
+  .stage > canvas#rings { z-index: 1; pointer-events: none; }
+  .sweep-handle.marks-shown .sweep-hint { display: none; }
+  
+  
+  .stage-bar { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+               gap: var(--s-2) var(--s-4); margin-bottom: var(--s-3); }
+  
+  .stage-pick { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-4); flex: 1 1 0; min-width: 0; }
+  
+  .stage-pick { min-width: min-content; }
+  .stage-pick > .segmented { flex: none; }
+  
+  .stage-pick, #reviewActions { min-height: 48px; }
+  .review-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); margin-left: auto; }
+  #reviewActions { display: flex; align-items: center; justify-content: flex-end; gap: var(--s-2); flex-wrap: wrap; }
+  .stage-bar .zoom { display: inline-flex; align-items: center; gap: var(--s-1); }
+  .stage-bar .zoom .btn { min-width: 32px; padding-inline: var(--s-2); }
+  
+  @media (pointer: coarse) { .stage-bar .zoom .btn { min-width: 44px; } }
+  .stage-foot { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-3);
+                margin-top: var(--s-2); }
+  .stage-foot .stage-note { flex: 1 1 24ch; min-width: 0; margin: 0; }
+  #labelInfo { margin: var(--s-3) 0 0; }
+  
+  .pinToggle { white-space: nowrap; margin: 0; }
+  
+  
+  
+  .steps { list-style: none; margin: 0; padding: 0; }
+  .step__head {
+    display: grid; grid-template-columns: 24px 1fr auto; column-gap: 8px; align-items: center;
+    width: 100%; min-height: 36px; padding: 8px 0; margin: 0;
+    background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+    font: inherit; text-align: left; color: var(--ink); cursor: pointer;
+  }
+  @media (pointer: coarse) { .step__head { min-height: 44px; } }
+  .step__head:disabled { cursor: default; color: var(--ink-3); }
+  .step__head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .step__mark {
+    width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    font-size: var(--t-11); border: 1px solid var(--line-strong); color: var(--ink-3);
+  }
+  .step__name { font-size: var(--t-13); font-weight: 600; }
+  .step__state { font-size: var(--t-12); color: var(--ink-2); }
+  
+  .step.is-done .step__mark { border-color: var(--ok); color: var(--ok); }
+  .step.is-done .step__state { color: var(--ok); }
+  .step.is-open .step__mark { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .step.is-open .step__head { border-bottom: 0; padding-bottom: 4px; }
+  .step.is-stuck .step__mark { border-color: var(--err); color: var(--err); }
+  .step.is-stuck .step__state { color: var(--err); }
+  
+  .step .step__state.step__state--ask { color: var(--paid-ink); background: var(--paid); border-radius: 999px; padding: 0 8px; font-weight: 600; }
+  
+  #doneCard { margin-top: 12px; }
+  #stepsBelow:not(:empty) { margin-top: 12px; border-top: 1px solid var(--line); }
+  .donemark { font-size: 15px; font-weight: 700; color: var(--ok); margin-bottom: 4px; }
+  #checklist { list-style: none; margin: 0; padding: 0 0 0 32px; }
+  #checklist li { padding: 0; border-bottom: 0; }
+  
+  #checklist .row { display: grid; grid-template-columns: 20px 1fr; column-gap: 8px; align-items: start; }
+  
+  #checklist .row { grid-template-columns: 1fr; }
+  #checklist .state { display: none; }
+  #checklist .label, #checklist li .actions { grid-column: 1; }
+  #checklist .state {
+    grid-column: 1; grid-row: 1;
+    font-size: 13px; line-height: 1.5;   
+    text-align: center; color: var(--ink-3);
+  }
+  
+  #checklist .label { grid-column: 2; grid-row: 1; font-size: 13px; line-height: 1.5; }
+  #checklist li .actions { grid-column: 2; grid-row: 2; display: flex; gap: 8px; flex-wrap: wrap; }
+  #checklist li .actions:not(:empty) { margin-top: 12px; }
+  
+  .stair-ways { display: grid; gap: 8px; margin-top: 12px; }
+  .stair-ways > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .stair-ways > div > span:first-child { min-width: 0; font-size: 12px; color: var(--ink-2); }
+  .stair-ways > div > span:last-child { display: flex; gap: 4px; flex: none; }
+  .stair-ways .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  
+  #checklist li.confirmed .state { color: var(--ok); }
+  #checklist .state.warn { color: var(--warn); }
+  #checklist .state.err  { color: var(--err); }
+  .tool { margin-top: 12px; padding: 16px; background: var(--paper); border-radius: var(--r-ctl); display: none; }
+  .tool.open { display: block; }
+  .tool h4 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .09em;
+             text-transform: uppercase; color: var(--accent); }
+  .tool label { display: block; font-size: 11.5px; margin: 12px 0 4px; color: var(--ink-2); }
+  
+  .crop {
+    display: block; width: 100%; height: auto; max-width: 100%;
+    border: 1px solid var(--line); border-radius: 6px; background: var(--paper);
+  }
+  
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pair > div { min-width: 0; }
+  .btnrow { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 12px 0 8px; }
+  .spec-grid label { font-size: 11.5px; color: var(--ink-2); display: block; margin-bottom: 4px; }
+  .spec-grid input { font-family: var(--mono); }
+  
+  .spec-level { display: flex; align-items: center; gap: 12px; }
+  
+  .spec-switches { display: grid; gap: 16px; margin: 24px 0 20px; }
+  .spec-level span { cursor: pointer; }
+  
+  .spec-homes { display: flex; align-items: center; gap: 12px; margin: 12px 0 0; }
+  .spec-homes label { font-size: 11.5px; color: var(--ink-2); }
+  .spec-homes select { width: auto; }
+  .spec-units-hint { margin: 8px 0 0; }
+  .spec-units-hint[hidden] { display: none; }
+  
+  .spec-prints { margin: 12px 0 0; font-size: 12px; color: var(--ink-2); }
+  .spec-prints b { font-family: var(--mono); font-weight: 600; color: var(--ink); letter-spacing: .02em; }
+  
+  .spec-level span { font-size: 13px; line-height: 1.45; }
+  
+  .gate { font-size: 12px; color: var(--ink-2); }
+  .gate.done { color: var(--ok); }
+  
+  .bounced { display: flex; align-items: flex-start; gap: var(--s-2);
+             margin-bottom: var(--s-3); padding: var(--s-3);
+             border: 1px solid var(--line); border-left: 3px solid var(--accent);
+             border-radius: var(--r-ctl); background: var(--surface);
+             font-size: var(--t-13); color: var(--ink-2); }
+  .bounced p { margin: 0; flex: 1; }
+  .bounced b { color: var(--ink); font-weight: 600; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  
+  
+  .more h4 { margin-top: 16px; }
+  
+  #labelName { text-transform: uppercase; }
+  .eq-group { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+              color: var(--ink-3); margin: 12px 0 4px; }
+  .eq-list { display: flex; flex-wrap: wrap; gap: 4px; }
+  .eq-list button { padding: 4px 8px; font-size: 11.5px; font-family: var(--mono); }
+  
+  .eq-list button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  
+  
+  
+  .trace-more { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
+  .stage-pick #attemptRow { margin: 0; gap: var(--s-1); }
+  #attemptRow .btn { color: var(--ink-2); }
+  #attemptRow .btn.on { color: var(--ink); border-color: var(--ink-3); background: var(--surface-2); }
+  
+  .render-info { contain: inline-size; min-width: 0; align-self: stretch; border: 1px solid var(--line);
+                 border-radius: var(--r-ctl); background: var(--surface-2); }
+  .render-info > summary { display: flex; align-items: center; gap: var(--s-2);
+                           padding: var(--s-1) var(--s-3); min-height: 32px; cursor: pointer;
+                           font-size: var(--t-12); color: var(--ink-2); list-style: none; }
+  .render-info > summary::-webkit-details-marker { display: none; }
+  .render-info > summary:hover { color: var(--ink); }
+  .render-info > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ri-icon { position: relative; flex: none; display: inline-grid; place-items: center;
+             width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor;
+             font: 700 10px/1 var(--sans); }
+  .ri-label { flex: 1; }
+  .ri-chev { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+             transform: translateY(-2px) rotate(45deg); transition: transform var(--d-micro) var(--ease); }
+  .render-info[open] .ri-chev { transform: translateY(1px) rotate(-135deg); }
+  .ri-body { padding: 0 var(--s-3) var(--s-2); font-size: var(--t-12); line-height: 1.5; color: var(--ink-2); }
+  .ri-body #retraceMsg { margin: var(--s-2) 0 0; color: var(--ink); }
+  @media (pointer: coarse) { .render-info > summary { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .ri-chev { transition: none; } }
+  .trace-more { align-self: stretch; align-items: stretch; }
+  @media (max-width: 900px) { .review-side { flex-basis: 100%; align-items: stretch; } .render-info { min-width: 0; } }
+  
+  @media (max-width: 600px) {
+    #reviewActions > #traceProgress { flex-basis: 100%; }
+    #reviewActions > .btn { flex: 1 1 0; }
+  }
+  #traceProgress { display: inline-flex; align-items: center; gap: 8px; }
+  #traceProgress[hidden] { display: none; }
+  #traceProgress .loadbar { width: 96px; }   
+  
+  
+  .toolzone { margin: var(--s-3) 0 var(--s-2); display: grid; gap: var(--s-2); }
+  .historyzone { display: grid; gap: 0; }
+  .toolzone .btnrow, .historyzone .btnrow { margin-top: 0; }
+  
+  
+  .toolgroups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .tg-label { font-size: 11px; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+  .tg-btns + .tg-label { margin-top: 8px; }
+  .tg-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toolcard { display: grid; gap: 8px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 4px;
+              background: color-mix(in oklab, var(--ink) 4%, transparent); }
+  .toolcard[hidden] { display: none; }
+  .tc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tc-head b { font-size: 14px; }
+  .tc-head button[hidden] { display: none; }
+  .toolcard .btnrow { margin-top: 0; }
+  .actionbar { padding-inline: max(var(--gutter), (100% - var(--page-max)) / 2);
+               padding-block: 0 var(--s-3); }
+  .replaced-note { padding-inline: max(var(--gutter), (100% - var(--page-max)) / 2);
+                   margin: 0 0 var(--s-3); color: var(--warn); }
+  .actionbar .actions { display: flex; align-items: center; gap: var(--s-3);
+                        flex-wrap: wrap; }
+  
+  .actionbar .gate { flex: 1 1 12ch; min-width: 0; }
+  
+  .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+          background: var(--chrome);
+          -webkit-backdrop-filter: blur(14px) saturate(1.5);
+          backdrop-filter: blur(14px) saturate(1.5);
+          border-top: 1px solid var(--line); }
+  
+  .dock-in { padding-block: var(--s-3);
+             padding-inline: max(var(--gutter), (100% - var(--page-max)) / 2);
+             display: flex; align-items: center; gap: 16px; }
+  .dock .actions { margin-left: auto; display: flex; align-items: center;
+                   gap: 12px; flex-wrap: wrap; }
+  
+  .dock { transform: translateY(0); transition: transform .22s cubic-bezier(.32,.72,0,1); }
+  .dock[data-leaving] { transform: translateY(100%); }
+  
+  body.docked main { padding-bottom: 84px; }
+  @media (prefers-reduced-transparency: reduce) {
+    .dock { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dock { transition: none; }
+  }
+  
+  @media (max-width: 1080px) {
+    main { padding: 8px 16px 32px; }
+  }
+  @media (max-width: 720px) {
+    main { grid-template-columns: 1fr; }
+    
+    
+    main > * { min-width: 0; }
+    .dock-in { padding: 12px 16px; }
+    .dock .gate { display: none; }   
+  }
+  
+  @media (max-width: 900px) {
+    .dock #statusLine { display: none; }
+    .dock #reviewActions { flex: 1 1 auto; margin-left: 0; flex-wrap: nowrap; }
+    .dock #reviewActions > .btn { flex: 1 1 0; min-width: 0; }
+  }
+  
+  @media (max-width: 900px) {
+    
+    #toolColumn { display: contents; }
+    #stagePanel { order: -2; }
+    #checkPanel { order: -1; }
+    #toolPanel { order: 0; }
+  }
+</style>
+<!-- modulepreload, written by tools/build-site.mjs -->
+<link rel="modulepreload" href="./src/ask.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/fit-cache.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/build-id.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/read-cache.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/glide.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/chrome.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/floor-context.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/store.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/palettes.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/house-style.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/versions.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/listing.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/artifacts.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth-ui.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/supabase-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/api-origin.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/google-signin.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/captcha.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/buy.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/packs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/events.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/state.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/dim-shape.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/room-schedule.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/doc-style.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/label-frame.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/plan-trim.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/ink.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sweep-fit.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/registration.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/equipment.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/aspect.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/anchors.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/direction-letters.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/stair-pair.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/stairs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/stair-chain.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/railing.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/eraser.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/retrace.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/api.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/l1-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-plan.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-l1.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sample-project.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sheet-part.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/credit-jobs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/inventory.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/inventory-kinds.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/place-match.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/openings.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/extrude.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/outline.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/window-read.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/rooms.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/geometry.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/calibrate.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/doors.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/door-symbols.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/fireplace.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/closets.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/fixtures.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/garage.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/level.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/spec-strip.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/compositor.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/formats.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/footer.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/patch.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/recolour.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/text-runs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/xmp.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/shorten.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/style-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/text-guard.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/baked-text.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/crosscheck.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/dim-source.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/note-shape.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/sign-off.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/source-compare-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/source-compare.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/stage-math.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/attempt-store.js?v=d6e592eb1c61" fetchpriority="low">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="app-header"></header>
+<script>/* THE HEADER AS IT WAS WHEN THE LAST PAGE WAS LEFT, in this page's first frame (keepHeader, src/chrome.js). */(function(){try{var h=document.querySelector("header.app-header"),s=JSON.parse(sessionStorage.getItem("pr.header")||"null");if(!h||!s||h.firstChild)return;var q=new URLSearchParams(location.search),f=location.pathname.split("/").pop()||"index.html";if(f==="index.html")f="projects.html";h.className=s.cls;h.innerHTML=s.html;if(s.floor!==(q.get("p")||"")+"/"+(q.get("f")||""))h.querySelectorAll(".crumbs,.pipeline").forEach(function(n){n.remove()});h.querySelectorAll(".pipeline a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href");a.removeAttribute("data-href")});h.querySelectorAll(".pipeline a[href],.libnav a").forEach(function(a){if((a.getAttribute("href")||"").split("?")[0]===f)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});var o=s.mark,n=o&&h.querySelector("."+o.bar+" a[aria-current]");if(n&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var b=h.getBoundingClientRect(),r=n.getBoundingClientRect();if(r.width&&Math.abs(r.left-b.left-o.x)>2){var m=document.createElement("i");m.className="nav-slide";m.setAttribute("aria-hidden","true");var E=Math.max(o.w,r.width)*1.25;m.style.cssText="top:"+(r.bottom-2)+"px;width:"+E+"px;transform:translateX("+(b.left+o.x)+"px) scaleX("+o.w/E+")";document.body.appendChild(m);h.classList.add("slide-"+o.bar);m.getBoundingClientRect();var L=r.left,X=r.width,s0=performance.now(),k=s0;m.style.transform="translateX("+L+"px) scaleX("+X/E+")";requestAnimationFrame(function step(){var t=h.querySelector("."+o.bar+" a[aria-current]"),q=t&&t.getBoundingClientRect(),now=performance.now();if(q&&q.width&&(q.left!==L||q.width!==X)){L=q.left;X=q.width;if(X>E){E=X;m.style.width=E+"px"}m.style.transform="translateX("+L+"px) scaleX("+X/E+")";m.style.top=q.bottom-2+"px";k=now}if((now-k<350||!h.hasAttribute("data-drawn")||document.fonts&&document.fonts.status!=="loaded")&&now-s0<2500)requestAnimationFrame(step);else{m.remove();h.classList.remove("slide-"+o.bar)}})}}}catch(e){}})();</script>
+<div class="page-head">
+  <h1>Review &amp; verify</h1>
+  <span id="status" class="sub" role="status"></span>
+</div>
+
+<p id="replacedNote" class="subtle replaced-note" hidden></p>
+
+<div class="actionbar" id="actionRow">
+  <div class="actions" id="statusLine">
+    
+    <span id="gateNote" class="gate"></span>
+  </div>
+</div>
+
+<div class="dock" id="actionDock" hidden><div class="dock-in"></div></div>
+<main id="main" tabindex="-1">
+  
+  <div id="bouncedNote" class="bounced" hidden role="status"></div>
+  
+  <aside id="toolColumn">
+  
+  <section class="panel intro-once" id="reviewIntro" hidden>
+    <h3>This is our drawing of your plan</h3>
+    <p>We redrew your plan as a clean drawing, and the marketing image is made from it. So what is right here is right in the image. Check each room and size against your plan. Checking costs nothing, and neither do the tools that fix the drawing.</p>
+    <button type="button" class="btn btn--secondary btn--sm" id="reviewIntroOk">Got it</button>
+  </section>
+  <section class="panel" id="checkPanel" aria-label="Verification steps">
+    
+    
+    <button type="button" class="steps-folded" id="stepsFolded" aria-controls="checkPanel"></button>
+    <ol id="stepsAbove" class="steps" aria-label="Verification steps"></ol>
+    <ul id="checklist"></ul>
+
+    <div id="specCard" hidden>
+      <div class="subtle" id="specLead">Auto-counted suggestions. Only figures you confirm are printed.</div>
+    
+    <div class="spec-homes">
+      <label for="specUnitsN">Homes on this plan</label>
+      <select id="specUnitsN">
+        <option value="1">One home</option>
+        <option value="2">Two (duplex)</option>
+        <option value="3">Three (triplex)</option>
+        <option value="4">Four (fourplex)</option>
+        <option value="5">5 homes</option><option value="6">6 homes</option>
+        <option value="7">7 homes</option><option value="8">8 homes</option>
+        <option value="9">9 homes</option><option value="10">10 homes</option>
+        <option value="11">11 homes</option><option value="12">12 homes</option>
+      </select>
+    </div>
+    <div class="subtle spec-units-hint" id="specUnitsHint" hidden></div>
+    <div class="spec-grid">
+      <div><label for="specBeds" id="specBedsLabel">Bedrooms</label><input type="number" id="specBeds" min="0"></div>
+      
+      <div>
+        <label for="specBaths" id="specBathsLabel" title="A powder room counts as half a bathroom">Bathrooms</label>
+        <input type="number" id="specBaths" min="0" step="0.5"
+               title="Half steps are allowed. A powder room is 0.5">
+      </div>
+      
+      <div><label for="specSqft" id="specSqftLabel">Total sqft</label>
+        <input type="number" id="specSqft" min="0"></div>
+    </div>
+    <div class="subtle" id="sqftNote"></div>
+    
+    <div class="spec-prints" id="specPrints" aria-live="polite"></div>
+    
+    
+    <div class="spec-switches">
+    <div class="spec-level">
+      <button id="specSuite" class="switch" role="switch" aria-checked="false"
+              aria-labelledby="specSuiteLabel"></button>
+      <span id="specSuiteLabel">The home has a separate suite</span>
+    </div>
+    <div class="spec-level">
+      <button id="specBelow" class="switch" role="switch" aria-checked="false"
+              aria-labelledby="specBelowLabel"></button>
+      <span id="specBelowLabel">This floor is a basement (below ground)</span>
+    </div>
+    </div>
+
+    
+    <details id="roomTable" class="more">
+      <summary>Room dimensions and areas <span id="roomTableCount" class="subtle"></span></summary>
+      <div id="roomTableBody"></div>
+    </details>
+    <div class="btnrow"><button id="specConfirm" class="btn btn--secondary btn--sm">Confirm specs</button><span id="specState" class="subtle"></span></div>
+    </div>
+
+    <ol id="stepsBelow" class="steps" aria-label="Steps still to do"></ol>
+
+    <div id="doneCard" hidden>
+      <div class="donemark">All steps confirmed</div>
+      <div class="subtle">Your plan is ready to style. Open any step above to look at it again.</div>
+    </div>
+
+
+    
+    <div id="saveState" class="subtle" style="margin-top:12px"></div>
+  </section>
+  <section class="panel" id="toolPanel" aria-label="Fix the drawing">
+    
+    <div class="tool" id="labelTool">
+      <h4 id="labelToolHead">Label</h4>
+      <label id="labelNameLabel" for="labelName">Room name</label><input type="text" id="labelName" autocomplete="off">
+      <button class="btn btn--secondary btn--sm" id="labelShorten" hidden></button>
+      <div id="labelDimRow">
+        
+        
+        <div class="pair">
+          <div><label>On your plan</label><canvas id="srcCrop" class="crop"></canvas></div>
+          <div><label>On our drawing</label><canvas id="wfCrop" class="crop"></canvas></div>
+        </div>
+        <div class="subtle" id="srcCropNote" style="margin:4px 0 2px"></div>
+        <label for="labelDim">Dimensions, exactly as written on your plan</label>
+        <input type="text" id="labelDim" autocomplete="off" spellcheck="false" placeholder='e.g. 13&#39;-0" x 11&#39;-6"'>
+      </div>
+      <div class="btnrow">
+        
+        <button class="btn btn--secondary btn--sm" id="labelToEquip"></button>
+        <button class="btn btn--secondary btn--sm" id="labelDelete">Delete label</button>
+        <button class="btn btn--secondary btn--sm" id="labelClose">Done</button>
+      </div>
+    </div>
+
+    <div class="tool" id="stairTool">
+      <h4>Staircase</h4>
+      
+      <div id="stairPair" class="msg" style="margin:0 0 12px" hidden>
+        <div id="stairPairQ"></div>
+        <div class="btnrow" style="margin-top:8px">
+          <button class="btn btn--primary btn--sm" id="stairPairTwo">Two stairs, one up and one down</button>
+          <button class="btn btn--secondary btn--sm" id="stairPairOne">One stair</button>
+        </div>
+      </div>
+      
+      
+      <label id="stairPrinted-l">Direction arrow on the image</label>
+      <div class="btnrow" id="stairPrinted" role="group" aria-labelledby="stairPrinted-l" style="margin-top:0">
+        <button class="btn btn--secondary btn--sm" data-printed="0">Off</button>
+        <button class="btn btn--secondary btn--sm" data-printed="1">Print it</button>
+      </div>
+      <div class="subtle" id="stairPrintedWhy" style="margin-top:6px"></div>
+
+      
+      <div id="stairShapeRow">
+      <label id="stairLenLabel">Marker length</label>
+      <div class="btnrow" id="stairLen" style="margin-top:0">
+        <button class="btn btn--secondary btn--sm" data-len="short">Short</button>
+        <button class="btn btn--secondary btn--sm" data-len="medium">Medium</button>
+        <button class="btn btn--secondary btn--sm" data-len="long">Long</button>
+      </div>
+      </div>
+      
+      <label id="stairHeading-l">Which way the stair runs</label>
+      <div class="btnrow" id="stairHeading" role="group" aria-labelledby="stairHeading-l" style="margin-top:0">
+        <button class="btn btn--secondary btn--sm" data-heading="up" title="Straight, runs up the plan" aria-label="Straight, runs up the plan">↑</button>
+        <button class="btn btn--secondary btn--sm" data-heading="right" title="Straight, runs right" aria-label="Straight, runs right">→</button>
+        <button class="btn btn--secondary btn--sm" data-heading="down" title="Straight, runs down the plan" aria-label="Straight, runs down the plan">↓</button>
+        <button class="btn btn--secondary btn--sm" data-heading="left" title="Straight, runs left" aria-label="Straight, runs left">←</button>
+        <button class="btn btn--secondary btn--sm" data-turn="cw" title="Round, turns clockwise going up" aria-label="Round, turns clockwise going up">↻</button>
+        <button class="btn btn--secondary btn--sm" data-turn="ccw" title="Round, turns counterclockwise going up" aria-label="Round, turns counterclockwise going up">↺</button>
+      </div>
+      <div class="subtle" id="stairTurnWhy" style="margin-top:6px"></div>
+      
+      <label id="stairDir-l">Climbs</label>
+      <div class="btnrow" id="stairDir" role="group" aria-labelledby="stairDir-l" style="margin-top:0">
+        <button class="btn btn--secondary btn--sm" data-direction="up" title="Goes up to the floor above">UP</button>
+        <button class="btn btn--secondary btn--sm" data-direction="down" title="Goes down to the floor below">DN</button>
+      </div>
+      <div class="subtle warn" id="stairDirWhy" hidden style="margin-top:6px"></div>
+      <div class="btnrow">
+        <button class="btn btn--secondary btn--sm" id="stairClose">Done</button>
+      </div>
+      <div class="subtle" style="margin-top:8px">Drag the marker to reposition it.</div>
+      <div class="btnrow">
+        <button class="btn btn--secondary btn--sm" id="stairDelete">Delete</button>
+      </div>
+    </div>
+    
+    
+    <details class="more" id="fixTools">
+      <summary><span class="fold-title">Fix the drawing <span id="fixSummary"></span></span>
+        <span class="fold-hint">Remove what our drawing added, or add what it missed.</span></summary>
+    <div class="toolzone">
+    
+    
+    <div class="toolgroups">
+      <span class="tg-label" id="tgRemove">Remove</span>
+      <div class="tg-btns" role="group" aria-labelledby="tgRemove">
+        <button class="btn btn--secondary btn--sm" id="eraseMode">Erase</button>
+      </div>
+      <span class="tg-label" id="tgAdd">Add</span>
+      <div class="tg-btns" role="group" aria-labelledby="tgAdd">
+        
+        <button class="btn btn--secondary btn--sm" id="wallMode" title="Close a wall: put wall back over an opening">Wall</button>
+        
+        <button class="btn btn--secondary btn--sm" id="doorMode" title="Add a door">Door</button>
+        <button class="btn btn--secondary btn--sm" id="windowMode" title="Add a window">Window</button>
+        
+        <button class="btn btn--secondary btn--sm" id="detailMode" title="Copy a detail: a basin, a toilet, a tub drawn right">Detail</button>
+      </div>
+      
+      <span class="tg-label" id="tgLabel">Label</span>
+      <div class="tg-btns" role="group" aria-labelledby="tgLabel">
+        <button class="btn btn--secondary btn--sm" id="addLabelBtn" title="Add a room label">Room label</button>
+        <button class="btn btn--secondary btn--sm" id="addStairBtn" title="Add a staircase">Staircase</button>
+      </div>
+    </div>
+    
+    <div class="subtle" id="toolIdle"></div>
+    
+    <div class="toolcard" id="toolCard" hidden>
+      <div class="tc-head"><b id="toolName"></b><button type="button" class="btn btn--primary btn--sm" id="toolDone">Done</button></div>
+      <div class="subtle" id="eraseNote"></div>
+      
+      
+      <div id="copyRow" class="btnrow" style="align-items:center; gap:8px" hidden>
+        <button class="btn btn--secondary btn--sm" id="copyTurn" title="A quarter turn clockwise" hidden>Turn ↻</button>
+        <button class="btn btn--secondary btn--sm" id="copyFlipX" title="Hinge at the other end">Flip ↔</button>
+        <button class="btn btn--secondary btn--sm" id="copyFlipY" title="Open into the other room">Flip ↕</button>
+        
+        <span class="subtle" style="margin-left:4px" id="copyNudgeLabel">Nudge</span>
+        <button class="btn btn--secondary btn--sm" id="copyLess" title="Move 1 pixel back along the wall (or use the arrow keys)" aria-label="Move one pixel back along the wall">‹</button>
+        <button class="btn btn--secondary btn--sm" id="copyMore" title="Move 1 pixel on along the wall (or use the arrow keys)" aria-label="Move one pixel on along the wall">›</button>
+      </div>
+      
+      <div id="swingRow" hidden>
+        
+        <div class="segmented" role="radiogroup" aria-label="Kind of door" id="leafPicks" style="margin:0 0 8px; width:max-content">
+          <button type="button" role="radio" aria-checked="true" data-leaf="swing">Hinged</button>
+          <button type="button" role="radio" aria-checked="false" data-leaf="bifold">Bifold</button>
+        </div>
+        <label for="swingPicks" style="display:block; margin:0 0 4px">Which way the door opens</label>
+        <div class="btnrow" id="swingPicks" style="margin-top:0"></div>
+      </div>
+      
+      <div id="drawInstead" hidden>
+        <button type="button" class="link" id="copyMode">Or copy one that is drawn right on the plan</button>
+      </div>
+    </div>
+    </div>
+
+    <div class="historyzone">
+    
+    <div class="btnrow" style="margin-top:8px; align-items:center; gap:8px">
+      <button class="btn btn--secondary btn--sm" id="eraseUndo" hidden>Undo</button>
+      <button class="btn btn--secondary btn--sm" id="eraseClear" hidden>Restore all</button>
+      
+      <span class="subtle" id="eraseCount"></span>
+    </div>
+    <div class="msg warn" id="eraseGuard" style="margin-top:8px" hidden></div>
+
+    
+    <div class="subtle" id="styleNote" style="margin-top:8px" hidden></div>
+    </div>
+
+    
+    <details class="more" id="equipMore" style="margin-top:12px">
+      <summary>Advanced: equipment codes (WH, A/C, F/S…)</summary>
+      <div id="equipPicker"></div>
+      <div class="subtle" style="margin-top:8px">A code marks a fitting rather than a space: a water heater, a furnace, a stacked washer. It is annotation, so it never counts as a room.</div>
+    </details>
+    </details>
+
+  </section>
+  </aside>
+  <section class="panel" id="stagePanel" aria-label="Your plan and our drawing">
+    
+    
+    <div class="stage-bar">
+      <div class="stage-pick">
+      <div class="segmented" role="tablist" id="viewWhich" aria-label="What the stage shows">
+        <button type="button" role="tab" aria-selected="false" data-view="src">Your plan</button>
+        <button type="button" role="tab" aria-selected="true" data-view="cmp" id="viewCmp">Compare</button>
+        <button type="button" role="tab" aria-selected="false" data-view="wf">Our drawing</button>
+      </div>
+      
+      <label class="check pinToggle"><input type="checkbox" id="showPins" checked> Room numbers</label>
+      
+      <span class="zoom" role="group" aria-label="Zoom">
+        <button type="button" class="btn btn--secondary btn--sm" id="zoomOut" aria-label="Zoom out">&minus;</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="zoomFit">Fit</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="zoomIn" aria-label="Zoom in">+</button>
+      </span>
+      
+      <div class="btnrow" id="attemptRow" role="group" aria-label="Which drawing" hidden></div>
+      </div>
+      
+      <div class="review-side" id="reviewSide">
+        <div class="actions" id="reviewActions">
+        
+        <span id="traceProgress" hidden>
+          <span class="loadbar"></span>
+          <span id="traceElapsed" class="subtle"></span>
+        </span>
+        <button class="btn btn--secondary" id="retraceBtn">Redraw it</button>
+        <button id="confirmBtn" class="btn btn--primary" disabled>Confirm &amp; style</button>
+            </div>
+      
+      <div class="trace-more" id="traceMore">
+        <details class="render-info" id="traceInfo">
+          <summary>
+            <span class="ri-icon" aria-hidden="true">i</span>
+            <span class="ri-label" id="traceInfoLabel">About redrawing</span>
+            <span class="ri-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="ri-body"><div id="retraceNote"></div><p id="retraceMsg" hidden></p></div>
+        </details>
+      </div>
+          </div>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="edit"></canvas>
+      <canvas id="xray"></canvas>
+      <canvas id="rings" aria-hidden="true"></canvas>
+      <span class="stage-tag stage-tag--l" id="tagSrc" hidden>Your plan</span>
+      <span class="stage-tag stage-tag--r" id="tagWf" hidden>Our drawing</span>
+      
+      <div id="sweepHandle" class="sweep-handle" hidden role="slider" tabindex="0"
+           aria-label="Sweep across to compare your plan with our drawing"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+        <span class="sweep-grip" aria-hidden="true">‹›</span>
+        <span class="sweep-hint" aria-hidden="true">Drag to compare</span>
+      </div>
+    </div>
+    
+    <div class="stage-foot">
+      <div class="subtle stage-note" id="stageNote"></div>
+      
+      <button type="button" class="btn btn--info" id="labelInfoBtn"
+              aria-expanded="false" aria-controls="labelInfo">
+        <span aria-hidden="true">?</span>
+        <span class="btn--info-label">What are these labels for</span>
+        <span class="btn--info-chev" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <div class="infonote" id="labelInfo" hidden>
+      <p><b>The gold chips are your labels. The names underneath them are from the
+      tracing and will not appear on the final image.</b></p>
+      <p>Text is added to the render afterwards, from what you confirm here. So a
+      chip may sit over a name that already looks right, and moving a chip moves
+      the text on the render.</p>
+      <p>Type over a wrong name. Drag a chip that is in the wrong room. Studio uses
+      the same positions if you want to fine-tune them later.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<script type="module">{const e="pr.reviewIntroSeen";let t=!1;try{t=localStorage.getItem(e)==="1"}catch{}const n=document.getElementById("reviewIntro");n&&!t&&(n.hidden=!1,document.getElementById("reviewIntroOk").onclick=()=>{n.hidden=!0;try{localStorage.setItem(e,"1")}catch{}})}import{askConfirm as rn}from"./src/ask.js?v=d6e592eb1c61";import{cachedFit as pt}from"./src/fit-cache.js?v=d6e592eb1c61";import{glide as vo,arrive as So,afterPaint as Co}from"./src/glide.js?v=d6e592eb1c61";const We=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]);import{renderChrome as $o,refreshSteps as Eo}from"./src/chrome.js?v=d6e592eb1c61";import{track as Io}from"./src/events.js?v=d6e592eb1c61";import{floorHref as gt}from"./src/floor-context.js?v=d6e592eb1c61";import{signOffName as ln}from"./src/auth.js?v=d6e592eb1c61";import*as u from"./src/review/state.js?v=d6e592eb1c61";import*as ie from"./src/store.js?v=d6e592eb1c61";import{register as cn}from"./src/review/registration.js?v=d6e592eb1c61";import{frameForModel as Lo}from"./src/aspect.js?v=d6e592eb1c61";import{snapLabelsToWireframe as dn,resnapSeeds as Mo}from"./src/review/anchors.js?v=d6e592eb1c61";import{findPair as Po,asFlight as un}from"./src/review/stair-pair.js?v=d6e592eb1c61";import{breakLine as fn}from"./src/model3d/stairs.js?v=d6e592eb1c61";import{applyDabs as Ve,erasedFraction as To,eraseLeftovers as Ao,erasesFingerprint as hn,rect as wt,isEmptyRect as bt,wallStyleAt as mn,snapToWall as No,wallSource as Do,diagonalWallFill as Bo,sourceOpening as Wo,targetWall as Ro,cloneMark as jo,detailMark as Fo,pickSymbolAt as Ho,plateWallThickness as qo,PAPER as me,WALL as re}from"./src/review/eraser.js?v=d6e592eb1c61";import{retrace as Oo,addAttempt as Uo,attemptsNote as zo,MAX_ATTEMPTS as pn}from"./src/review/retrace.js?v=d6e592eb1c61";import{postAI as _o}from"./src/api.js?v=d6e592eb1c61";import{inventoryFlags as Yo,inventoryNote as Ko,tileGrid as gn,worthTiling as wn,mergeInventories as Xo,agreedSource as Go,disputedNote as Vo}from"./src/review/inventory.js?v=d6e592eb1c61";import{confirmByPlace as Jo}from"./src/review/place-match.js?v=d6e592eb1c61";import{medianWallThickness as Je}from"./src/model3d/openings.js?v=d6e592eb1c61";import{belowGrade as Qo}from"./src/model3d/level.js?v=d6e592eb1c61";import{isHouseProject as Zo,houseListing as es,figureOf as Qe,unitsOf as Wt}from"./src/listing.js?v=d6e592eb1c61";import{stripWords as ts}from"./src/spec-strip.js?v=d6e592eb1c61";import{layoutLabels as bn,spiralArrowClockwise as ns,wallGrid as os,turnsLabel as ss,spanAtLabel as as,LABEL_REF_WIDTH as is}from"./src/compositor.js?v=d6e592eb1c61";import{EQUIPMENT_GROUPS as rs,CUSTOM_EQUIPMENT as yt,CUSTOM_PLACEHOLDER as ls}from"./src/review/equipment.js?v=d6e592eb1c61";import{suggestShortName as cs}from"./src/review/shorten.js?v=d6e592eb1c61";import{applyHouseStyle as ds,collapseMerges as us}from"./src/house-style.js?v=d6e592eb1c61";import{scheduleRows as fs,scheduleTotals as hs}from"./src/room-schedule.js?v=d6e592eb1c61";const ms={short:.042,medium:.07,long:.105};import{bakedTextBoxes as yn,paintCover as ps}from"./src/style-client.js?v=d6e592eb1c61";import{crossCheckDimensions as gs,normalizeName as xn,normalizeDim as kn}from"./src/review/crosscheck.js?v=d6e592eb1c61";import{suspectDims as ws}from"./src/review/dim-shape.js?v=d6e592eb1c61";import{dimsNotUnderName as bs}from"./src/review/dim-source.js?v=d6e592eb1c61";import{textBoxes as ys}from"./src/review/text-guard.js?v=d6e592eb1c61";import{suspectNames as xt}from"./src/review/note-shape.js?v=d6e592eb1c61";import{sourceFingerprint as Rt}from"./src/versions.js?v=d6e592eb1c61";import{signOffRecord as xs,studioSnapshot as ks,createAutosave as vs}from"./src/review/sign-off.js?v=d6e592eb1c61";import{planContentBox as Ss}from"./src/plan-trim.js?v=d6e592eb1c61";import{sweepFit as Cs}from"./src/sweep-fit.js?v=d6e592eb1c61";import{comparePlan as vn}from"./src/review/source-compare-client.js?v=d6e592eb1c61";import{placesNote as $s,placeWords as Es,unsettled as Is}from"./src/review/source-compare.js?v=d6e592eb1c61";import{OVERLAY_MIN as Ls,sourceRect as Sn,sourceBoxInWire as Ms,boxRect as jt,union as Ps,stageHeight as Ts,clampView as As,fitView as kt,zoomAt as Cn,panBy as $n,placeRect as Ns,backingScale as En}from"./src/review/stage-math.js?v=d6e592eb1c61";import{runL1 as In}from"./src/l1-client.js?v=d6e592eb1c61";import{getArtifact as $e,getArtifactUrl as Ft,putArtifact as vt,moveScope as Ds,scopeFor as Bs,DRAFT as Ws,STYLED_KINDS as Rs}from"./src/artifacts.js?v=d6e592eb1c61";import{loadAttempts as js,saveAttempts as Fs}from"./src/review/attempt-store.js?v=d6e592eb1c61";const a=e=>document.getElementById(e),St=e=>new Promise((t,n)=>{const s=new Image;s.onload=()=>t(s),s.onerror=n,s.src=e});function Ln(e){const t=document.getElementById("status");t&&(t.textContent="This plan could not be opened. Try uploading it again."),console.error("Review boot failed:",e)}addEventListener("error",e=>Ln(e.error||e.message)),addEventListener("unhandledrejection",e=>Ln(e.reason));let H,S,Ze,le,Ct=!1;const{ctx:X}=await $o();try{const e=sessionStorage.getItem("bounced");if(e){sessionStorage.removeItem("bounced");const t=JSON.parse(e),n=document.getElementById("bouncedNote");n&&t?.message&&(!t.floor||t.floor===X?.floor?.id)&&(n.innerHTML=`<p><b>Studio is not open yet.</b> ${t.message}</p>`,n.hidden=!1)}}catch{}const M=X?{projectId:X.project.id,floorId:X.floor.id}:null;let G=X?X.scope:Ws,te={beginPan(){},notes(){},toDrawing(){},compare(){},refit(){},follow(){},editable(){}},Ht=null,Te=[],et=[],Re=-1,Mn=!1;async function Hs(){const e=X?.floor?.verified?.artifactScope||G;for(const t of Rs)if(await $e(e,t)){Mn=!0;break}Qt(),te.notes()}const Pn=sessionStorage.getItem("l1result");let R;const[Tn,An]=await Promise.all([Ft(G,"source"),Ft(G,"wireframe")]);if(Tn&&An){if(R=Pn?JSON.parse(Pn):null,!R||R.scope&&R.scope!==G){const e=await $e(G,"extraction"),t=X?.floor?.verified;if(e)R=JSON.parse(await e.text());else if(t?.extraction)R={scope:G,extraction:t.extraction,readBack:null,mock:!1};else{if(M)throw location.replace(gt("extract.html",M.projectId,M.floorId)),new Error("redirecting to upload");R=await In(null,"mock",()=>{}),Ct=!0}}R.sourceUrl=Tn,R.wireframeUrl=An}else{if(X)throw location.replace(gt("extract.html",M.projectId,M.floorId)),new Error("redirecting to upload");R=await In(null,"mock",()=>{}),Ct=!0,await vt(G,"source",R.sourceUrl),await vt(G,"wireframe",R.wireframeUrl)}H=await St(R.sourceUrl),S=await St(R.wireframeUrl);const $t=dn(R.extraction.spaces.map(e=>({name:e.name,dim:e.dim,x:e.anchor.x,y:e.anchor.y})),S);R.extraction.spaces=R.extraction.spaces.map((e,t)=>({...e,anchor:{x:$t.labels[t].x,y:$t.labels[t].y,model:e.anchor.model||{x:e.anchor.x,y:e.anchor.y},fitWidth:$t.labels[t].fitWidth,fitBox:$t.labels[t].fitBox}}));const Ae=R.readBack?gs(R.extraction.spaces,R.readBack):null;u.createProject(R);const at=!!X?.floor?.verified?.labels?.length;{const e=ie.replacedSignOff(X?.floor);if(e){const t=e.at?` on ${new Date(e.at).toLocaleDateString(void 0,{day:"numeric",month:"short",year:"numeric"})}`:"";a("replacedNote").textContent=`This floor has a new plan. The one before it was confirmed${e.by?` by ${e.by}`:""}${t}, and that sign-off stays in the floor’s history. Check this plan and confirm it.`,a("replacedNote").hidden=!1}}at&&(u.restoreLabels(X.floor.verified.labels),Hs(),u.restoreConfirmed(X.floor.verified)),X?.floor?.verified?.erases?.length&&u.restoreErases(X.floor.verified.erases);const Ee=!at&&M?ie.getReviewDraft(M.projectId,M.floorId):null;Ee&&(Ee.labels?.length&&u.restoreLabels(Ee.labels),u.restoreDraft(Ee),Ee.erases?.length&&u.restoreErases(Ee.erases));const je=Zo(X?.project);if(je){const e=u.getProject().specs;if(!(Ee&&!e.confirmed&&e.house)){const t=es(X.project);u.setSpecs(t?{beds:t.beds??null,baths:t.baths??null,sqft:t.sqft??null,suite:t.suite===!0,units:Wt(t)>1?Wt(t):null,confirmed:!0,house:!0}:{beds:null,baths:null,sqft:null,suite:null,units:null,confirmed:!1,house:!0})}}function qs(){if(at||Ee)return;const e=ie.houseStyleOf(ie.kitOf(X?.project)),t=u.getProject().labels.map(d=>({...d})),n=ds(t,e),{labels:s,collapsed:i}=us(n.labels,e);if(!(n.renamed+n.hidden+i))return;u.restoreLabels(s);const c=[];n.renamed&&c.push(`${n.renamed} renamed`),n.hidden&&c.push(`${n.hidden} unlabelled`),i&&c.push(`${i} merged`);const l=a("styleNote");l.hidden=!1,l.innerHTML=`Your house style changed ${c.join(", ")}. `;const o=document.createElement("button");o.className="btn btn--secondary btn--sm",o.textContent="Use the plan’s own wording",o.onclick=()=>{u.restoreLabels(t),l.hidden=!0,K(null)},l.append(o)}function Nn(e=u.getProject()){const t=e.labels.filter(u.isRoom),n=t.filter(i=>i.name).length,s=t.length-n;a("status").textContent=`${Ct||R.mock?"Sample plan · ":""}`+(t.length?`${t.length} space${t.length===1?"":"s"}, `+(s?`${s} unnamed`:t.length===1?"named":"all named"):"No spaces found yet")}Nn(),Ze=(await pt("register",[H,S],()=>cn(H,S))).value;const Dn=await St(Lo(H).canvas.toDataURL("image/png"));le=(await pt("register",[Dn,S],()=>cn(Dn,S))).value;let ce=null;async function Bn(){try{const e=(await pt("sweepFit:score",[S,H],()=>Cs(S,H,{score:!0}))).value,t=e.by==="registered"?e.fit:e.box;ce=Number.isFinite(t)&&t>=Ls?{T:e.T,score:t}:null}catch{ce=null}}await Bn();let qt=[];try{qt=bs(u.getProject().labels,ys(H,{floorBySheet:!0}),Ze?.transform)}catch{qt=[]}const pe=a("xray"),Fe=900;let He=0,qe=1,Wn=null,it=null;function Rn(e,t,n,s,i){if(Wn!==H)try{Wn=H,it=null;const r=(getComputedStyle(document.documentElement).getPropertyValue("--sheet-paper").trim().match(/[0-9a-f]{2}/gi)||[]).map(h=>parseInt(h,16)),c=document.createElement("canvas");c.width=200,c.height=Math.max(1,Math.round(H.naturalHeight*(200/H.naturalWidth)));const l=c.getContext("2d",{willReadFrequently:!0});l.drawImage(H,0,0,c.width,c.height);const o=l.getImageData(0,0,c.width,c.height).data,d=new Map;for(let h=0;h<o.length;h+=4){if(o[h+3]<200||o[h]+o[h+1]+o[h+2]<540)continue;const y=o[h]>>2<<12|o[h+1]>>2<<6|o[h+2]>>2;d.set(y,(d.get(y)||0)+1)}const f=[...d.entries()].sort((h,y)=>y[1]-h[1])[0];if(r.length===3&&f){const h=[(f[0]>>12)*4+2,(f[0]>>6&63)*4+2,(f[0]&63)*4+2],y=r.map((b,k)=>Math.min(255,Math.round(255*b/Math.max(1,h[k]))));y.some(b=>b<254)&&(it=`rgb(${y.join(",")})`)}}catch{it=null}it&&(e.save(),e.globalCompositeOperation="multiply",e.fillStyle=it,e.fillRect(t,n,s,i),e.restore())}function Et(){He=Math.round(H.naturalHeight*(Fe/H.naturalWidth));const e=Math.round(Fe*qe),t=Math.round(He*qe);(pe.width!==e||pe.height!==t)&&(pe.width=e,pe.height=t);const n=pe.getContext("2d");n.setTransform(qe,0,0,qe,0,0),n.imageSmoothingQuality="high",n.drawImage(H,0,0,Fe,He),Rn(n,0,0,Fe,He),a("showPins")?.checked&&Os(n,Fe,He)}function Os(e,t=Fe,n=He,s=1,i=0,r=0){const c=u.getProject().labels.filter(o=>o.name),l=ce?.T||Ze.transform;c.forEach((o,d)=>{const f=l?l.dx+o.x*l.sx:o.x,h=l?l.dy+o.y*l.sy:o.y,y=i+f*t*s,b=r+h*n*s;if(!isFinite(y)||!isFinite(b))return;const k=12,v=3,$=o.fitBox&&l?o.fitBox.h*l.sy*n*s/2:0,j=$?$+k+v:0,B=b-j<k?b+j:b-j;e.beginPath(),e.arc(y,B,k,0,Math.PI*2),e.fillStyle="rgba(255,255,255,0.85)",e.fill(),e.fillStyle="#D1B678",e.fill(),e.lineWidth=2,e.strokeStyle="#211E19",e.stroke(),e.fillStyle="#211E19",e.font="600 13px Inter, system-ui, sans-serif",e.textAlign="center",e.textBaseline="middle",e.fillText(String(d+1),y,B+.5)}),e.textAlign="start",e.textBaseline="alphabetic"}u.setGeometry({ok:le.ok,aspectDev:le.aspectDev??0,deviation:le.deviation??0});{const e=X?.floor?.verified?.registration,t=(s,i)=>typeof s=="number"&&typeof i=="number"&&Math.abs(s-i)<1e-9;at&&!le.ok&&e?.acknowledgedAt&&t(e.deviation,le.deviation??0)&&t(e.aspectDev,le.aspectDev??0)&&u.acknowledgeGeometry(e.acknowledgedAt);const n=Ee?.geometry;!at&&!le.ok&&n?.acknowledgedAt&&t(n.deviation,le.deviation??0)&&t(n.aspectDev,le.aspectDev??0)&&u.acknowledgeGeometry(n.acknowledgedAt)}a("showPins").onchange=()=>{Et(),te.notes()},Et();const T=a("edit"),m=T.getContext("2d");let I=null,Q=null,tt=[];const L=900;let A=0,xe=1;const Us={get width(){return L},get height(){return A},getContext:()=>m};function zs(e){const t=L/(S?.naturalWidth||L);return bn(e.labels||[],{scale:t,planW:L,measure:(n,s,i)=>{m.save(),m.font=`${i} ${s}px Inter`;const r=m.measureText(n).width;return m.restore(),r},textOf:n=>n.name||""})}function _s(e){const t=(c,l,o)=>{m.save(),m.font=`${o} ${l}px Inter`;const d=m.measureText(c).width;return m.restore(),d},n=bn(e.labels||[],{scale:L/is,planW:L,measure:t}),s=os(S),i={x:0,y:0,w:L,h:A},r=new Set;for(const c of e.labels||[]){if(!c.name||c.kind==="equipment"||c.hidden)continue;const l=n.get(c.id);if(!l?.lines?.length)continue;const o=l.size,d=o*.95,f=o*.7,h=Math.max(...l.lines.map(k=>t(k,o,600))),y=c.dim?t(c.dimDisplay||c.dim,f,400):0,b=(l.lines.length-1)*d+o+(c.dim?o*.85:0);ss(c,{textW:Math.max(h,y),blockH:b,size:o,span:as(s,c,i,b)})&&r.add(c.id)}return r}let It=null,Lt=[],Ot=null;const jn=e=>`${De}|${hn(e.erases||[])}|${(e.labels||[]).length}`;function Fn(e){const t=document.createElement("canvas");t.width=S.naturalWidth,t.height=S.naturalHeight;const n=t.getContext("2d");return n.drawImage(S,0,0),Ve(n,t.width,t.height,e.erases||[]),t}function Ys(e){const t=jn(e);return t===It||(Lt=yn(Fn(e),e.labels||[]).letters,It=t),Lt}async function Ks(e){const t=jn(e);if(t===It||!S)return;const n=e.labels||[],s=Fn(e),{value:i}=await pt("bakedText:"+JSON.stringify(n),[s],()=>yn(s,n));Lt=i.letters,It=t}function N(){A=Math.round(S.naturalHeight*(L/S.naturalWidth));const e=Math.round(L*xe),t=Math.round(A*xe);(T.width!==e||T.height!==t)&&(T.width=e,T.height=t),m.setTransform(xe,0,0,xe,0,0),m.imageSmoothingQuality="high",m.clearRect(0,0,L,A),m.drawImage(S,0,0,L,A),tt=[];const n=u.getProject();Ve(m,L,A,n.erases||[]);const s=a("rings");(s.width!==T.width||s.height!==T.height)&&(s.width=T.width,s.height=T.height);const i=s.getContext("2d");i.setTransform(1,0,0,1,0,0),i.clearRect(0,0,s.width,s.height),i.setTransform(xe,0,0,xe,0,0),i.lineWidth=1.5,i.strokeStyle="#c0392b";const r=Yt();for(const o of r)i.beginPath(),i.arc((o.x0+o.x1)/2*L,(o.y0+o.y1)/2*A,Math.max(9,(o.x1-o.x0+o.y1-o.y0)/2*L),0,2*Math.PI),i.stroke();if(a("sweepHandle").classList.toggle("marks-shown",r.length>0),dt&&g?.stage==="pick"&&!O){const o=dt;m.save(),m.lineWidth=1,m.setLineDash([3,3]),m.strokeStyle="rgba(33,30,25,.6)",m.strokeRect(o.x0*L,o.y0*A,(o.x1-o.x0)*L,(o.y1-o.y0)*A),m.restore()}if(O?.to&&w===J){const o=wt(O.from,O.to,re),d=o.x0*L,f=o.y0*A,h=(o.x1-o.x0)*L,y=(o.y1-o.y0)*A;m.save(),m.lineWidth=1,m.setLineDash([4,4]),m.strokeStyle="#ffffff",m.strokeRect(d,f,h,y),m.lineDashOffset=4,m.strokeStyle="#211E19",m.strokeRect(d,f,h,y),m.restore()}else if(O?.to){let o=wt(O.from,O.to,w===me?me:re);if(w===re&&!bt(o)&&(o=Un(o)),w===ne||w===Z){const{m:d,w:f,h}=ze();o={...Ut(o),style:w},w===Z&&(o.swing=rt,lt==="bifold"&&(o.leaf="bifold")),o.lw=Math.max(8e-4,(Je(d,f,h)||2)*.5/f)}Ve(m,L,A,[o]),m.save(),m.strokeStyle="#3b6ea5",m.lineWidth=1,o.poly?(m.beginPath(),o.poly.forEach(([d,f],h)=>h?m.lineTo(d*L,f*A):m.moveTo(d*L,f*A)),m.closePath(),m.stroke()):m.strokeRect(o.x0*L,o.y0*A,(o.x1-o.x0)*L,(o.y1-o.y0)*A),m.restore()}if(g?.stage==="place"){g.mark&&Ve(m,L,A,[g.mark]),m.save(),m.strokeStyle="#3b6ea5",m.lineWidth=1,m.setLineDash([4,3]);const o=g.box;if(m.strokeRect(o.x0*L,o.y0*A,(o.x1-o.x0)*L,(o.y1-o.y0)*A),m.restore(),g.mark){const d=g.mark;m.save(),m.strokeStyle="#3b6ea5",m.lineWidth=1,m.strokeRect(d.x0*L,d.y0*A,(d.x1-d.x0)*L,(d.y1-d.y0)*A),m.restore()}}m.textAlign="center",ps(Us,Ys(n));const c=zs(n),l=_s(n);for(const o of n.labels){const d=o.x*L,f=o.y*A,h=I?.kind==="label"&&I.id===o.id,y=o.hidden?`· ${o.name||"unlabeled"} · not printed`:o.name||"· unlabeled ·",b=o.kind==="equipment",k=c.get(o.id),v=o.name?Math.max(b?6:9,k?.size??12):12,$=Math.max(8,v*.55);m.font=`600 ${v}px Inter`;const j=o.name?k?.lines?.length?k.lines:[y]:[y],B=v*.95;let C=Math.max(...j.map(ve=>m.measureText(ve).width));o.dim&&!b&&(m.font=`400 ${$}px Inter`,C=Math.max(C,m.measureText(o.dim).width)),C+=b?10:16;const U=5,Y=f-(j.length-1)*B/2,W=Y+(j.length-1)*B;let F=Y-v*.78-U,P=W+(o.dim&&!b?v*.85+$*.3:v*.22)+U;!o.fitBox&&o.fitWidth&&!b&&(C=Math.max(C,o.fitWidth*L+16));const z=P-F,E=l.has(o.id),_=Math.max(E?C:z,18),ue=Math.max(E?z:C,34);m.save(),E&&(m.translate(d,f),m.rotate(-Math.PI/2),m.translate(-d,-f)),m.fillStyle=h?"#FBEDE4":"#F3EBD9",m.strokeStyle=h?"#c2571f":"#211E19",m.lineWidth=1.2,m.beginPath(),m.roundRect(d-C/2,F,C,z,5),m.fill(),m.stroke(),m.fillStyle=h?"#c2571f":"#211E19",m.font=`600 ${v}px Inter`,j.forEach((ve,Ce)=>m.fillText(ve,d,Y+Ce*B)),o.dim&&!b&&(m.font=`400 ${$}px Inter`,m.fillText(o.dim,d,W+v*.85)),m.restore(),tt.push({kind:"label",id:o.id,rect:{x:d-ue/2,y:f-_/2,w:ue,h:_}})}if(Te.length){const o=a("rings").getContext("2d");o.save(),o.setTransform(xe,0,0,xe,0,0),o.lineWidth=2,o.strokeStyle="#2F6FED",o.fillStyle="rgba(47, 111, 237, 0.12)";for(const d of et)o.beginPath(),o.roundRect(d[0]*L-6,d[1]*A-6,(d[2]-d[0])*L+12,(d[3]-d[1])*A+12,6),o.fill(),o.stroke();if(!et.length)for(const d of tt){if(d.kind!=="label")continue;const f=n.labels.find(h=>h.id===d.id);!f||!Te.includes((f.name||"").trim().toUpperCase())||(o.beginPath(),o.roundRect(d.rect.x-5,d.rect.y-5,d.rect.w+10,d.rect.h+10,8),o.fill(),o.stroke())}o.restore()}n.staircases.forEach((o,d)=>{const f=o.position.x*L,h=o.position.y*A,y=I?.kind==="stair"&&I.id===o.id,b=o.printed!==!1;m.strokeStyle=m.fillStyle=y?"#c2571f":"#211E19",m.globalAlpha=b?1:.35,m.setLineDash(b?[]:[5,4]),m.lineWidth=2.5;const k=A*ms[o.length??"medium"],[v,$]=u.headingVector(o.heading??(o.direction==="up"?"up":"down")),j=-$,B=v,C=o.kind==="spiral";if(C){const F=k*.8,P=ns(o),z=P?Math.PI*.75:Math.PI*.25,E=Math.PI*1.5*(P?1:-1);m.beginPath(),m.arc(f,h,F,z,z+E,!P),m.stroke();const _=z+E,ue=f+Math.cos(_)*F,ve=h+Math.sin(_)*F,Ce=-Math.sin(_)*(P?1:-1),Pe=Math.cos(_)*(P?1:-1);m.beginPath(),m.moveTo(ue-Ce*9-Pe*7,ve-Pe*9+Ce*7),m.lineTo(ue,ve),m.lineTo(ue-Ce*9+Pe*7,ve-Pe*9-Ce*7),m.stroke()}else{const F=f+v*k,P=h+$*k;m.beginPath(),m.moveTo(f-v*k,h-$*k),m.lineTo(F,P),m.stroke(),m.beginPath(),m.moveTo(F-v*9+j*7,P-$*9+B*7),m.lineTo(F,P),m.lineTo(F-v*9-j*7,P-$*9-B*7),m.stroke()}m.font="600 11px Inter",m.textAlign="center";const U=C?k*.8:Math.abs($)*k;m.fillText(b?ao(o.direction):"not printed",f,h+U+14),m.globalAlpha=1,m.setLineDash([]);const Y=(C?k*.8:Math.abs(v)*k)+18,W=U+18;tt.push({kind:"stair",id:o.id,rect:{x:f-Y,y:h-W,w:Y*2,h:W*2}})})}let w=null,Hn=0;const Mt=()=>Hn=Math.max(Hn,...(u.getProject()?.erases||[]).map(e=>e.s|0))+1,ne="window",Z="door",J="copy";let g=null,O=null,rt=0,lt="swing",oe=null;const Oe="detail",qn=e=>e===me||e===re||e===ne||e===Z||e===J&&g?.stage==="pick",Ue=()=>(u.getProject().erases||[]).slice(-1)[0]||null,Ut=e=>{const{m:t,w:n,h:s}=ze();return No(t,n,s,e,{thickness:Je(t,n,s)})};let ct=null;function Se(){if(ct)return ct;const e=S.naturalWidth,t=S.naturalHeight,n=document.createElement("canvas");n.width=e,n.height=t;const s=n.getContext("2d",{willReadFrequently:!0});s.drawImage(S,0,0);const i=s.getImageData(0,0,e,t).data,r=new Uint8Array(e*t),c=new Uint8Array(e*t);for(let l=0,o=0;l<i.length;l+=4,o++){const d=(i[l]+i[l+1]+i[l+2])/3;r[o]=d<128?1:0,c[o]=d<230?1:0}return ct={m:r,soft:c,w:e,h:t,T:0},ct}function On(e){const{m:t,w:n,h:s}=ze(),i=Se(),r=(Je(t,n,s)||2)*(i.w/n),c=Bo(i.m,i.w,i.h,e,{thickness:r});return c?{...e,...c,style:"wallshift"}:null}function Un(e){const{m:t,w:n,h:s}=ze(),i=mn(t,n,s,e),r=Math.max(8e-4,(Je(t,n,s)||2)*.5/n),c=Math.max(e.x1-e.x0,(e.y1-e.y0)*s/n)<1.5*Math.min(e.x1-e.x0,(e.y1-e.y0)*s/n);if(c){const o=On(e);if(o)return o}const l=Ut(e);if(l!==e){const o=Se(),d=Do(o.m,o.w,o.h,l);if(d){const f=d.horizontal?{x0:d.from,x1:d.to}:{y0:d.from,y1:d.to};return{...l,...f,style:"wallcopy",base:i,src:d.src,lw:r}}}if(!c){const o=On(e);if(o)return o}return{...e,style:i,lw:r}}function zn(){const{m:e,w:t,h:n}=ze();return(Je(e,t,n)||2)*(Se().w/t)}function _n(e,t,n,s,i,r,c,l){const o=Math.round(Math.min(i,r))+1,d=Math.round(Math.max(i,r))-1,f=b=>{for(let k=o;k<=d;k++){const v=s?b:k,$=s?k:b;if(v<0||$<0||v>=t||$>=n||e[$*t+v])return!1}return!0};if(c=Math.round(c),!f(c))return 0;let h=c,y=c;for(;y-c<l&&f(y+1);)y++;for(;c-h<l&&f(h-1);)h--;return y-h+1}function Yn(){const e=g;if(!e||e.stage!=="place"||!e.p)return;e.misfit=null;const t=Se();if(e.detail){const b=Fo(t.w,t.h,e.box,{x:e.p.x*t.w+e.nx,y:e.p.y*t.h+e.ny},{turn:e.turn,fx:e.fx,fy:e.fy}),k=($,j)=>Math.max(0,Math.min($.x1,j.x1)-Math.max($.x0,j.x0))*Math.max(0,Math.min($.y1,j.y1)-Math.max($.y0,j.y0)),v=!b.refused&&k(b,e.box)>.1*(e.box.x1-e.box.x0)*(e.box.y1-e.box.y0);e.refused=b.refused||(v?"onsource":null),e.mark=e.refused?null:b;return}const n={x:e.p.x*t.w,y:e.p.y*t.h},s=zn(),i=Math.max((e.box.x1-e.box.x0)*t.w,(e.box.y1-e.box.y0)*t.h),r=e.src.horizontal?t.h:t.w,c=Math.round(e.src.c1*r)-Math.round(e.src.c0*r),l=Ro(t.m,t.w,t.h,n,i,s,c);if(!l){e.mark=null,e.refused="nowall";return}l.horizontal?n.x+=e.nudge:n.y+=e.nudge;const o=jo(t.w,t.h,e.box,e.src,l,n,{fx:e.fx,fy:e.fy});e.refused=o.refused||null;const d=e.src.horizontal?t.h:t.w,f=e.src.horizontal?(e.box.x0+e.box.x1)/2*t.w:(e.box.y0+e.box.y1)/2*t.h,h=_n(t.m,t.w,t.h,e.src.horizontal,e.src.c0*d,e.src.c1*d,f,i),y=_n(t.m,t.w,t.h,l.horizontal,l.c0,l.c1,l.horizontal?n.x:n.y,i);e.misfit=h>0&&y>0&&Math.abs(h-y)>Math.max(3,.15*y)?h>y?"wider":"narrower":null,o.autoFlipped&&(e[o.autoFlipped]=!e[o.autoFlipped]),e.mark=o.refused?null:o}function Kn(e,t){const n=Se();return n.T||(n.T=qo(n.soft,n.w,n.h)),Ho(n.m,n.w,n.h,{x:e*n.w,y:t*n.h},{soft:n.soft,wallThickness:n.T})}function Xs(e){if(oe===Oe){e?g={stage:"place",detail:!0,box:e,turn:0,fx:!1,fy:!1,p:null,nx:0,ny:0,mark:null,refused:null}:g&&(g.failed=!0);return}const t=Se(),n=e&&Wo(t.m,t.w,t.h,e,zn(),t.soft);n?g={stage:"place",box:e,src:n,fx:!1,fy:!1,p:null,nudge:0,mark:null,refused:null}:g&&(g.failed=!0)}let dt=null,zt=!1;function Gs(e,t){zt||(zt=!0,requestAnimationFrame(()=>{if(zt=!1,g?.stage!=="pick"||O||oe===Oe){dt=null;return}dt=Kn(e,t),N()}))}const Xn={nowall:"Point at a wall: the copy goes into the wall nearest the pointer.",thickness:"This wall is drawn thicker or thinner than the one you copied from. Pick a door or window from a wall like this one, or draw one instead.",box:"Draw the box round the whole door or window.",onsource:"This is on top of the one you copied. Move the pointer to where the copy goes, then click."};let _t={key:null,boxes:[]};function Yt(){const e=u.getProject()?.erases||[];if(!e.length||!S)return[];const t=`${S.src}|${hn(e)}`;if(t!==_t.key){const{m:n,w:s,h:i}=Se();_t={key:t,boxes:Ao(n,s,i,e)}}return _t.boxes}let ut=null;function ze(){if(ut)return ut;const e=400,t=Math.max(1,Math.round(S.naturalHeight*e/S.naturalWidth)),n=document.createElement("canvas");n.width=e,n.height=t;const s=n.getContext("2d",{willReadFrequently:!0});s.drawImage(S,0,0,e,t);const i=s.getImageData(0,0,e,t).data,r=new Uint8Array(e*t);for(let c=0,l=0;c<i.length;c+=4,l++)r[l]=(i[c]+i[c+1]+i[c+2])/3<128?1:0;return ut={m:r,w:e,h:t},ut}function V(){const e=(u.getProject().erases||[]).length;a("eraseMode").classList.toggle("on",w===me),a("wallMode").classList.toggle("on",w===re),a("windowMode").classList.toggle("on",w===ne),a("doorMode").classList.toggle("on",w===Z);for(const[b,k]of[["eraseMode",me],["wallMode",re],["windowMode",ne],["doorMode",Z]])a(b).classList.toggle("active",w===k);a("doorMode").classList.toggle("active",w===Z||w===J&&oe===Z),a("windowMode").classList.toggle("active",w===ne||w===J&&oe===ne);const t=w===J&&oe===Oe;a("detailMode").classList.toggle("active",t),a("copyMode").textContent=w===J?"Draw one instead":"Or copy one that is drawn right on the plan",a("copyRow").hidden=g?.stage!=="place",a("copyTurn").hidden=!g?.detail,a("copyFlipX").title=g?.detail?"Mirror left to right":"Hinge at the other end",a("copyFlipY").title=g?.detail?"Mirror top to bottom":"Open into the other room";for(const b of["copyNudgeLabel","copyLess","copyMore"])a(b).hidden=!!g?.detail;const n=w===ne||w===Z;a("drawInstead").hidden=!(w===J&&!t||n),a("copyFlipX").classList.toggle("active",!!g?.fx),a("copyFlipY").classList.toggle("active",!!g?.fy),a("swingRow").hidden=w!==Z&&Ue()?.style!=="door",a("swingRow").hidden||Zs(),a("eraseUndo").hidden=!e,a("eraseClear").hidden=!e,a("eraseNote").textContent=w===me?"Drag a box over anything our drawing added that is not on your plan. It is erased when you let go.":w===re?"Drag a box over the opening, the way you would drag a selection.":w===ne?"Drag a box along the wall, from one side of the window to the other.":w===Z?"Pick which way it opens, then drag a box along the wall, across the doorway.":t&&g?.stage==="pick"?g.failed?"Drag a box round the whole thing you want to copy, with a little paper around it.":"Drag a box round a basin, a toilet, a tub or any other detail that is drawn right.":t?g.refused?Xn[g.refused]:g.placed?"Placed. Turn or flip it here, move it a pixel with the arrow keys, or click again for another copy.":"Click where it goes. It follows the pointer until you do. Only lines are added: erase first if something is in the way.":w===J&&g?.stage==="pick"?g.failed?"No door or window in a wall was found there. Click on the door or window itself, or drag a box round it, or draw one instead.":"Click a door or window that is drawn right. Or drag a box round one, with a little wall either side.":w===J?g.refused?Xn[g.refused]:g.misfit?`This copy is ${g.misfit} than the opening here, and a copy keeps its own width. Press Draw one instead: a drawn one takes the width you drag.`:g.placed?"Placed. Flip or nudge it here, or click another wall for another copy.":"Click the wall where it goes. It follows the pointer until you do.":"",io(),Tt(),T.style.cursor=w?"crosshair":"";const{m:s,w:i,h:r}=ze(),c=u.getProject().erases||[],l=To(s,i,r,c.filter(b=>b.c!==re)),o=l>0&&l<.005?"<1":Math.round(l*100);let d="";if(e){const b=c.filter($=>$.kind==="rect"&&$.c!==me),k=$=>b.filter($).length,v=[`${o}% of the drawing erased`];for(const[$,j,B]of[[k(C=>C.style!=="window"&&C.style!=="door"&&C.style!=="clone"&&C.style!=="detail"),"wall fill","wall fills"],[k(C=>C.style==="clone"),"copied door or window","copied doors or windows"],[k(C=>C.style==="detail"),"copied detail","copied details"],[k(C=>C.style==="window"),"window","windows"],[k(C=>C.style==="door"),"door","doors"]])$&&v.push(`${$} ${$>1?B:j}`);a("eraseCount").textContent=v.join(" · "),d=v.slice(1).join(" · ")}else a("eraseCount").textContent="";const f=l>.15,h=Yt();a("eraseGuard").hidden=!f&&!h.length,h.length&&!f&&(a("eraseGuard").textContent=`${h.length===1?"A small piece is":`${h.length} small pieces are`} left at the edge of your erases, ringed on the drawing. Erase it too: the render can turn a scrap like this into a wall or a door.`);const y=a("fixTools");a("fixSummary").textContent=d?`· ${d}`:"",a("fixSummary").className=f?"flag":"subtle",(w||e||f)&&(y.open=!0),f&&(a("eraseGuard").textContent=`About ${Math.round(l*100)}% of the drawing has been erased. That is a lot more than one door or closet. Check this is what you meant, or use Restore all.`)}a("labelInfoBtn").onclick=()=>{const e=a("labelInfo"),t=e.hidden;e.hidden=!t,a("labelInfoBtn").setAttribute("aria-expanded",String(t))},a("eraseMode").onclick=()=>{g=null,w=w===me?null:me,de(null),K(null),V(),N(),w&&te.toDrawing()},a("wallMode").onclick=()=>{g=null,w=w===re?null:re,de(null),K(null),V(),N(),w&&te.toDrawing()},a("windowMode").onclick=()=>{const e=w===ne||w===J&&oe===ne;g=null,oe=ne,w=e?null:ne,de(null),K(null),V(),N(),w&&te.toDrawing()};const Vs=["↖","↗","↘","↙"],Js=e=>e?[3,0,1,2]:[3,2,1,0],Qs=()=>{const e=Ue();return e?.style==="door"?e.x1-e.x0>=e.y1-e.y0:!0};function Zs(){const e=a("swingPicks"),t=Ue()?.style==="door",n=t?Ue().leaf==="bifold"?"bifold":"swing":lt;for(const r of a("leafPicks").children)r.setAttribute("aria-checked",String(r.dataset.leaf===n));const s=t?Ue().swing|0:rt,i=Js(Qs());if(!e.childElementCount)for(let r=0;r<4;r++){const c=document.createElement("button");c.className="btn btn--secondary btn--sm",c.onclick=()=>ta(Number(c.dataset.swing)),e.append(c)}[...e.children].forEach((r,c)=>{const l=i[c];r.dataset.swing=String(l),r.textContent=Vs[c],r.title=`Opens ${["up and left","up and right","down and right","down and left"][c]}`,r.classList.toggle("active",l===s)})}function ea(e){lt=e==="bifold"?"bifold":"swing",Ue()?.style==="door"&&u.updateLastErase({leaf:lt==="bifold"?"bifold":void 0}),V(),N()}for(const e of document.querySelectorAll("#leafPicks button"))e.onclick=()=>ea(e.dataset.leaf);function ta(e){rt=((e|0)%4+4)%4,Ue()?.style==="door"&&u.updateLastErase({swing:rt}),V(),N()}a("doorMode").onclick=()=>{const e=w===Z||w===J&&oe===Z;g=null,oe=Z,w=e?null:Z,de(null),K(null),V(),N(),w&&te.toDrawing()},a("detailMode").onclick=()=>{const e=w===J&&oe===Oe;oe=Oe,w=e?null:J,g=e?null:{stage:"pick"},de(null),K(null),V(),N(),w&&te.toDrawing()},a("copyMode").onclick=()=>{w!==J?(oe=w===ne?ne:Z,w=J,g={stage:"pick"}):(w=oe,g=null),de(null),K(null),V(),N(),te.toDrawing()};const na=()=>{const e=g,t=e?.placedRect;if(!e?.p)return!1;if(!e.placed||!t)return!0;const n=(t.x1-t.x0)/2,s=(t.y1-t.y0)/2;return e.p.x<t.x0-n||e.p.x>t.x1+n||e.p.y<t.y0-s||e.p.y>t.y1+s},Pt=()=>{const e=g;if(e?.placed&&e.placedAt){const t={p:e.p,nudge:e.nudge,nx:e.nx,ny:e.ny};Object.assign(e,e.placedAt),Yn(),e.mark&&(u.updateLastErase({...e.mark}),e.placedRect={x0:e.mark.x0,y0:e.mark.y0,x1:e.mark.x1,y1:e.mark.y1}),Object.assign(e,t)}e&&na()?Yn():e&&(e.mark=null,e.refused=null,e.misfit=null),V(),N()},Ne=e=>{!g||g.stage!=="place"||(e(g),Pt())};a("copyTurn").onclick=()=>Ne(e=>{e.turn=((e.turn|0)+1)%4}),a("copyFlipX").onclick=()=>Ne(e=>{e.fx=!e.fx}),a("copyFlipY").onclick=()=>Ne(e=>{e.fy=!e.fy});const nt=e=>e.placed&&e.placedAt?e.placedAt:e;a("copyLess").onclick=()=>Ne(e=>{nt(e).nudge-=1}),a("copyMore").onclick=()=>Ne(e=>{nt(e).nudge+=1});function oa(){if(!g?.mark)return;const e=g.mark;u.addErase([{...e,s:Mt()}]),g.placed=!0,g.placedAt={p:{...g.p},nudge:g.nudge,nx:g.nx,ny:g.ny},g.placedRect={x0:e.x0,y0:e.y0,x1:e.x1,y1:e.y1},g.mark=null,V(),N()}document.addEventListener("keydown",e=>{if(!(g?.stage!=="place"||!g.mark&&!g.placed)&&!e.target.closest?.("input, textarea")){if(g.detail){const t={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];t&&(Ne(n=>{nt(n).nx+=t[0],nt(n).ny+=t[1]}),e.preventDefault());return}(e.key==="ArrowLeft"||e.key==="ArrowUp")&&(Ne(t=>{nt(t).nudge-=1}),e.preventDefault()),(e.key==="ArrowRight"||e.key==="ArrowDown")&&(Ne(t=>{nt(t).nudge+=1}),e.preventDefault())}}),document.addEventListener("keydown",e=>{e.key!=="Escape"||e.target.closest?.("input, textarea, select")||!w&&!g&&!Q&&!O||(w=null,g=null,O=null,de(null),V(),N(),e.preventDefault())}),a("eraseUndo").onclick=()=>{u.undoErase(),V(),N()},a("eraseClear").onclick=()=>{u.clearErases(),V(),N()};let fe=[{url:S.src,label:"First drawing"}],De=0;const Gn={getArtifact:$e,getArtifactUrl:Ft,putArtifact:vt},sa=async e=>(await fetch(e)).blob();{const e=await js(Gn,G).catch(t=>(console.warn("tracing attempts not read:",t),null));e&&(fe=e.list,De=e.current)}function ft(e){const t=a("retraceMsg");t.textContent=e||"",t.hidden=!e,e&&(a("traceInfo").open=!0)}function Kt(){a("retraceNote").textContent=zo(fe.length),a("retraceBtn").disabled=fe.length>=pn;const e=Math.max(0,pn-fe.length);a("traceInfoLabel").textContent=e?`Redraw: ${e} free attempt${e===1?"":"s"} left`:"No free redraws left",e||(a("traceInfo").open=!0);const t=a("attemptRow");t.hidden=fe.length<2,t.innerHTML="",fe.forEach((n,s)=>{const i=document.createElement("button");i.className="btn btn--secondary btn--sm"+(s===De?" on":""),i.textContent=n.label,i.onclick=()=>Vn(s),t.append(i)})}const aa=600*1e3;async function ia(){const e=M&&ie.getFloor(M.projectId,M.floorId).floor?.verified;if(!e)return;const t=await Rt(await $e(G,"wireframe"));if(!t?.sha)return;if(e.drawing?.sha){t.sha!==e.drawing.sha&&Xt();return}const{artifactTimes:n}=await import("./src/cloud-artifacts.js?v=d6e592eb1c61"),s=await n(G),i=Date.parse(s?.wireframe||""),r=Date.parse(e.confirmedAt||"");if(!(!Number.isFinite(i)||!Number.isFinite(r))){if(i>r+aa){Xt();return}ie.setFloorVerified(M.projectId,M.floorId,{...e,drawing:t})}}function Xt(){const e=M&&ie.getFloor(M.projectId,M.floorId).floor?.verified;e&&ie.supersedeSignOff(M.projectId,M.floorId);const t=["spaces","stairs","nothingAdded"].filter(n=>u.getProject().checklist[n]);for(const n of t)u.unconfirmItem(n);if(e&&!t.length&&Dt?.schedule(u.getProject()),t.length||e){const n=a("retraceMsg").hidden?"":`${a("retraceMsg").textContent} `;ft(`${n}This is a new drawing, so its steps are open again: check the room count, the staircases and that nothing was added, then confirm it.`)}}async function Vn(e){const t=e!==De;if(De=e,t&&(u.getProject().erases||[]).length){const n=u.getProject().erases.length;u.clearErases(),ft(`Your ${n} correction mark${n===1?"":"s"} belonged to the previous drawing, so they were cleared. Make them again on this one.`)}if(t&&Xt(),S=await St(fe[e].url),ut=null,ct=null,await vt(G,"wireframe",fe[e].url),fe.length>1)try{await Fs(Gn,G,fe,De,sa)}catch(n){ft(`These drawings could not be saved with the floor (${n.message}), so a reload will keep only the one in use.`)}ra(),Kt(),await Bn(),Et(),N(),te.refit()}function ra(){const e=u.getProject().labels||[];if(!e.length)return;const t=dn(Mo(e,u.getProject().extraction),S);e.forEach((n,s)=>{const i=t.labels[s];i&&u.updateLabel(n.id,{x:i.x,y:i.y,fitWidth:i.fitWidth,fitBox:i.fitBox,ink:{x:i.x,y:i.y}})})}a("retraceBtn").onclick=async()=>{const e=a("retraceBtn");e.disabled=!0,ft("");const t=e.textContent,n=document.createElement("span");n.className="working",n.textContent="Drawing…",e.replaceChildren(n);const s=Date.now();let i=null;a("traceProgress").hidden=!1;const r=setInterval(()=>{a("traceElapsed").textContent=`${Math.round((Date.now()-s)/1e3)}s`},250);try{const c=await $e(G,"source"),{url:l}=await Oo(c,R?.houseBox||null);fe=Uo(fe,{url:l,label:`Attempt ${fe.length+1}`}),await Vn(fe.length-1)}catch(c){i=`Could not trace again: ${c.message}`}finally{clearInterval(r),a("traceProgress").hidden=!0,a("traceElapsed").textContent="",e.textContent=t,Kt(),i&&ft(i)}};let D={state:"idle",flags:[],checked:0,error:""};function Jn(e=u.getProject()){const t=[...new Set(u.roomLabels().map(n=>(n.name||"").trim()).filter(Boolean))].sort();return`pr.inventory5:${G}:${De}:${t.join("|")}`}function la(){try{const e=JSON.parse(localStorage.getItem(Jn())||"null");return e?.state==="done"?e:null}catch{return null}}async function Qn(){const e=u.getProject(),t=[...new Set(u.roomLabels().map(n=>(n.name||"").trim()).filter(Boolean))];if(!t.length)return D={state:"done",flags:[],checked:0,error:""},ge();D={state:"running",flags:[],checked:t.length,error:"",done:0,total:0},ge();try{const n=C=>new Promise((U,Y)=>{const W=new FileReader;W.onload=()=>U(String(W.result)),W.onerror=()=>Y(new Error("could not read the image")),W.readAsDataURL(C)});let s=null;const i=async(C,U,Y=null)=>{const[,W]=/^data:([^;]+);/.exec(C)||[,"image/png"],F=await _o("/api/room-inventory",JSON.stringify({imageBase64:C.split(",")[1],mimeType:W,rooms:t,phrasing:U}));if(D.done++,ge(),s&&Array.isArray(F.found)){const P=Y||{x:0,y:0,w:1,h:1};for(const z of F.found){const E=z.box_2d;!Array.isArray(E)||E.length!==4||!E.every(Number.isFinite)||s.push({kind:String(z.kind||""),room:String(z.room||"").trim().toUpperCase(),box:[P.x+E[1]/1e3*P.w,P.y+E[0]/1e3*P.h,P.x+E[3]/1e3*P.w,P.y+E[2]/1e3*P.h]})}}return F.rooms||[]},r=async(C,U)=>{const Y=await n(C),W=await new Promise((E,_)=>{const ue=new Image;ue.onload=()=>E(ue),ue.onerror=()=>_(new Error("image failed to load")),ue.src=Y}),F=W.naturalWidth,P=W.naturalHeight;if(!wn(F,P))return i(Y,U);const z=[];for(const E of gn(F,P)){const _=document.createElement("canvas");_.width=E.w,_.height=E.h,_.getContext("2d").drawImage(W,E.x,E.y,E.w,E.h,0,0,E.w,E.h),z.push(await i(_.toDataURL("image/png"),U,{x:E.x/F,y:E.y/P,w:E.w/F,h:E.h/P}))}return Xo(z)},c=await $e(G,"source");let l=await $e(G,"wireframe");const o=u.getProject().erases||[];if(l&&o.length){const C=document.createElement("canvas");C.width=S.naturalWidth,C.height=S.naturalHeight;const U=C.getContext("2d");U.drawImage(S,0,0),Ve(U,C.width,C.height,o),l=await new Promise(Y=>C.toBlob(W=>Y(W||l),"image/png"))}const d=async C=>{try{const U=await n(C),Y=await new Promise((P,z)=>{const E=new Image;E.onload=()=>P(E),E.onerror=z,E.src=U}),W=Y.naturalWidth,F=Y.naturalHeight;return wn(W,F)?gn(W,F).length:1}catch{return 1}};D.total=await d(c)*2+await d(l)*2,ge();const f=await r(c);s=[];const h=await r(c,"b"),y=s;s=null;const{rows:b,disputed:k,stairsOf:v,kindsOf:$}=Go(f,h),j=await r(l);s=[],await r(l,"b");const B=s;s=null,D={state:"done",checked:t.length,error:"",disputed:k,found:B,flags:Jo(Yo(b,j,{exclude:k,stairsSource:v,kindsSource:$}),y,B).flags},D=await eo(D)}catch(n){D={state:"error",flags:[],checked:t.length,error:n.message}}ge()}const Zn=2;async function eo(e){const t=e.flags.flatMap(n=>n.boxes||[]);if(e.settled!==Zn&&t.length&&H?.naturalWidth&&S?.naturalWidth)try{const{alike:n}=await vn(H,oo(),t).answer,{namesDiverged:s,sourceSilent:i}=e.flags;e.flags=[...Is(e.flags,n)],Object.defineProperties(e.flags,{namesDiverged:{value:s},sourceSilent:{value:i}}),e.settled=Zn}catch(n){console.warn("findings not held against the pictures:",n)}try{localStorage.setItem(Jn(),JSON.stringify(e))}catch(n){console.warn("closet check not kept:",n)}return e}const ca=e=>e.item||(e.stairs?"stairs":"closets");document.addEventListener("click",e=>{const t=e.target.closest?.(".show-room");if(!t)return;const n=Number(t.dataset.i);if(t.classList.contains("show-place")){const r=Ie.found?.places[n];return r?(Le=Le===n?-1:n,Re=-1,Te=Le<0?[]:[""],et=Le<0?[]:[r.box],to()):void 0}const s=D.flags?.[n];if(!s)return;Le=-1;const i=String(s.room||"").trim().toUpperCase();Re=Re===n?-1:n,Te=Re<0?[]:[i],et=Re<0?[]:s.boxes?.length?s.boxes:s.kind!=="added"?[]:(D.found||[]).filter(r=>r.room===i&&r.kind===ca(s)).map(r=>r.box),to()});function to(){if(te.toDrawing(),Te.length){const e=document.querySelector("header.app-header")?.offsetHeight||56;a("stagePanel").style.scrollMarginTop=`${e+8}px`,a("stagePanel").scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}N(),ge()}let Ie={key:null,found:null,stop:null},Le=-1;const no=()=>`${De}|${JSON.stringify(u.getProject().erases||[])}`;function oo(){const e=document.createElement("canvas");e.width=S.naturalWidth,e.height=S.naturalHeight;const t=e.getContext("2d");return t.drawImage(S,0,0),Ve(t,e.width,e.height,u.getProject().erases||[]),e}function da(){const e=no();if(Ie.key===e||!S?.naturalWidth||!H?.naturalWidth)return;Ie.stop?.(),Le>=0&&(Le=-1,Te=[],et=[],setTimeout(N,0));const t=vn(H,oo()),n=Ie={key:e,found:null,stop:t.stop};t.answer.then(s=>{Ie===n&&(n.found=s,n.stop=null,document.documentElement.dataset.planCompare=s.said?String(s.places.length):"apart",s.places.length&&ge())}).catch(s=>{Ie===n&&(n.stop=null,document.documentElement.dataset.planCompare="failed",console.warn("plan compare:",s))})}function so(){const e=$s(Ie.key===no()?Ie.found:null);return e?`<br><span class="subtle">${e}</span><ul class="subtle finding-list">`+Ie.found.places.map((t,n)=>{const s=Le===n;return`<li${s?' class="on"':""}>${Es(t)} <button type="button" class="show-room show-place" data-i="${n}" aria-pressed="${s}">${s?"Shown":"Show"}</button></li>`}).join("")+"</ul>":""}function ua(){if(D.state==="running")return'<br><span class="subtle">Comparing your plan with our drawing'+(D.total>1?`. This is ${D.total} reads of the drawing, one at a time`:"")+"…</span>";if(D.state==="error")return`<br><span class="subtle">Could not compare: ${D.error}. Look at the drawing yourself. That is what this row is for.</span>`;if(D.state!=="done")return"";const e=Ko(D.flags,D.checked)+Vo(D.disputed);return D.flags.length?`<br><span class="subtle">${e}</span><ul class="subtle finding-list">`+D.flags.map((t,n)=>{const s=Re===n;return`<li${s?' class="on"':""}>${We(t.note)} <button type="button" class="show-room" data-i="${n}" aria-pressed="${s}">${s?"Shown":"Show"}</button></li>`}).join("")+"</ul>":`<br><span class="subtle">${e}</span>`}Kt();let ke=null;T.addEventListener("pointerdown",e=>{const t=T.getBoundingClientRect(),n=(e.clientX-t.left)*(L/t.width),s=(e.clientY-t.top)*(A/t.height);if(g?.stage==="place"){g.placed=!1,g.p={x:n/L,y:s/A},g.nudge=0,g.nx=0,g.ny=0,g.dragging=!0,T.setPointerCapture(e.pointerId),Pt();return}if(qn(w)){O={from:{x:n/L,y:s/A},to:null},T.setPointerCapture(e.pointerId);return}if(Q){const r=n/L,c=s/A;if(Q==="label"){const l=u.addLabel(r,c);K({kind:"label",id:l.id})}else if(Q==="equipment"){const l=ht===yt,o=u.addLabel(r,c,{name:l?ls:ht,kind:"equipment"});K({kind:"label",id:o.id}),l&&(a("labelName").focus(),a("labelName").select())}else if(Q==="stair"){const l=u.addStaircase(r,c);K({kind:"stair",id:l.id})}de(null);return}const i=[...tt].reverse().find(r=>n>=r.rect.x&&n<=r.rect.x+r.rect.w&&s>=r.rect.y&&s<=r.rect.y+r.rect.h);i?(K(i),ke={kind:i.kind,id:i.id,moved:!1},T.setPointerCapture(e.pointerId)):(K(null),te.beginPan(e))}),T.addEventListener("pointermove",e=>{if(g?.stage==="place"&&(e.pointerType==="mouse"||g.dragging)){const i=T.getBoundingClientRect();g.p={x:(e.clientX-i.left)/i.width,y:(e.clientY-i.top)/i.height},g.nudge=0,g.nx=0,g.ny=0,Pt();return}if(g?.stage==="pick"&&!O&&e.pointerType==="mouse"){const i=T.getBoundingClientRect();Gs((e.clientX-i.left)/i.width,(e.clientY-i.top)/i.height)}if(O){const i=T.getBoundingClientRect();O.to={x:(e.clientX-i.left)/i.width,y:(e.clientY-i.top)/i.height},N();return}if(!ke)return;const t=T.getBoundingClientRect(),n=(e.clientX-t.left)/t.width,s=(e.clientY-t.top)/t.height;ke.moved=!0,ke.kind==="stair"?u.updateStaircase(ke.id,{position:{x:n,y:s}}):u.updateLabel(ke.id,{x:n,y:s})}),T.addEventListener("pointerleave",()=>{g?.stage!=="place"||g.dragging||(g.p=null,Pt())}),T.addEventListener("pointerup",()=>{if(g?.dragging&&(g.dragging=!1,g.stage==="place")){oa(),ke=null;return}if(O&&w===J){const e=O.to?wt(O.from,O.to,re):null,t=Se(),n=!e||(e.x1-e.x0)*t.w<6&&(e.y1-e.y0)*t.h<6,s=O.from;O=null,dt=null,Xs(n?oe===Oe?null:Kn(s.x,s.y):bt(e)?null:e),V(),N(),ke=null;return}if(O){if(O.to){let e=wt(O.from,O.to,w===me?me:re);if((w===ne||w===Z)&&(e=Ut(e)),w===me)bt(e)||u.addErase([{...e,s:Mt()}]);else if(!bt(e)){const{m:t,w:n,h:s}=ze();if(w===re){u.addErase([{...Un(e),s:Mt()}]),O=null,V(),N(),ke=null;return}const i=qn(w)&&w!==re?w:mn(t,n,s,e),r=Math.max(8e-4,(Je(t,n,s)||2)*.5/n);u.addErase([{...e,s:Mt(),style:i,lw:r,...i==="door"?{swing:rt,...lt==="bifold"?{leaf:"bifold"}:{}}:{}}])}}O=null,V(),N()}ke=null});function ot(){const e=document.querySelector(".tool.open")||a("edit");if(!e)return;const t=!matchMedia("(prefers-reduced-motion: reduce)").matches;e.scrollIntoView({block:"center",behavior:t?"smooth":"auto"})}function K(e){I=e?{kind:e.kind,id:e.id}:null;for(const t of["labelTool","stairTool"])a(t).classList.remove("open");if(I?.kind==="label"){const t=u.getProject().labels.find(s=>s.id===I.id),n=t.kind==="equipment";a("labelToolHead").textContent=n?"Equipment":"Label",a("labelNameLabel").textContent=n?"Code":"Room name",a("labelDimRow").hidden=n,a("labelName").value=t.name||"",a("labelDim").value=t.dim||"",n?a("labelShorten").hidden=!0:Gt(t),n||(ha(t),ma(t)),a("labelDelete").textContent=n?"Delete":"Delete label",a("labelToEquip").textContent=n?"This is a room":"Not a room (water heater, A/C…)",a("labelTool").classList.add("open")}else I?.kind==="stair"&&(Ye(u.getProject().staircases.find(t=>t.id===I.id)),a("stairTool").classList.add("open"));N(),I&&fa()}function fa(){const e=a("toolColumn"),t=document.querySelector(".tool.open");if(!t||getComputedStyle(e).overflowY!=="auto")return;const n=e.getBoundingClientRect(),s=t.getBoundingClientRect(),i=a("actionDock"),r=Math.max(n.top,0),c=Math.min(n.bottom,i.hidden?innerHeight:i.getBoundingClientRect().top);if(s.top>=r&&s.bottom<=c)return;const l=!matchMedia("(prefers-reduced-motion: reduce)").matches;e.scrollTo({top:e.scrollTop+(s.top-r)-8,behavior:l?"smooth":"auto"})}const we=640,be=260;function ha(e){const t=a("srcCrop"),n=a("srcCropNote"),s=t.getContext("2d");if(t.width=we,t.height=be,s.fillStyle="#fff",s.fillRect(0,0,we,be),!H?.naturalWidth){n.textContent="";return}const i=Ze?.transform,r=i?i.dx+e.x*i.sx:e.x,c=i?i.dy+e.y*i.sy:e.y,l=H.naturalWidth,o=H.naturalHeight,d=l*.26,f=d*(be/we);let h=r*l-d/2,y=c*o-f*.34;h=Math.max(0,Math.min(l-d,h)),y=Math.max(0,Math.min(o-f,y)),s.imageSmoothingQuality="high",s.drawImage(H,h,y,d,f,0,0,we,be),Rn(s,0,0,we,be);const b=(r*l-h)/d*we,k=(c*o-y)/f*be;s.strokeStyle="#211E19",s.lineWidth=2,s.setLineDash([5,4]),s.strokeRect(b-we*.16,k-be*.1,we*.32,be*.3),s.setLineDash([]);const v=e.name?`Editing ${We(e.name)}. `:"";n.innerHTML=i?`<b>${v}</b>Check the name above matches, then type the size exactly as printed. If none is printed, leave it empty.`:`<b>${v}</b>Approximate position: our drawing could not be lined up with your plan.`}function ma(e){const t=a("wfCrop"),n=t.getContext("2d");if(t.width=we,t.height=be,n.fillStyle="#fff",n.fillRect(0,0,we,be),!S?.naturalWidth)return;const s=Ze?.transform,i=S.naturalWidth,r=S.naturalHeight,c=i*.26/(s?.sx||1),l=c*(be/we);let o=e.x*i-c/2,d=e.y*r-l*.34;o=Math.max(0,Math.min(i-c,o)),d=Math.max(0,Math.min(r-l,d)),n.imageSmoothingQuality="high",n.drawImage(S,o,d,c,l,0,0,we,be)}function Gt(e){const t=a("labelShorten"),n=e.name?cs(e.name):null;t.hidden=!n||n===e.name,t.hidden||(t.textContent=`Shorten to “${n}”`,t.dataset.short=n)}a("labelShorten").onclick=()=>{if(!I)return;u.updateLabel(I.id,{name:a("labelShorten").dataset.short});const e=u.getProject().labels.find(t=>t.id===I.id);a("labelName").value=e.name,Gt(e)},a("labelName").oninput=()=>{I&&(u.updateLabel(I.id,{name:a("labelName").value||null}),Gt(u.getProject().labels.find(e=>e.id===I.id)))},a("labelDim").oninput=()=>I&&u.updateLabel(I.id,{dim:a("labelDim").value||null}),a("labelToEquip").onclick=()=>{if(!I)return;const e=u.getProject().labels.find(t=>t.id===I.id);e&&(u.updateLabel(I.id,e.kind==="equipment"?{kind:"room",size:null}:{kind:"equipment",dim:null,size:null}),K({kind:"label",id:I.id}))},a("labelDelete").onclick=()=>{I&&(u.deleteLabel(I.id),K(null))},a("labelClose").onclick=()=>K(null);const Be=()=>u.getProject().staircases.find(e=>e.id===I?.id);function ao(e){return e==="up"?"UP":e==="down"?"DN":"set direction"}a("stairDir").addEventListener("click",e=>{const t=e.target.closest("button[data-direction]");!t||!I||(u.updateStaircase(I.id,{direction:t.dataset.direction}),Ye(Be()))}),a("stairLen").addEventListener("click",e=>{const t=e.target.closest("button[data-len]");!t||!I||(u.updateStaircase(I.id,{length:t.dataset.len}),Ye(Be()))}),a("stairHeading").addEventListener("click",e=>{const t=e.target.closest("button[data-heading], button[data-turn]");!t||!I||(u.updateStaircase(I.id,t.dataset.turn?{kind:"spiral",turn:t.dataset.turn}:{kind:"straight",heading:t.dataset.heading}),Ye(Be()))}),a("stairPrinted").addEventListener("click",e=>{const t=e.target.closest("button[data-printed]");!t||!I||(u.updateStaircase(I.id,{printed:t.dataset.printed==="1"}),Ye(Be()))});function _e(e){const t=_e.memo||=new Map;if(!e||e.kind==="spiral"||(e.flights|0)>2||!S)return null;const n=`${e.id}|${e.position?.x}|${e.position?.y}|${e.heading}`;if(t.has(n))return t.get(n);const s=Se(),i=(e.heading??"up")==="up"||e.heading==="down";let r=null;try{const c=Po(s.m,s.w,s.h,{x:e.position.x*s.w,y:e.position.y*s.h},i);if(c){const l={thr:128,invert:!0},o=fn(S,un(c.mine,i),l),d=fn(S,un(c.other,i),l),f=i?c.other.x0>c.mine.x0?"right":"left":c.other.y0>c.mine.y0?"lower":"upper";r={...c,vertical:i,side:f,up:o===d?null:o?"mine":"other"}}}catch(c){console.warn("stair pair",c)}return t.set(n,r),r}function pa(e){const t=e?.pair==="two"?u.pairedStaircase(e.id):null,n=t?null:_e(e);if(a("stairPair").hidden=!t&&!n,!t&&!n)return;if(a("stairPairTwo").hidden=!!t,a("stairPairOne").hidden=e.pair==="one",a("stairPairTwo").textContent=e.pair==="one"?"Make it two stairs":"Two stairs, one up and one down",a("stairPairOne").textContent=t?"Make it one stair":"One stair",a("stairPairTwo").className=e.pair==="one"?"btn btn--secondary btn--sm":"btn btn--primary btn--sm",t){a("stairPairQ").innerHTML="This and the stair beside it were <b>one marker over two flights</b>, split into an up and a down. If they are one stair that turns at a landing, put them back together.";return}const s={right:"left",left:"right",lower:"upper",upper:"lower"}[n.side],i=n.up?`Your plan draws a break line across the ${n.up==="mine"?s:n.side} one, so that is likely the one going up.`:"";a("stairPairQ").innerHTML=e.pair==="one"?`This marker covers <b>two flights side by side</b>, and you said they are one stair. If they are an up and a down, make them two. ${i}`:"This marker covers <b>two flights side by side</b> with a wall between them. Are they two stairs, one going up to the floor above and one going down to the floor below? "+(i||"Or one stair that turns at a landing?")}a("stairPairTwo").onclick=()=>{const e=Be(),t=_e(e);if(!e||!t)return;const n=Se(),s={x:(t.other.x0+t.other.x1)/2/n.w,y:(t.other.y0+t.other.y1)/2/n.h},i=e.direction==="up"||e.direction==="down"?e.direction:null,r=t.up?t.up==="mine"?"up":"down":i||"unknown",c=r==="up"?"down":r==="down"?"up":"unknown",l=t.openEnd?t.vertical?t.openEnd==="low"?"down":"up":t.openEnd==="low"?"right":"left":null;u.splitStaircase(e.id,s,r,c,l),Ye(Be()),ge(),N()},a("stairPairOne").onclick=()=>{const e=Be();if(!e)return;const t=u.keepOneStaircase(e.id);t&&t.id!==e.id?K({kind:"stair",id:t.id}):Ye(Be()),ge(),N()};function Ye(e){pa(e);const t=e?.kind??"straight",n=e?.printed!==!1;for(const l of a("stairPrinted").querySelectorAll("button[data-printed]"))l.classList.toggle("active",l.dataset.printed==="1"===n);a("stairPrintedWhy").textContent=n?"An arrow and UP or DN will be drawn on your image.":"Your plan’s own arrow is kept in the render, but its UP and DN lettering is not. Look at the render: print this only if no arrow survived.",a("stairShapeRow").style.display=n?"":"none";const s=e?.heading??(e?.direction==="up"?"up":"down");for(const l of a("stairHeading").querySelectorAll("button"))l.classList.toggle("active",t==="spiral"?l.dataset.turn===e?.turn:l.dataset.heading===s);const i=t==="spiral"&&e?.turn!=="cw"&&e?.turn!=="ccw";a("stairTurnWhy").style.display=i?"":"none",a("stairTurnWhy").textContent=i?"This stair is round. Pick the circle that matches how it turns going up. Until you do, the 3D view turns it clockwise.":"",a("stairLenLabel").textContent=t==="spiral"?"Marker size":"Marker length";for(const l of a("stairLen").querySelectorAll("button[data-len]"))l.classList.toggle("active",l.dataset.len===(e?.length??"medium"));const r=e?.direction;for(const l of a("stairDir").querySelectorAll("button[data-direction]"))l.classList.toggle("active",l.dataset.direction===r);const c=r!=="up"&&r!=="down";a("stairDirWhy").hidden=!c,a("stairDirWhy").textContent=c?"Which way does this stair go? The word on your plan was not read. The 3D view stands a stair only once you have said.":""}a("stairDelete").onclick=()=>{I&&(u.deleteStaircase(I.id),K(null))},a("stairClose").onclick=()=>K(null);function io(){const e=(u.getProject().erases||[]).length;a("toolIdle").textContent=(e?"Your corrections are part of this floor and travel with it. ":"Click a label to fix its name or size. Drag it onto the right room. Exact placement comes later, in Studio. ")+"Built-in fixtures come from each room’s label: rename a room to change them."}function Tt(){const e=w===me?"Erase":w===re?"Close a wall":w===Z||w===J&&oe===Z?"Add a door":w===ne||w===J&&oe===ne?"Add a window":w===J&&oe===Oe?"Copy a detail":Q==="label"?"Add a room label":Q==="stair"?"Add a staircase":Q==="equipment"?"Add an equipment code":"",t=!a("swingRow").hidden;a("toolCard").hidden=!e&&!t,a("toolName").textContent=e||"The door just drawn",a("toolDone").hidden=!e,!w&&Q&&(a("eraseNote").textContent=Q==="label"?"Click on our drawing where the room’s name goes.":Q==="stair"?"Click on our drawing where the staircase is.":"Click on our drawing where the code goes."),a("toolIdle").hidden=!!e}a("toolDone").onclick=()=>{Q&&de(null),w&&(g=null,w=null,K(null),V(),N()),Tt()};let ht=null;function de(e,t=null){Q=e,ht=e==="equipment"?t:null,e&&w&&(w=null,V(),N()),e&&(a("fixTools").open=!0),e&&te.toDrawing(),a("addLabelBtn").classList.toggle("active",e==="label"),a("addStairBtn").classList.toggle("active",e==="stair");for(const n of a("equipPicker").querySelectorAll("button"))n.classList.toggle("active",e==="equipment"&&n.dataset.code===t);T.style.cursor=e?"crosshair":"",Tt()}a("addLabelBtn").onclick=()=>de(Q==="label"?null:"label"),a("addStairBtn").onclick=()=>de(Q==="stair"?null:"stair");for(const{group:e,items:t}of rs){const n=document.createElement("div");n.className="eq-group",n.textContent=e;const s=document.createElement("div");s.className="eq-list";for(const i of t){const r=document.createElement("button");r.className="btn btn--secondary btn--sm",r.textContent=i.code,r.dataset.code=i.code,r.title=i.name,r.onclick=()=>de(Q==="equipment"&&ht===i.code?null:"equipment",i.code),s.append(r)}a("equipPicker").append(n,s)}{const e=document.createElement("div");e.className="eq-list",e.style.marginTop="var(--s-2)";const t=document.createElement("button");t.className="btn btn--secondary btn--sm",t.id="eqCustom",t.textContent="Custom…",t.style.fontFamily="inherit",t.title="Place a label and type your own text",t.dataset.code=yt,t.onclick=()=>de(Q==="equipment"&&ht===yt?null:"equipment",yt),e.append(t),a("equipPicker").append(e)}window.addEventListener("keydown",e=>{const t=e.target;if(!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||"")))){if(e.key==="Delete"&&I){I.kind==="label"&&u.deleteLabel(I.id),I.kind==="stair"&&u.deleteStaircase(I.id),K(null);return}if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&(e.key==="z"||e.key==="Z")){if(!(u.getProject().erases||[]).length)return;e.preventDefault(),u.undoErase(),V(),N()}}});const ga=[{key:"spaces",text:e=>{const t=e.labels.filter(u.isRoom),n=t.filter(r=>!r.name).length,s=xt(e.labels);if(s.length){const r=s.map(c=>We(c.name)).join("</b>, <b>");return`<b style="color:var(--err)">${s.length} label${s.length>1?"s read":" reads"} as a note, not a room</b>: <b>${r}</b>. ${s[0].reason} Rename or delete each, then confirm the count.`}const i=t.length-n;return n?`<b>${t.length}</b> space${t.length===1?"":"s"} found, <b>${i}</b> pinned on your plan. <b>${n}</b> came back without a name, so ${n>1?"they are":"it is"} not pinned yet. Name ${n>1?"them":"it"} first.`:`<b>${t.length}</b> space${t.length===1?"":"s"} found, all pinned on your plan. Look for a room on your plan with <b>no pin</b>.`},compare:!0,fixWhen:e=>xt(e.labels).length>0||e.labels.some(t=>!t.name),fix:()=>{const e=u.getProject().labels,t=xt(e)[0],n=t&&e.find(s=>s.id===t.id)||e.find(s=>!s.name);n&&(K({kind:"label",id:n.id}),ot())},fixLabel:e=>{const t=xt(e.labels).length;if(t)return`Fix ${t} label${t>1?"s":""}`;const n=e.labels.filter(s=>u.isRoom(s)&&!s.name).length;return`Name ${n} space${n>1?"s":""}`}},{key:"nothingAdded",text:()=>"Look for a <b>wall, door or closet that is not on your plan</b>, most often beside a dimension line or in a bedroom with no closet. To remove one, open <b>Fix the drawing</b> below. Erase any <b>dimension lines, north arrow or title</b> outside the building too."+so()+(so()&&D.state==="done"&&!D.flags.length?"":ua()),compare:!0,auto:!0,probe:{label:()=>D.state==="running"?D.total?`Checking ${D.done+1} of ${D.total}`:"Checking…":"Check again",disabled:()=>D.state==="running",run:Qn}},{key:"stairs",text:e=>{if(!e.staircases.length)return"No staircase detected. Add one if the plan has stairs";const t=e.staircases.length,n=e.staircases.filter(r=>r.printed!==!1).length,s=e.staircases.filter(r=>r.direction!=="up"&&r.direction!=="down").length,i=e.staircases.filter(r=>!r.pair&&_e(r)).length;return(i?`<b>${i>1?`${i} markers cover`:"One marker covers"} two flights side by side.</b> Open ${i>1?"each":"it"} and say whether ${i>1?"they are":"it is"} two stairs (up and down) or one.<br>`:"")+`<b>${t}</b> staircase${t>1?"s":""}: `+e.staircases.map(r=>`<b>${ao(r.direction)}</b>`).join(" · ")+(s?`<br>Say which way ${s>1?`<b>${s}</b> of them go`:"it goes"}. If you leave it, the 3D shows ${s>1?"them":"it"} going up (down on an upper floor).`:"")+(n?`<br>We print an arrow on <b>${n}</b> of them. Turn it off where your plan's own arrow already shows.`:"<br>Your plan’s own stair arrow stays in the image.")},fix:()=>{const e=u.getProject().staircases.find(t=>!t.pair&&_e(t))||u.getProject().staircases[0];e?(K({kind:"stair",id:e.id}),ot()):(de("stair"),ot())},fixLabel:e=>e.staircases.length?"Edit staircase":"Add staircase",leadFix:()=>!1},{key:"dims",block:e=>{const t=st(e).length;return t?`Check ${t} dimension${t>1?"s":""} against your plan, then keep, retype or clear ${t>1?"them":"it"}.`:null},resolve:[{label:e=>st(e).length>1?"These match my plan":"It matches my plan",run:()=>{const e=st(u.getProject()),t=e.map(n=>`${n.name||"an unlabelled space"}: ${n.dim}`);rn({title:e.length>1?"Keep these figures as they are?":"Keep this figure as it is?",body:[...t,"Confirming records that you checked each of these against your own plan."],confirm:"I checked them"}).then(n=>{if(n)for(const s of e)u.keepDim(s.id)})}},{label:"Clear them",run:()=>{for(const e of st(u.getProject()))u.updateLabel(e.id,{dim:null})}}],text:e=>{const t=e.labels.filter(s=>s.dim).length;if(!t)return"No dimensions on this plan. Add them by hand, or confirm as is.";const n=st(e);if(n.length){const s=n.map(o=>We(o.name||"an unlabelled space")).join(", "),r=n.some(o=>o.kind)?`${n.length} dimension${n.length>1?"s do":" does"} not look like a room size`:`${n.length} dimension${n.length>1?"s need":" needs"} a look`,c=[...new Set(n.map(o=>o.reason))],l=c.length===1?`<b>${s}</b>. ${We(c[0])}`:n.map(o=>`<b>${We(o.name||"An unlabelled space")}</b>: ${We(o.reason)}`).join(" ");return`<b style="color:var(--err)">${r}</b>: ${l} Keep each one that matches your plan, or retype or clear it.`}return Ae?`<b>${Ae.agreed}</b> size${Ae.agreed===1?"":"s"} read twice and matched`+(Ae.unverified?` · <b>${Ae.unverified}</b> read once: check ${Ae.unverified===1?"it":"them"} against your plan`:""):`<b>${t}</b> dimensions transcribed. Spot-check against your plan`},fix:()=>{const e=u.getProject().labels,t=st(u.getProject())[0],n=t&&e.find(s=>s.id===t.id)||e.find(s=>s.dim)||e.find(s=>s.name);n?(K({kind:"label",id:n.id}),ot()):(de("label"),ot())},fixLabel:()=>"Check a dimension",leadFix:()=>Ae?.unverified>0}],wa={geometry:"Same outline as your plan",spaces:"Room count",nothingAdded:"No extra walls or doors",stairs:"Staircases",dims:"Dimensions",specs:"Beds, baths and size"};let Ke=null;function st(e){const t=ws(e.labels),n=new Set(t.map(r=>r.id)),s=new Set((e.labels||[]).filter(r=>r.dim).map(r=>r.id));for(const r of qt)!n.has(r.id)&&s.has(r.id)&&(t.push(r),n.add(r.id));for(const r of Ae?.rows||[]){if(r.status!=="disagree")continue;const c=(e.labels||[]).find(l=>l.dim&&!n.has(l.id)&&xn(l.name)===xn(r.name));!c||kn(c.dim)!==kn(r.extracted)||(t.push({id:c.id,name:c.name,dim:c.dim,reason:`We read ${r.extracted} on your plan and ${r.wireframe} on our drawing. Type the figure printed on your plan.`}),n.add(c.id))}const i=new Map((e.labels||[]).map(r=>[r.id,r.dimKept]));return t.filter(r=>{const c=(e.labels||[]).find(l=>l.id===r.id);return!(c&&i.get(r.id)&&i.get(r.id)===c.dim)})}const ba=(e=u.getProject())=>{const t=ga.map(n=>({key:n.key,check:n}));return t.push({key:"specs",specs:!0}),e.geometry&&!e.geometry.ok&&t.unshift({key:"geometry",geo:!0}),t},ro=(e,t)=>e.geo?!!t.geometry?.acknowledged:e.specs?!!t.specs?.confirmed:!!t.checklist[e.key];{const e=document.getElementById("fixTools"),t=document.getElementById("toolColumn");let n=!1;const s=()=>{t.classList.contains("fixing")||(t.classList.add("fixing"),lo(),requestAnimationFrame(()=>e.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})))};e.querySelector("summary").addEventListener("click",()=>{n=!0}),e.querySelector(".toolzone").addEventListener("click",i=>{i.isTrusted&&e.open&&i.target.closest("button")&&s()}),e.addEventListener("toggle",()=>{e.open&&n&&s(),e.open||t.classList.remove("fixing"),n=!1}),document.getElementById("stepsFolded").onclick=()=>{e.open=!1}}function lo(){const e=document.querySelectorAll("#stepsAbove .step, #stepsBelow .step"),t=document.querySelectorAll("#stepsAbove .step.is-done, #stepsBelow .step.is-done").length,n=document.getElementById("stepsFolded");n.innerHTML="";const s=document.createElement("span");s.textContent=`Steps · ${t} of ${e.length} confirmed`;const i=document.createElement("span");i.className="sf-show",i.textContent="Show",n.append(s,i),n.setAttribute("aria-label",`Show the steps, ${t} of ${e.length} confirmed, and close Fix the drawing`)}function ge(e=u.getProject()){const t=a("checklist");t.innerHTML="";const n=ba(e),s=n.findIndex(o=>!ro(o,e)),i=Ke===null?s===-1?n.length:s:Ke,r=a("stepsAbove"),c=a("stepsBelow");r.replaceChildren(),c.replaceChildren(),n.forEach((o,d)=>{const f=ro(o,e),h=d===i,y=!f&&(o.geo||(o.check?.block?!!o.check.block(e):!1)),b=document.createElement("li");b.className=`step${f?" is-done":""}${h?" is-open":""}${y?" is-stuck":""}`;const k=document.createElement("button");k.type="button",k.className="step__head",k.setAttribute("aria-expanded",String(h)),h&&k.setAttribute("aria-current","step");const v=document.createElement("span");v.className="step__mark",v.setAttribute("aria-hidden","true"),v.textContent=f?"✓":String(d+1);const $=document.createElement("span");$.className="step__name",$.textContent=wa[o.key]||"";const j=document.createElement("span");j.className="step__state";const B=o.key==="stairs"&&(e.staircases||[]).some(U=>!U.pair&&_e(U));j.textContent=B?"1 question":f?"Confirmed":y?"Needs a look":"",B&&j.classList.add("step__state--ask"),k.append(v,$,j);const C=s===-1?n.length:s;k.disabled=!(f||d===C||B),k.onclick=()=>{if(B){const U=(e.staircases||[]).find(Y=>!Y.pair&&_e(Y));if(U){K({kind:"stair",id:U.id}),ot();return}}Ke=h&&f||d===C?null:d,ge()},b.append(k),(d<=i?r:c).append(b)}),document.getElementById("toolColumn").classList.contains("fixing")&&lo(),a("specCard").hidden=!(n[i]&&n[i].specs),a("doneCard").hidden=i!==n.length,n[i]?.geo&&xa(e,t),Ht=n[i]?.key||null,te.follow(Ht);const l=n[i]?.check;if(!l?.auto&&Te.length&&(Te=[],et=[],Re=-1,Le=-1,setTimeout(N,0)),l?.auto&&da(),l?.auto&&D.state==="idle"){const o=la();o?eo(D=o).then(()=>ge()):setTimeout(Qn,0)}for(const o of n[i]&&n[i].check?[n[i].check]:[]){const d=document.createElement("li"),f=e.checklist[o.key];d.className=f?"confirmed":"",d.innerHTML=`<div class="row"><span class="state">${f?"✓":"○"}</span><span class="label">${o.text(e)}</span><span class="actions"></span></div>`;const h=d.querySelector(".actions");o.key==="stairs"&&!f&&e.staircases.length&&d.querySelector(".label").append(ya(e));const y=o.block?o.block(e):null;if(o.probe){const b=document.createElement("button");b.className="btn btn--secondary btn--sm",b.textContent=o.probe.label(),b.disabled=o.probe.disabled(),b.onclick=o.probe.run,h.append(b)}if(f){const b=document.createElement("button");b.className="btn btn--secondary btn--sm",b.textContent="Undo",b.onclick=()=>{Ke=i,u.unconfirmItem(o.key)},h.append(b)}else{const b=document.createElement("button");b.className="btn btn--secondary btn--sm",b.textContent="Confirm",b.disabled=!!y,y&&(b.title=y),b.onclick=()=>{Ke=null,u.confirmItem(o.key)},h.append(b);for(const v of y&&o.resolve?[].concat(o.resolve):[]){if(v.when&&!v.when(e))continue;const $=document.createElement("button");$.className="btn btn--secondary btn--sm",$.textContent=typeof v.label=="function"?v.label(e):v.label,$.onclick=v.run,h.append($)}if(o.compare&&(o.key==="spaces"||matchMedia("(max-width: 900px)").matches)){const v=document.createElement("button");v.className="btn btn--secondary btn--sm",v.textContent="Compare",v.onclick=()=>te.compare(),h.append(v)}if(o.fix&&(!o.fixWhen||o.fixWhen(e))){const v=document.createElement("button");v.className="btn btn--secondary btn--sm",v.textContent=o.fixLabel?o.fixLabel(e):"Fix",v.onclick=()=>{te.editable(),o.fix()},h.append(v)}const k=y?h.querySelector("button:not([disabled])"):o.fix&&(!o.fixWhen||o.fixWhen(e))&&(!o.leadFix||o.leadFix(e))?h.lastElementChild:b;k&&!k.disabled&&(k.className="btn btn--primary btn--sm")}t.append(d)}}function ya(e){const t=document.createElement("div");return t.className="stair-ways",e.staircases.forEach((n,s)=>{const i=document.createElement("div");i.setAttribute("role","group");const r=n.position&&e.labels.filter(o=>u.isRoom(o)&&o.name&&o.x!=null).map(o=>({name:o.name,d:Math.hypot(o.x-n.position.x,o.y-n.position.y)})).sort((o,d)=>o.d-d.d)[0],c=document.createElement("span");c.textContent=e.staircases.length>1||r?`${e.staircases.length>1?`Staircase ${s+1}`:"Staircase"}${r?` by ${r.name.toUpperCase()}`:""}`:"Staircase",i.setAttribute("aria-label",c.textContent);const l=document.createElement("span");for(const[o,d]of[["up","Up"],["down","Down"]]){const f=document.createElement("button");f.type="button",f.className="btn btn--secondary btn--sm",f.textContent=d,f.dataset.way=o,f.setAttribute("aria-pressed",String(n.direction===o)),f.onclick=()=>{const h=`[data-stair="${CSS.escape(String(n.id))}"] [data-way="${o}"]`;u.updateStaircase(n.id,{direction:o}),document.querySelector(h)?.focus()},l.append(f)}i.dataset.stair=n.id,i.append(c,l),t.append(i)}),t}function xa(e,t){const n=document.createElement("li"),s=le.ok,i=e.geometry?.acknowledged;n.className=s||i?"confirmed":"";const r=(Ze.aspectTolerance*100).toFixed(0),c=s?"✓":i?"!":"✗",l=s?"":i?" warn":" err",o=le.sourceIsAnnotated?"Construction sheets often read high here, because their dimensions and notes reach past the building.":"Our drawing leaves out dimension lines and notes, so this check often reads high.";if(n.innerHTML=`<div class="row"><span class="state${l}">${c}</span><span class="label">`+(s?`Outline matches, within <b>${(le.aspectDev*100).toFixed(2)}%</b> (limit ${r}%)`:`<b>${/^Linework/.test(le.reason||"")?"Some lines differ from your plan.":"The outline differs a little from your plan."}</b> `+(i?"You checked it yourself.":`${o} If the rooms and walls match your plan, confirm. Re-upload only if whole areas are wrong.`))+'</span><span class="actions"></span></div>',!s){const d=n.querySelector(".actions");if(i){const f=document.createElement("button");f.className="btn btn--secondary btn--sm",f.textContent="Undo",f.onclick=()=>{Ke=0,u.unacknowledgeGeometry()},d.append(f)}else{const f=document.createElement("button");f.className="btn btn--primary btn--sm",f.textContent="Confirm",f.onclick=()=>{rn({title:"Confirm without an automatic geometry check?",body:["The geometry could not be checked automatically.","Confirming records that you checked it yourself."],confirm:"I checked it"}).then(y=>{y&&(Ke=null,u.acknowledgeGeometry())})};const h=document.createElement("button");h.className="btn btn--secondary btn--sm",h.textContent="Re-upload",h.onclick=()=>{location.href=M?gt("extract.html",M.projectId,M.floorId):"extract.html"},d.append(f,h)}}t.append(n)}const ye=u.suggestSpecs();{const e=u.getProject().specs,t=je||e.confirmed||e.beds!=null||e.baths!=null;a("specBeds").value=t?e.beds??"":ye.beds||"",a("specBaths").value=t?e.baths??"":ye.baths||"",a("specSqft").value=t&&e.sqft!=null?e.sqft:""}if(je){const e=X.project.floors.length;a("specLead").textContent=`For the whole home, all ${e} floors together. These print on every floor's images. Only figures you confirm are printed.`}const co=je?`This floor's plan names ${[[ye.beds,"bedroom"],[ye.baths,"bathroom"]].map(([e,t])=>e?`${e} ${t}${e===1?"":"s"}`:`no ${t}`).join(" and ")}. Enter the official figures for the whole home. Leave a field empty to print nothing for it.`:ye.roomSum?`Enter your official figure. The ${ye.roomsCounted} sized space${ye.roomsCounted===1?"":"s"} add up to ${ye.roomSum.toLocaleString("en-US")} sq ft, which leaves out walls, stairs and hallways`+(ye.roomsMissing?`, and ${ye.roomsMissing} space${ye.roomsMissing===1?"":"s"} with no printed dimension. `:". ")+"Leave empty to print no size.":"No dimensions to add up. Enter the official figure.";xo();let At=typeof u.getProject().specs.below=="boolean"?u.getProject().specs.below:Qo({names:[X?.floor?.name,X?.floor?.planTitle],labels:u.getProject().labels});const uo=()=>a("specBelow").setAttribute("aria-checked",String(At));uo();const fo=()=>{At=!At,uo(),u.setSpecs({confirmed:!1})};a("specBelow").onclick=fo;let mt=u.getProject().specs.suite===!0;const ho=()=>a("specSuite").setAttribute("aria-checked",String(mt));ho();const mo=()=>{mt=!mt,ho(),Vt(),u.setSpecs({confirmed:!1})};a("specSuite").onclick=mo,a("specSuiteLabel").onclick=mo;let Me=Wt(u.getProject().specs);const ka=()=>{const e=Math.round(Number(a("specUnitsN").value));return Number.isFinite(e)&&e>=1?Math.min(e,12):1},po={two:"two homes",three:"three homes",four_or_more:"four or more homes"},Nt=R?.screen,go=Nt?.kind==="multi_home"&&po[Nt.homes]&&Nt.homesConfidence>=.8?`This plan looks like it shows ${po[Nt.homes]}. If it does, choose it here.`:"",wo=()=>{a("specUnitsN").value=String(Me);const e=Me>1;a("specBedsLabel").textContent=e?"Bedrooms each":"Bedrooms",a("specBathsLabel").textContent=e?"Bathrooms each":"Bathrooms",a("specSqftLabel").textContent=e?"Sqft each":"Total sqft",a("sqftNote").textContent=e&&!je?co.replace(/^Enter your official figure\. The/,"Enter one home's official size. Across the whole plan, the"):co,a("specUnitsHint").textContent=go,a("specUnitsHint").hidden=!go||Me>1,Vt()};function Vt(){const e=ts({beds:Qe(a("specBeds").value),baths:Qe(a("specBaths").value),sqft:Qe(a("specSqft").value),suite:mt,units:Me>1?Me:null}),t=a("specPrints");t.textContent=e.length?"Prints on the image: ":"Nothing prints on the image until a figure is entered.",e.length&&t.append(Object.assign(document.createElement("b"),{textContent:e.join(" · ")}))}wo();const bo=(e,t,n)=>{if(e==null||e==="")return null;const s=Number(e)/t;return Number.isInteger(n?s*2:s)?s:null},va=(e,t)=>{for(const[n,s,i]of[["specBeds","beds",!1],["specBaths","baths",!0]]){const r=ye[s]||null;if(r==null)continue;const c=e>1?bo(r,e,i):r;if(Qe(a(n).value)!==c)continue;const l=t>1?bo(r,t,i):r;a(n).value=l==null?"":String(l)}},Sa=e=>{const t=Me;Me=e,va(t,e),wo(),u.setSpecs({confirmed:!1})};a("specUnitsN").addEventListener("change",()=>Sa(ka())),a("specBelowLabel").onclick=fo,a("specConfirm").onclick=async()=>{if(u.confirmSpecs({beds:Qe(a("specBeds").value),baths:Qe(a("specBaths").value),sqft:a("specSqft").value.trim()===""?null:Number(a("specSqft").value),below:At,suite:mt,units:Me>1?Me:null,...je?{house:!0}:{}}),je&&M){const e=u.getProject().specs;ie.setProjectListing(M.projectId,{beds:e.beds,baths:e.baths,sqft:e.sqft,suite:e.suite===!0,units:e.units??null,confirmedAt:new Date().toISOString(),confirmedBy:await ln()||void 0})}};for(const e of["specBeds","specBaths","specSqft"])a(e).addEventListener("input",()=>{u.setSpecs({confirmed:!1}),Vt()});a("confirmBtn").onclick=async()=>{const e=u.confirmAndStyle(await ln()||"an unidentified user");if(Dt?.cancel(),M){ie.ensureSeed();const t=Bs(M.projectId,M.floorId);await Ds(G,t),G=t;const n=await Rt(await $e(t,"source")),s=await Rt(await $e(t,"wireframe")),i=ie.getFloor(M.projectId,M.floorId).floor?.verified||{};ie.setFloorVerified(M.projectId,M.floorId,xs(i,e,{verdict:le,acknowledgedAt:u.getProject().geometry?.acknowledgedAt,artifactScope:t,source:n,drawing:s})),Jt("Saved"),Eo().catch(()=>{})}Io("review_confirmed",{seconds:Math.round(performance.now()/1e3),rooms:e.labels.filter(u.isRoom).length,sizes:e.labels.filter(t=>u.isRoom(t)&&t.dim).length}),sessionStorage.setItem("pr.justConfirmed",e.confirmedBy||""),sessionStorage.setItem("confirmedProject",JSON.stringify(ks(u.getProject(),{mock:Ct||!!R.mock,artifactScope:G}))),location.href=M?gt("studio.html",M.projectId,M.floorId):"studio.html"};function Jt(e){const t=a("saveState");t&&(t.textContent=e)}const Dt=M?vs({store:ie,projectId:M.projectId,floorId:M.floorId,session:sessionStorage,note:Jt}):null;ia().catch(e=>console.warn("drawing check skipped:",e));function Ca(e){if(!Dt){Jt("Sample plan. Nothing is saved.");return}Dt.schedule(e)}document.fonts.load("600 20px Inter").then(()=>document.fonts.load("500 20px Inter")).then(()=>document.fonts.load("400 20px Inter")).then(()=>document.fonts.ready).then(()=>Ot).then(()=>{S&&N()}).catch(()=>{});const yo=e=>{a("specState").textContent=e.specs.confirmed?"✓ confirmed":""};u.subscribe(e=>{N(),Nn(e),ge(e),xo(e),yo(e),Qt(),Ca(e)}),yo(u.getProject());function xo(e=u.getProject()){const t=fs(e),n=hs(t);a("roomTableCount").textContent=t.length?`· ${n.counted} of ${t.length} sized`:"";const s=a("roomTableBody");if(s.textContent="",!t.length){s.append(ae("div","subtle","No spaces confirmed yet."));return}const i=ae("table","roomtable"),r=ae("tr");r.append(ae("th","","Space, as your plan prints it")),r.append(ae("th","num","Area")),i.append(r);for(const l of t){const o=ae("tr"),d=ae("td");d.append(ae("div",l.name?"":"muted",l.name||"Unnamed space")),d.append(ae("div",l.dim?"dim":"dim muted",l.dim||"no dimension printed")),o.append(d),o.append(ae("td",l.area===null?"num muted":"num",l.area===null?"—":`${Math.round(l.area).toLocaleString("en-US")} sq ft`)),i.append(o)}if(s.append(i),ie.houseStyleOf(ie.kitOf(X?.project))?.roundDimensions&&s.append(ae("div","subtle","Your brand kit rounds dimensions to whole feet on the plan image. These are your plan’s own figures, and the areas are calculated from them.")),n.counted===0){s.append(ae("div","subtle","This plan prints no dimensions, so no areas could be calculated."));return}const c=ae("div","roomtable-sum");c.append(ae("span","",n.missing?`Sum of the ${n.counted} space${n.counted===1?"":"s"} with a printed dimension`:"Sum of the spaces listed above")),c.append(ae("span","num",`${n.sum.toLocaleString("en-US")} sq ft`)),s.append(c),s.append(ae("div","subtle","This is not the floor area. It leaves out walls, hallways, stairs and "+(n.missing?`the ${n.missing} space${n.missing===1?"":"s"} above with no printed dimension.`:"anything the plan does not print a dimension for.")))}function ae(e,t,n){const s=document.createElement(e);return t&&(s.className=t),n!=null&&(s.textContent=n),s}function Qt(){const e=u.remainingToConfirm(),t=a("confirmBtn");t.disabled=e.length>0,t.title=e.length?`Still to confirm: ${e.join(", ")}.`:"";const n=u.gateItemCount();a("gateNote").textContent=e.length?`${n-e.length} of ${n} confirmed. Next: ${e[0]}.`:"",a("gateNote").classList.toggle("done",e.length===0)}{const e=a("reviewActions"),t=a("statusLine"),n=a("reviewSide"),s=a("actionRow"),i=a("actionDock"),r=i.firstElementChild,c=()=>{i.hidden&&(n.style.minHeight=`${n.offsetHeight}px`,n.style.minWidth=`${n.offsetWidth}px`,r.append(t,e),i.hidden=!1,document.body.classList.add("docked"),i.setAttribute("data-leaving",""),requestAnimationFrame(()=>i.removeAttribute("data-leaving")))},l=()=>{i.hidden||(n.prepend(e),s.prepend(t),n.style.minHeight="",n.style.minWidth="",i.hidden=!0,document.body.classList.remove("docked"))},o=document.querySelector("header.app-header");let d=null;const f=()=>{d?.disconnect();const h=Math.round(o?.getBoundingClientRect().height||64);d=new IntersectionObserver(([y])=>y.isIntersecting?l():c(),{rootMargin:`-${h}px 0px 0px 0px`,threshold:0}),d.observe(n)};if(f(),o&&"ResizeObserver"in window){let h=Math.round(o.getBoundingClientRect().height);new ResizeObserver(()=>{const y=Math.round(o.getBoundingClientRect().height);y!==h&&(h=y,f())}).observe(o)}}if(qs(),Ot=Ks(u.getProject()),await Ot,N(),ge(u.getProject()),Qt(),Yt().length?V():(io(),Tt()),location.hash==="#fix"||location.hash==="#labels"){location.hash==="#fix"&&(a("fixTools").open=!0);const e=location.hash==="#fix"?a("fixTools"):a("stage");requestAnimationFrame(()=>e.scrollIntoView({block:"center"}))}{let v=function(p){if(ce){const x=ce.T,q=k(H);return{key:"both",pxW:S.naturalWidth,pxH:S.naturalHeight,layers:{wf:c,src:Sn(x)},content:Ps(jt(r(S)),q?Ms(q,x):Sn(x))}}return p==="src"?{key:"src",pxW:H.naturalWidth,pxH:H.naturalHeight,layers:{src:c},content:jt(k(H))}:{key:"wf",pxW:S.naturalWidth,pxH:S.naturalHeight,layers:{wf:c},content:jt(r(S))}},$=function(){h=e.clientWidth;const p=document.querySelector("header.app-header")?.offsetHeight||56,x=e.getBoundingClientRect().top+window.scrollY,q=a("checkPanel"),se=q&&q.getBoundingClientRect().bottom<=e.getBoundingClientRect().top,ee=window.innerHeight-x-56,he=Math.max(240,window.innerHeight-p-132),Xe=!se&&ee>=360?ee:he;y=Ts(d,h,220,Xe),e.style.height=`${y}px`,Bt=`${h}x${window.innerHeight}`},B=function(){if(!d||!h)return;f=As(d,f,h,y);const p=l==="cmp"&&!!ce;for(const[se,ee]of[["wf",T],["src",pe]]){const he=d.layers[se],Xe=!!he&&(l==="cmp"||l===se);if(ee.hidden=!Xe,!Xe)continue;const Ge=Ns(d,f,he,h,y);ee.style.left=`${Ge.left}px`,ee.style.top=`${Ge.top}px`,ee.style.width=`${Ge.width}px`,ee.style.height=`${Ge.height}px`,ee.dataset.shownW=String(Ge.width),ee.dataset.shownL=String(Ge.left)}const x=a("rings");x.hidden=T.hidden;for(const se of["left","top","width","height"])x.style[se]=T.style[se];if(t.hidden=!p,a("tagSrc").hidden=a("tagWf").hidden=!p,p){const se=h*o/100;t.style.left=`${o}%`,t.setAttribute("aria-valuenow",String(Math.round(o)));const ee=+pe.dataset.shownL,he=+pe.dataset.shownW,Xe=+T.dataset.shownL;pe.style.clipPath=`inset(0 ${Math.max(0,ee+he-se)}px 0 0)`,T.style.clipPath=`inset(0 0 0 ${Math.max(0,se-Xe)}px)`}else pe.style.clipPath="",T.style.clipPath="";const q="var(--sheet-paper)";e.style.background=p?`linear-gradient(to right, ${q} ${h*o/100}px, #fff ${h*o/100}px)`:l==="src"?q:"",e.classList.toggle("can-pan",f.z>1.001),clearTimeout(j),j=setTimeout(C,140)},C=function(){const p=Math.min(window.devicePixelRatio||1,3);if(!T.hidden){const x=En(+T.dataset.shownW,p,L,A,S.naturalWidth);Math.abs(x-xe)/xe>.1&&(xe=x,N())}if(!pe.hidden){const x=En(+pe.dataset.shownW,p,Fe,He,H.naturalWidth);Math.abs(x-qe)/qe>.1&&(qe=x,Et())}},Y=function(){const p=U()?"Pinch to zoom.":"Pinch or press Ctrl and scroll to zoom.",x=ce?"":"Your plan and our drawing are framed differently, so they show one at a time. ",q=U()?"Tap":"Click",se=Mn?"; moving one is free, the image is not made again":"",ee=l==="cmp"?`Drag the handle to compare. ${q} a gold label to fix it${se}.`:l==="src"?a("showPins").checked?"A number marks every space we found.":"":`${q} a gold label to fix it, or drag it to the right room${se}.`;s.textContent=`${x}${ee} ${p}`.trim()},W=function(p){p==="cmp"&&!ce&&(p="src"),l=p;const x=v(p);(!d||x.key!==d.key)&&(d=x,f=kt(d),$());for(const q of n.querySelectorAll('[role="tab"]'))q.setAttribute("aria-selected",String(q.dataset.view===p));Y(),B()},Ce=function(p){if(E||!f||f.z<=1.001)return;const x=P(p);_={id:p.pointerId,x:x.x,y:x.y};try{e.setPointerCapture(p.pointerId)}catch{}e.classList.add("panning")};const e=a("stage"),t=a("sweepHandle"),n=a("viewWhich"),s=a("stageNote"),i=new WeakMap,r=p=>(i.has(p)||i.set(p,Ss(p)),i.get(p)),c={x0:0,y0:0,x1:1,y1:1};let l="wf",o=50,d=null,f=null,h=0,y=0;const b=R?.houseBox&&R.houseBox.w>0&&R.houseBox.h>0?R.houseBox:null,k=p=>b||r(p);let j=0;const U=()=>matchMedia("(pointer: coarse)").matches;n.onclick=p=>{const x=p.target.closest("[data-view]");if(!(!x||x.getAttribute("aria-selected")==="true")){for(const q of n.querySelectorAll('[role="tab"]'))q.setAttribute("aria-selected",String(q===x));Co(()=>{W(x.dataset.view),So(e)})}},vo(n);const F=(p,x=h/2,q=y/2)=>{f=Cn(d,f,p,x,q,h,y),B()};a("zoomIn").onclick=()=>F(1.5),a("zoomOut").onclick=()=>F(1/1.5),a("zoomFit").onclick=()=>{f=kt(d),B()};const P=p=>{const x=e.getBoundingClientRect();return{x:p.clientX-x.left,y:p.clientY-x.top}};e.addEventListener("wheel",p=>{if(!p.ctrlKey)return;p.preventDefault();const x=P(p);F(Math.exp(-p.deltaY*(p.deltaMode?.05:.01)),x.x,x.y)},{passive:!1}),e.addEventListener("dblclick",p=>{if(p.target.closest("#sweepHandle"))return;if(p.target===T){const q=T.getBoundingClientRect(),se=(p.clientX-q.left)*(L/q.width),ee=(p.clientY-q.top)*(A/q.height);if(tt.some(he=>se>=he.rect.x&&se<=he.rect.x+he.rect.w&&ee>=he.rect.y&&ee<=he.rect.y+he.rect.h))return}const x=P(p);f.z>1.001?(f=kt(d),B()):F(2.5,x.x,x.y)});const z=new Map;let E=null,_=null;const ue=()=>{const p=[...z.values()];return{x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}};e.addEventListener("pointerdown",p=>{if(!p.target.closest("#sweepHandle")&&(z.set(p.pointerId,P(p)),z.size===2)){O=null,ke=null,_=null,N(),e.classList.remove("panning"),E=ue();try{e.setPointerCapture(p.pointerId)}catch{}p.stopPropagation()}},!0),e.addEventListener("pointermove",p=>{if(z.has(p.pointerId)){if(z.set(p.pointerId,P(p)),E&&z.size>=2){const x=ue();f=Cn(d,f,E.d?x.d/E.d:1,x.x,x.y,h,y),f=$n(d,f,x.x-E.x,x.y-E.y,h,y),E=x,B(),p.stopPropagation()}else if(_&&_.id===p.pointerId){const x=z.get(p.pointerId);f=$n(d,f,x.x-_.x,x.y-_.y,h,y),_.x=x.x,_.y=x.y,B()}}},!0);const ve=p=>{z.delete(p.pointerId),z.size<2&&(E=null),_&&_.id===p.pointerId&&(_=null,e.classList.remove("panning"))};e.addEventListener("pointerup",ve,!0),e.addEventListener("pointercancel",ve,!0),pe.addEventListener("pointerdown",p=>Ce(p));let Pe=!1;const Zt=p=>{const x=e.getBoundingClientRect();o=Math.max(0,Math.min(100,(p-x.left)/x.width*100)),B()},en="pr.sweepUsed";try{localStorage.getItem(en)&&t.classList.add("used")}catch{}const tn=()=>{t.classList.add("used");try{localStorage.setItem(en,"1")}catch{}};t.addEventListener("pointerdown",p=>{p.preventDefault(),t.setPointerCapture(p.pointerId),tn(),Pe=!0,Zt(p.clientX)}),t.addEventListener("pointermove",p=>{Pe&&Zt(p.clientX)});const nn=()=>{Pe=!1};t.addEventListener("pointerup",nn),t.addEventListener("pointercancel",nn),t.addEventListener("keydown",p=>{const x={ArrowLeft:-4,ArrowRight:4,Home:-100,End:100}[p.key];x!==void 0&&(p.preventDefault(),tn(),o=Math.max(0,Math.min(100,o+(p.shiftKey?x*3:x))),B())});let on=0,Bt="";const sn=()=>{clearTimeout(on),on=setTimeout(()=>{if(!d)return;const p=`${e.clientWidth}x${window.innerHeight}`;if(p===Bt)return;Bt=p;const x=!f||f.z<=1.001;$(),x&&(f=kt(d)),B()},60)};new ResizeObserver(sn).observe(e.parentElement),addEventListener("resize",sn);let an=null;const ko={spaces:"src",nothingAdded:"cmp",stairs:"cmp",dims:"cmp"};te={beginPan:Ce,follow(p){if(p===an)return;an=p;const x=ko[p];if(!x||Q||w)return;const q=x==="cmp"&&!ce?"wf":x;q!==l&&W(q)},editable(){l==="src"&&W(ce?"cmp":"wf")},notes:Y,toDrawing(){l!=="wf"&&W("wf")},compare(){W(ce?"cmp":"src");const p=!matchMedia("(prefers-reduced-motion: reduce)").matches,x=document.querySelector("header.app-header")?.offsetHeight||56;a("stagePanel").style.scrollMarginTop=`${x+8}px`,a("stagePanel").scrollIntoView({block:"start",behavior:p?"smooth":"auto"})},refit(){a("viewCmp").hidden=!ce,d=null,W(l==="cmp"&&!ce?"wf":l)}},a("viewCmp").hidden=!ce,W(ce?"cmp":"wf"),te.follow(Ht)}
+</script>
+</body>
+</html>

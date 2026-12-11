@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-Jc/isErUVHsRyR9GIOytXHQlUplZJfqXpIAOX5PtyHA=' 'sha256-bl6h3wF672qdqD5ugjVJCCPwQ/RzOzdVyc7dz6A7Iqo=' 'sha256-ghUEo3D8yzgROr/3uNO6qrO12kCmjOlBhrY22ZAJnRs=' 'sha256-fXMsWQMkL8zo3PYoBkQ5QqkKyN6MUv0qvjy0oO71eeo=' 'sha256-XzZs7EmKRe15hUJBrm8IT10JjZjeZFA4Y8c2++OKI2Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<script>(function(){try{if(window.top===window.self||window.top.location.origin===location.origin)return}catch(e){}document.documentElement.style.setProperty("display","none","important");try{window.top.location.replace(location.href)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Projects · StyloPlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;500&family=Inter:wght@400;600;700&family=Montserrat:wght@400;600&family=DM+Sans:wght@400;600&family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Lato:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/ui.css?v=d6e592eb1c61">
+<script>/* A password-reset link: hide the account until its question is up (auth-ui.js newPasswordDialog). */if(/(^#|&)type=recovery(&|$)/.test(location.hash))document.documentElement.classList.add("recovering");</script>
+<script>try{var t=localStorage.getItem("pr-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<style>
+  
+  
+  body { --page-max: 1600px; }
+  main { padding-block: var(--s-2) var(--s-6); }
+  .panel { margin-bottom: 16px; }
+  .panel h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.005em; }
+  .phead { display: flex; align-items: center; gap: 12px 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  
+  .busy { font-size: 12.5px; color: var(--ink-3); min-height: 0; }
+  .busy:not(:empty) { margin-top: 12px; }
+  .busy.is-done { color: var(--ok); }
+  .busy.is-warn { color: var(--warn); }
+
+  
+  
+  .fold { background: none; border: 0; padding: 0.4em 0.15em; margin-left: -0.15em;
+          display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .fold:hover { background: none; }
+  .fold .chev { color: var(--ink-3); font-size: 11px; transition: transform .15s ease; }
+  
+  
+  .page-head { padding-bottom: 0; }
+  #list { margin-top: var(--s-5); }
+
+  #list, #archivedList { display: grid; gap: var(--s-4);
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+  
+  
+  .panel .fold-body { display: grid; grid-template-rows: 0fr;
+    transition: grid-template-rows var(--d-overlay) var(--ease); }
+  .panel:not(.collapsed) .fold-body { grid-template-rows: 1fr; }
+  
+  .panel .fold-body > * { overflow: hidden; min-height: 0;
+    visibility: visible; transition: visibility 0s; }
+  .panel.collapsed .fold-body > * { visibility: hidden;
+    transition: visibility 0s var(--d-overlay); }
+  @media (prefers-reduced-motion: reduce) {
+    .panel .fold-body, .nextup, .chev { transition: none; }
+  }
+
+  
+  .phead { height: 48px; display: flex; align-items: center; gap: var(--s-2);
+    flex-wrap: nowrap; margin: 0; }
+  .phead h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; }
+  .pcount { font-family: var(--mono); font-size: var(--t-12); color: var(--ink-2);
+    white-space: nowrap; }
+  .fold .pstatus { height: 44px; display: flex; align-items: center; gap: var(--s-2);
+    overflow: hidden; }
+  .pstatus .sum { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; font-size: var(--t-13); color: var(--ink-2); }
+  .pips { display: flex; gap: 4px; flex: none; }
+  .pip { width: 8px; height: 8px; border-radius: 999px; background: var(--line-strong); }
+  .pip.on { background: var(--ok); }
+
+  
+  .thumb { position: relative; }
+  .thumb .tag { position: absolute; left: var(--s-2); bottom: var(--s-2);
+    font-family: var(--mono); font-size: var(--t-11); padding: 2px 8px;
+    border-radius: var(--r-chip); background: var(--surface); color: var(--ink-2);
+    border: 1px solid var(--line); }
+
+  
+  
+  .fold { display: block; width: 100%; text-align: left; background: none;
+    border: 0; padding: 0; margin: 0; color: inherit; cursor: pointer; }
+  .fold .phead { display: flex; align-items: center; gap: var(--s-2);
+    height: 48px; padding: 0; }
+  .foldcue { display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s-2); padding: var(--s-2) 0; }
+  .foldtext { font-size: var(--t-13); color: var(--ink-2); }
+  .fold:hover .foldtext { color: var(--accent); }
+  
+  .foldtext.is-said { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+  .foldcue .chevbox { margin-left: auto; }
+
+  
+  .chevbox { width: 32px; height: 32px; display: grid; place-items: center;
+    flex: none; border-radius: var(--r-ctl); color: var(--ink-2);
+    transition: background var(--d-micro) var(--ease); }
+  .chev { transition: transform var(--d-std) var(--ease); }
+  
+  .panel:not(.collapsed) .chev { transform: rotate(-90deg); }
+  .pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; font: 500 var(--t-17)/1.3 var(--display); }
+  .fold:hover .chevbox { background: var(--neutral-soft); color: var(--ink); }
+  .fold:hover .pname { color: var(--accent); }
+  .fold:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  
+  .floorlist { list-style: none; margin: 0; padding: 0; }
+  .addFloorRow { margin: var(--s-2) 0 0; }
+  
+  .floorrow { display: flex; align-items: center; }
+  .floorrow .floorlink { flex: 1; min-width: 0; }
+  
+  .floorrow .floorlink { padding-right: var(--s-2); }
+  
+  .fl-more { flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; padding: 0; margin-right: calc(var(--s-1) * -1);
+    background: none; border: 1px solid transparent; border-radius: var(--r-ctl);
+    color: var(--ink-2); cursor: pointer; font: inherit; }
+  .fl-more:hover, .fl-more:focus-visible { color: var(--ink); border-color: var(--line-strong); }
+  
+  @media (pointer: coarse) { .fl-more { width: 44px; height: 44px; margin-right: calc(var(--s-2) * -1); } }
+  .floorlink { display: flex; align-items: center; gap: var(--s-2);
+    padding: var(--s-2) var(--s-3); border-radius: var(--r-ctl);
+    text-decoration: none; color: inherit; }
+  .floorlink:hover { background: var(--neutral-soft); }
+  .fl-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .fl-name { font-size: var(--t-15); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  
+  .fl-meta { font-size: var(--t-13); color: var(--ink-2);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  
+  .fl-next { display: inline-flex; align-items: center; gap: var(--s-1); flex: none;
+    min-height: 32px; padding: 0 var(--s-3);
+    font-size: var(--t-13); font-weight: 600; color: var(--accent);
+    white-space: nowrap;
+    background: var(--surface);
+    border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+    border-radius: var(--r-ctl);
+    transition: background var(--d-micro) var(--ease), color var(--d-micro) var(--ease),
+                border-color var(--d-micro) var(--ease); }
+  .floorlink:hover .fl-next, .floorlink:focus-visible .fl-next {
+    background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  
+  @media (prefers-reduced-motion: reduce) { .fl-next { transition: none; } }
+  
+  .floorlink.is-next .fl-next, .floorlink.is-next:hover .fl-next, .floorlink.is-next:focus-visible .fl-next {
+    background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  
+  .floorlist { container-type: inline-size; }
+  @container (max-width: 470px) {
+    .floorlink { flex-wrap: wrap; row-gap: var(--s-2); }
+    .fl-next { flex: 1 0 100%; justify-content: center; }
+    
+    .floorrow { align-items: flex-start; }
+    .fl-more { margin-top: var(--s-1); }
+    
+    .floorrow { position: relative; --icon: 32px; }
+    .floorrow .floorlink { margin-inline: calc(var(--s-3) * -1); padding-right: var(--s-3); }
+    .fl-main { padding-right: calc(var(--icon) + var(--s-3)); }
+    .floorrow .fl-more { position: absolute; top: var(--s-3); right: 0; margin: 0; }
+    .fl-next { min-height: 36px; font-size: var(--t-15); color: var(--ink); border-color: var(--line-strong); }
+    .floorlink:hover .fl-next, .floorlink:focus-visible .fl-next {
+      background: var(--surface-2); color: var(--ink); border-color: var(--line-strong); }
+    
+    .fl-next { flex: 0 0 auto; justify-content: flex-start; margin-left: calc(8px + var(--s-2)); min-height: 32px; font-size: var(--t-13); }
+    
+    .floorrow .fl-main { flex: 1 0 calc(100% - 8px - var(--s-2)); box-sizing: border-box; }
+  }
+  @container (max-width: 470px) {
+    
+    .floorrow .floorlink:has(.fl-next--go) { flex-wrap: nowrap; padding-right: calc(var(--icon) + var(--s-3)); }
+    .floorrow .floorlink:has(.fl-next--go) .fl-main { flex: 1 1 0; padding-right: 0; }
+    .fl-next--go, .floorlink:hover .fl-next--go, .floorlink:focus-visible .fl-next--go {
+      min-height: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--ink-2); }
+    .fl-next--go .fl-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @container (max-width: 470px) {
+    @media (pointer: coarse) {
+      .floorrow { --icon: 44px; }
+      .floorrow .fl-more { top: var(--s-1); }
+      .fl-next { min-height: 44px; }
+    }
+  }
+  
+  @supports not (container-type: inline-size) {
+    @media (max-width: 560px) {
+      .floorlink { flex-wrap: wrap; row-gap: var(--s-2); }
+      .fl-next { flex: 1 0 100%; justify-content: center; }
+      .floorrow { align-items: flex-start; }
+      .fl-more { margin-top: var(--s-1); }
+    }
+  }
+  .dot--idle { background: var(--line-strong); }
+
+  
+  .nextup { padding: 0 0 var(--s-3); overflow: hidden;
+    max-height: 96px; opacity: 1;
+    transition: max-height var(--d-overlay) var(--ease),
+                opacity var(--d-std) var(--ease),
+                padding var(--d-overlay) var(--ease); }
+  .nextup .nextbtn { width: 100%; }
+  
+  .nextup .nextbtn { white-space: normal; line-height: 1.3; padding-block: var(--s-2); }
+  
+  .panel:not(.collapsed) .nextup { max-height: 0; opacity: 0; padding-bottom: 0;
+    visibility: hidden; transition: max-height var(--d-overlay) var(--ease),
+                                    opacity var(--d-std) var(--ease),
+                                    padding var(--d-overlay) var(--ease),
+                                    visibility 0s var(--d-overlay); }
+  
+  .archive .panel:not(.collapsed) .nextup { max-height: 96px; opacity: 1;
+    padding-bottom: var(--s-3); visibility: visible; transition-delay: 0s; }
+
+  
+  
+  .panel[data-project] { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .panel[data-project] > * { grid-column: 1 / -1; }
+  .panel[data-project] > .fold { grid-row: 1; }
+  .panel[data-project] > .projMenuBtn { grid-row: 1; grid-column: 2; align-self: start;
+    width: 32px; min-height: 32px; margin: 8px 0 0 0; z-index: 1; color: var(--ink-2); }
+  .panel[data-project] .fold .phead { padding-right: var(--s-7); }
+  @media (pointer: coarse) {
+    .panel[data-project] > .projMenuBtn { width: 44px; min-height: 44px; margin: 2px 0 0 0; }
+  }
+  
+  .fold--one .pcount { display: none; }
+  
+  .fold--one.is-inert { cursor: default; }
+  .fold--one.is-inert:hover .pname { color: inherit; }
+  
+  .onecue { display: flex; align-items: center; justify-content: space-between;
+    gap: var(--s-2); padding: var(--s-2) 0; }
+  .onecue .addFloorRow { margin: 0; }
+  .onecue-acts { display: inline-flex; gap: var(--s-1); align-items: center; }
+  
+  .onecue-name { font: 400 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase;
+                 color: var(--ink-3); margin-right: var(--s-1); max-width: 12ch; overflow: hidden;
+                 text-overflow: ellipsis; white-space: nowrap; }
+  .onecue, .foldcue { min-height: 48px; box-sizing: border-box; }
+  @media (pointer: coarse) { .onecue, .foldcue { min-height: 60px; } }   
+  
+  .panel[data-project] > .busy { padding: 0; }
+  
+  .busy-x { display: flex; align-items: flex-start; gap: var(--s-2); }
+  .busy-x > span { flex: 1; }
+  .busy-x > button { flex: none; width: 28px; height: 28px; margin: -5px -6px 0 0; border: 0; border-radius: 4px;
+                     background: transparent; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+  .busy-x > button:hover { background: var(--surface-2, rgba(127,127,127,.15)); }
+  @media (pointer: coarse) { .busy-x > button { width: 44px; height: 44px; margin: -13px -14px 0 0; } }
+  .panel[data-project].collapsed > .busy:not(:empty) { margin-top: 0; padding-bottom: var(--s-3); }
+
+  
+  .projmenu { margin: auto; border: 1px solid var(--line); border-radius: var(--r-ctl);
+    background: var(--surface); color: var(--ink); box-shadow: var(--e-2);
+    padding: var(--s-1); min-width: 240px; }
+  .projmenu::backdrop { background: rgba(20,18,15,.4); }
+  
+  .projmenu:popover-open {
+    opacity: 1; transform: none; transform-origin: top center;
+    transition: opacity var(--d-std) var(--ease), transform var(--d-std) var(--ease);
+  }
+  @starting-style { .projmenu:popover-open { opacity: 0; transform: scale(.97); } }
+  @supports (overlay: auto) {
+    .projmenu {
+      opacity: 0; transform: scale(.99); transform-origin: top center;
+      transition: opacity var(--d-micro) var(--ease), transform var(--d-micro) var(--ease),
+                  overlay var(--d-micro) allow-discrete, display var(--d-micro) allow-discrete;
+    }
+    .projmenu:popover-open {
+      transition: opacity var(--d-std) var(--ease), transform var(--d-std) var(--ease),
+                  overlay var(--d-std) allow-discrete, display var(--d-std) allow-discrete;
+    }
+  }
+
+  
+  @supports (anchor-name: --a) {
+    
+    .projmenu {
+      position-area: block-end span-inline-start;
+      margin: var(--s-1) 0 0;
+      position-try-fallbacks: block-start span-inline-start,
+                              block-end span-inline-end,
+                              block-start span-inline-end;
+    }
+    .projmenu::backdrop { background: transparent; }
+  }
+  .pm-head { display: flex; justify-content: space-between; gap: var(--s-3);
+    padding: var(--s-2) var(--s-3); font: 500 var(--t-15)/1.3 var(--display);
+    border-bottom: 1px solid var(--line); margin-bottom: var(--s-1); }
+  .projmenu button { display: flex; width: 100%; justify-content: flex-start;
+    flex-direction: column; align-items: flex-start; gap: 2px;
+    min-height: 40px; padding: var(--s-2) var(--s-3); border: 0; background: transparent;
+    color: var(--ink); border-radius: var(--r-chip); text-align: left; }
+  .projmenu button:hover:not(:disabled) { background: var(--neutral-soft); }
+  .projmenu button:disabled { color: var(--ink-3); }
+  
+  
+  .pm-sub { font-size: var(--t-12); color: var(--ink-3); font-weight: 400; }
+  button:disabled .pm-sub { color: var(--ink-3); }
+
+  
+  .ps-head { display: flex; align-items: center; gap: var(--s-3); flex-wrap: wrap; }
+  .ps-head h2 { margin: 0; overflow-wrap: anywhere; }
+  .ps-row { padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+  .ps-row:last-child { border-bottom: 0; }
+  .ps-floor { display: block; font-weight: 600; margin-bottom: var(--s-1); }
+  .ps-acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  
+  .ps-acts .btn { padding: 0 var(--s-3); }
+  
+  .ps-floors { max-height: min(46vh, 340px); overflow-y: auto; }
+  .ps-kit { display: block; margin: var(--s-3) 0 0; }
+  .ps-kit select { display: block; width: 100%; margin-top: var(--s-1); }
+  .ps-kitnote { margin: var(--s-1) 0 var(--s-3); }
+
+  .menu { position: relative; flex: none; }
+  .menu > summary { list-style: none; cursor: pointer; width: 32px; height: 32px;
+    display: grid; place-items: center; border-radius: var(--r-ctl); color: var(--ink-2); }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary:hover { background: var(--neutral-soft); color: var(--ink); }
+  .menu[open] > summary { background: var(--neutral-soft); color: var(--ink); }
+  .menu .sheet { position: absolute; right: 0; top: 36px; z-index: 5; min-width: 190px;
+    display: flex; flex-direction: column; padding: var(--s-1);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r-ctl); box-shadow: var(--e-2); }
+  .menu .sheet button { justify-content: flex-start; width: 100%; border: 0;
+    background: transparent; min-height: 36px; padding: 0 var(--s-3);
+    border-radius: var(--r-chip); color: var(--ink); text-align: left; }
+  .menu .sheet button:hover:not(:disabled) { background: var(--neutral-soft); }
+  .menu .sheet button:disabled { color: var(--ink-3); }
+
+  
+  .thumb { display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: var(--s-3);
+    border: 1px solid var(--line); border-radius: var(--r-ctl);
+    background: var(--surface-2) center/contain no-repeat; }
+  
+  
+  
+  .first-steps { margin: 12px auto 0; padding-left: 20px; max-width: 32rem; text-align: left; color: var(--ink-2); font-size: 14px; line-height: 1.7; }
+  .first-steps b { color: var(--ink); }
+  .thumb--empty { display: flex; align-items: center; justify-content: center; gap: var(--s-2);
+    font-size: var(--t-13); color: var(--ink-3); aspect-ratio: auto; min-height: 44px;
+    background: none; border: 1px dashed var(--line-strong); }
+  .thumb--empty svg { flex: none; }
+  .panel.collapsed .fold .chev { transform: rotate(90deg); }
+  .panel.collapsed .phead { margin-bottom: 0; }
+  @media (prefers-reduced-motion: reduce) { .fold .chev { transition: none; } }
+
+  
+  .reuse-list { display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+  .reuse-opt { display: flex; align-items: baseline; gap: 12px; width: 100%; text-align: left;
+               padding: 12px 12px; background: var(--surface);
+               border: 1px solid var(--line-strong); border-radius: var(--r-ctl); cursor: pointer; }
+  .reuse-opt:hover { border-color: var(--accent); background: var(--surface-2); }
+  .reuse-opt[aria-pressed="true"] { border-color: var(--accent);
+                                    box-shadow: 0 0 0 3px var(--accent-soft); }
+  .reuse-opt b { font-weight: 600; }
+  .reuse-opt .meta { margin-left: auto; font-size: 12px; color: var(--ink-2); }
+  .reuse-empty { font-size: 13px; color: var(--ink-2); padding: 4px 0; }
+  
+  .just-added { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+  
+  .floorrow.just-added { border-radius: var(--r-ctl); transition: box-shadow .6s ease; }
+
+  .hist-list { display: flex; flex-direction: column; gap: 16px; max-height: 60vh; overflow-y: auto; }
+  .hist-v { border-left: 2px solid var(--line-strong); padding-left: 12px; }
+  .hist-v h4 { margin: 0 0 2px; font-size: 13px; font-weight: 600; }
+  .hist-v .when { font-size: 12px; color: var(--ink-2); }
+  .hist-v ul { margin: 8px 0 0; padding-left: 16px; font-size: 12.5px; line-height: 1.6; }
+  .hist-v .same { font-size: 12.5px; color: var(--ink-2); margin-top: 8px; }
+  
+  
+  
+  .archive { margin-top: var(--s-5); padding-inline: max(var(--gutter), (100% - var(--page-max)) / 2); }
+  .archive > summary { cursor: pointer; font-size: 12px; color: var(--ink-2);
+                       padding: 8px 2px; list-style: none; }
+  .archive > summary::-webkit-details-marker { display: none; }
+  .archive > summary::before { content: '▸ '; color: var(--ink-3); }
+  .archive[open] > summary::before { content: '▾ '; }
+  .archive > summary:hover { color: var(--ink); }
+  .archive .panel { opacity: .78; }
+  .archive .panel:hover { opacity: 1; }
+
+  
+  .undo-notice { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 60;
+    width: min(560px, calc(100vw - 32px)); box-sizing: border-box;
+    display: flex; align-items: center; gap: 16px; padding: 12px 16px 15px;
+    background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 6px;
+    box-shadow: var(--e-2); overflow: hidden; font-size: 14px; line-height: 1.4; }
+  .undo-notice[hidden] { display: none; }
+  .undo-notice p { flex: 1; margin: 0; color: var(--ink-2); }
+  .undo-notice b { color: var(--ink); }
+  .undo-notice .un-undo { color: var(--accent); border-color: var(--accent); }
+  .undo-notice .un-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+    background: var(--paid); transform-origin: left center; }
+  @media (prefers-reduced-motion: reduce) { .undo-notice .un-bar { transition: none !important; } }
+  
+  .drop-cover { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; pointer-events: none;
+                background: color-mix(in oklab, var(--paper) 82%, transparent); }
+  .drop-cover[hidden] { display: none; }
+  .drop-cover > div { padding: var(--s-5) var(--s-6); border: 2px dashed var(--accent); border-radius: var(--r-ctl);
+                      background: var(--surface); color: var(--ink); font: 600 var(--t-17, 17px)/1.3 var(--sans); }
+</style>
+<!-- modulepreload, written by tools/build-site.mjs -->
+<link rel="modulepreload" href="./src/ask.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/supabase-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/api-origin.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/google-signin.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth-ui.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/captcha.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/buy.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/packs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/store.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/palettes.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/house-style.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/versions.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/listing.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/artifacts.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/chrome.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/floor-context.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/events.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/render-history.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/compositor.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/formats.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/footer.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/spec-strip.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/patch.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/plan-trim.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/ink.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/recolour.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/text-runs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/xmp.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/label-frame.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sweep-fit.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/registration.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/eraser.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/theme3d.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/render-keep.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/published-paths.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/published-withdraw.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/delete-flow.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/pdf.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/report.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/doc-style.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/room-schedule.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-style.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-plan.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/project-name.js?v=d6e592eb1c61" fetchpriority="low">
+</head>
+<body>
+<a class="skip" href="#list">Skip to content</a>
+
+<header class="app-header"></header>
+<script>/* THE HEADER AS IT WAS WHEN THE LAST PAGE WAS LEFT, in this page's first frame (keepHeader, src/chrome.js). */(function(){try{var h=document.querySelector("header.app-header"),s=JSON.parse(sessionStorage.getItem("pr.header")||"null");if(!h||!s||h.firstChild)return;var q=new URLSearchParams(location.search),f=location.pathname.split("/").pop()||"index.html";if(f==="index.html")f="projects.html";h.className=s.cls;h.innerHTML=s.html;if(s.floor!==(q.get("p")||"")+"/"+(q.get("f")||""))h.querySelectorAll(".crumbs,.pipeline").forEach(function(n){n.remove()});h.querySelectorAll(".pipeline a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href");a.removeAttribute("data-href")});h.querySelectorAll(".pipeline a[href],.libnav a").forEach(function(a){if((a.getAttribute("href")||"").split("?")[0]===f)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});var o=s.mark,n=o&&h.querySelector("."+o.bar+" a[aria-current]");if(n&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var b=h.getBoundingClientRect(),r=n.getBoundingClientRect();if(r.width&&Math.abs(r.left-b.left-o.x)>2){var m=document.createElement("i");m.className="nav-slide";m.setAttribute("aria-hidden","true");var E=Math.max(o.w,r.width)*1.25;m.style.cssText="top:"+(r.bottom-2)+"px;width:"+E+"px;transform:translateX("+(b.left+o.x)+"px) scaleX("+o.w/E+")";document.body.appendChild(m);h.classList.add("slide-"+o.bar);m.getBoundingClientRect();var L=r.left,X=r.width,s0=performance.now(),k=s0;m.style.transform="translateX("+L+"px) scaleX("+X/E+")";requestAnimationFrame(function step(){var t=h.querySelector("."+o.bar+" a[aria-current]"),q=t&&t.getBoundingClientRect(),now=performance.now();if(q&&q.width&&(q.left!==L||q.width!==X)){L=q.left;X=q.width;if(X>E){E=X;m.style.width=E+"px"}m.style.transform="translateX("+L+"px) scaleX("+X/E+")";m.style.top=q.bottom-2+"px";k=now}if((now-k<350||!h.hasAttribute("data-drawn")||document.fonts&&document.fonts.status!=="loaded")&&now-s0<2500)requestAnimationFrame(step);else{m.remove();h.classList.remove("slide-"+o.bar)}})}}}catch(e){}})();</script>
+<div class="page-head">
+  <h1>Projects</h1>
+  
+  <div class="actions">
+    
+    <input type="file" id="planFile" accept="application/pdf,image/png,image/jpeg,image/webp" hidden>
+    <button id="newProject" class="btn btn--primary">New project</button>
+  </div>
+</div>
+<main id="list" tabindex="-1"></main>
+<div id="dropCover" class="drop-cover" hidden aria-hidden="true"><div>Drop the plan to start a new project</div></div>
+
+
+<dialog id="reuseDlg">
+  <h3 id="reuseTitle" style="margin:0 0 8px">Reuse this plan</h3>
+  <p class="subtle" id="reuseLead" style="margin:0 0 16px"></p>
+  <div id="reuseList" class="reuse-list"></div>
+  <label class="fld" for="reuseNew" id="reuseNewLabel" style="margin-top:16px"></label>
+  <input type="text" id="reuseNew" placeholder="Project name">
+  <div class="row" style="margin-top:16px; justify-content:flex-end">
+    <button id="reuseCancel" class="btn btn--quiet">Cancel</button>
+    <button id="reuseGo" class="btn btn--primary">Copy floor</button>
+  </div>
+</dialog>
+
+
+<dialog id="nameDlg">
+  <h3 id="nameTitle" style="margin:0 0 8px"></h3>
+  <p class="subtle" id="nameLead" style="margin:0 0 16px"></p>
+  <label class="fld" for="nameField" id="nameLabel"></label>
+  <input type="text" id="nameField" autocomplete="off">
+  <div class="row" style="margin-top:16px; justify-content:flex-end">
+    <button id="nameCancel" class="btn btn--quiet">Cancel</button>
+    <button id="nameGo" class="btn btn--primary"></button>
+  </div>
+</dialog>
+
+
+
+<dialog id="histDlg">
+  <h3 id="histTitle" style="margin:0 0 8px"></h3>
+  <p class="subtle" id="histLead" style="margin:0 0 16px"></p>
+  <div id="histList" class="hist-list"></div>
+  <div class="row" style="margin-top:16px; justify-content:flex-end">
+    <button id="histClose" class="btn btn--quiet">Close</button>
+  </div>
+</dialog>
+
+<script type="module">import{askConfirm as I,dropWhenFaded as Oe}from"./src/ask.js?v=d6e592eb1c61";import{signOffName as He,onAuthChange as Y,authState as R}from"./src/auth.js?v=d6e592eb1c61";import{openSignIn as Be,doorFor as Ue}from"./src/auth-ui.js?v=d6e592eb1c61";import{renderChrome as _e}from"./src/chrome.js?v=d6e592eb1c61";import{track as U}from"./src/events.js?v=d6e592eb1c61";await _e();import*as h from"./src/store.js?v=d6e592eb1c61";import{renderedAt as Ke}from"./src/render-history.js?v=d6e592eb1c61";import{composeAll as We}from"./src/compositor.js?v=d6e592eb1c61";import{labelsOnRender as Ge}from"./src/label-frame.js?v=d6e592eb1c61";import{applyErases as Ye}from"./src/review/eraser.js?v=d6e592eb1c61";import{getArtifact as Ve,getArtifactUrl as ne,scopeFor as x,styledKind as re,resolveStyled as V,STYLED_KINDS as Je,deleteScope as ae,copyScope as Xe,deleteArtifact as se,putArtifact as ie,putLocalArtifact as ze}from"./src/artifacts.js?v=d6e592eb1c61";import{lookOfImage as Qe}from"./src/model3d/theme3d.js?v=d6e592eb1c61";import{floorBehind as Ze}from"./src/render-keep.js?v=d6e592eb1c61";import{floorHref as M,floorStage as et}from"./src/floor-context.js?v=d6e592eb1c61";import{diffVersions as tt}from"./src/versions.js?v=d6e592eb1c61";import{getSupabase as ot}from"./src/supabase-client.js?v=d6e592eb1c61";import{PUBLISHED_TABLE as nt}from"./src/published-paths.js?v=d6e592eb1c61";import{publishedAmong as rt,withdrawFloors as at}from"./src/published-withdraw.js?v=d6e592eb1c61";import{deleteFlow as le,createUndoHold as st}from"./src/delete-flow.js?v=d6e592eb1c61";import{canvasesToPdfBlob as ce}from"./src/pdf.js?v=d6e592eb1c61";import{renderVerificationReport as de}from"./src/report.js?v=d6e592eb1c61";import{toast as J}from"./src/buy.js?v=d6e592eb1c61";import{editCount as ue}from"./src/render-history.js?v=d6e592eb1c61";import{DOC_FONTS as it}from"./src/doc-style.js?v=d6e592eb1c61";import{renderRoomSchedule as lt}from"./src/room-schedule.js?v=d6e592eb1c61";import{makeStyledMock as ct}from"./src/mock-style.js?v=d6e592eb1c61";import{makeMockLogo as dt}from"./src/mock-plan.js?v=d6e592eb1c61";import{derived as ut,paletteFor as ft}from"./src/palettes.js?v=d6e592eb1c61";import{DEFAULT_DISCLAIMER as mt}from"./src/footer.js?v=d6e592eb1c61";import{listingFor as fe}from"./src/listing.js?v=d6e592eb1c61";import{suggestProjectName as pt,isPlanFile as ht}from"./src/project-name.js?v=d6e592eb1c61";const p=e=>document.getElementById(e);h.ensureSeed();const yt={empty:"needs a plan",uploaded:"needs review",confirmed:"ready to style",styled:"rendered"},fo={empty:"new",uploaded:"busy",confirmed:"accent",styled:"confirmed"},me=e=>new Date(e).toLocaleDateString(void 0,{day:"numeric",month:"short",year:"numeric"});function pe(e){return e?.confirmedAt?me(e.confirmedAt):"Not yet"}const b=e=>String(e??"").replace(/[&<>"]/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[t]);async function v(){const e=h.getKits(),t=p("list");t.innerHTML="",document.querySelectorAll("details.archive").forEach(r=>r.remove());const o=h.getProjects().filter(r=>!K.hidesProject(r.id)).map(K.drawnAs),a=o.filter(r=>!r.archived),n=o.filter(r=>r.archived);if(!a.length&&!n.length){const r=document.createElement("div");r.className="empty-state",r.innerHTML=`
+      <h2>Start your first project</h2>
+      <p class="subtle">A project is one home model. Three steps for each floor:</p>
+      <ol class="first-steps">
+        <li><b>Upload</b> the plan your architect drew.</li>
+        <li><b>Check</b> our drawing of it against your plan: every room and size. Free.</li>
+        <li><b>Style</b> it with your brand and download it in three formats. One credit a floor, in light and dark.</li>
+      </ol>
+      <div class="row" style="justify-content:center; margin-top:16px">
+        <button id="emptyNew" class="btn btn--primary">New project</button>
+      </div>
+      <p class="subtle" style="text-align:center; margin-top:8px">Or drop a plan file anywhere on this page.</p>`,t.append(r),p("emptyNew").onclick=()=>p("newProject").onclick(),p("newProject").hidden=!0;return}p("newProject").hidden=!1;for(const r of a)await $e(r,e,t);if(n.length){const r=document.createElement("details");r.className="archive",r.innerHTML=`<summary>Archived (${n.length})</summary>`;const i=document.createElement("div");i.id="archivedList",r.append(i),t.after(r);for(const s of n)await $e(s,e,i)}}async function gt(e,t){if(e){e.removeAttribute("data-done");try{await bt(e,t)}finally{e.dataset.done=""}}}async function bt(e,t){const o=t.floors||[];if(!o.length)return;const a={"styled-light":"light render","styled-dark":"dark render",styled:"render",wireframe:"our drawing · not rendered yet",source:"your plan · upload not finished"};for(const n of[re("light"),re("dark"),"styled","wireframe","source"])for(const r of o){const i=r.verified?.artifactScope||x(t.id,r.id);try{const s=await ne(i,n);if(!s)continue;e.style.backgroundImage=`url("${s}")`,e.classList.remove("thumb--empty"),e.textContent="";const f=document.createElement("span");f.className="tag";const d=o.length>1&&r!==o[0];f.textContent=(a[n]||n)+(d?` · ${r.name}`:""),e.append(f),e.setAttribute("role","img"),e.setAttribute("aria-label",`${t.name}, ${r.name}, ${a[n]||n}`);return}catch{}}}const he='<svg class="go" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg>';function wt(e,t){const o=["empty","uploaded","confirmed"].find(r=>t[r]);if(!o)return"All floors rendered";const a=t[o],n=`${a} floor${a>1?"s":""}`;return o==="empty"?`${n} need${a>1?"":"s"} a plan`:o==="uploaded"?`${n} need${a>1?"":"s"} review`:`${n} ready to style`}const ye=(e,t)=>e==="empty"?"idle":t?"ok":"warn",ge=(e,t,o)=>{const a=e==="styled"?o?me(o):"":t?pe(t):"";return`${yt[e]}${a?` · ${a}`:""}`};function vt(e,t,o,a){const n=e.querySelector(".pstatus .mark"),r=e.querySelector(".pstatus .sum");if(!o.length){n.className="dot dot--idle",r.textContent="No floors yet";return}if(o.length===1){const s=t.floors[0].verified;n.className=`dot dot--${ye(o[0],s)}`;const f=ge(o[0],s,a);r.textContent=f.charAt(0).toUpperCase()+f.slice(1);return}const i=o.filter(s=>s==="styled").length;n.className="pips",n.innerHTML=o.map(s=>`<span class="pip${s==="styled"?" on":""}"></span>`).join(""),r.textContent=`${i} of ${o.length} rendered`,n.title=r.textContent}const $t='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><path d="M4 1.5h5.5L12 4v10.5H4z M9.5 1.5V4H12"/></svg>',be=e=>`<button type="button" class="fl-more" popovertarget="fm-${e.id}" style="anchor-name: --fm-${e.id}" title="Floor menu" aria-label="Floor menu, ${b(e.name)}"><span aria-hidden="true">···</span></button>
+  <div class="projmenu floormenu" popover id="fm-${e.id}" style="position-anchor: --fm-${e.id}">
+    <button type="button" class="renFloor">Rename floor…</button>
+    <button type="button" class="delFloor">Remove floor…</button>
+  </div>`;function we(e,t,o){const a=e.querySelector(".floormenu");e.querySelector(".renFloor").onclick=()=>{a.hidePopover?.(),_("floor",t,o)},e.querySelector(".delFloor").onclick=()=>{a.hidePopover?.(),Lt(t,o)}}const kt=(e,t)=>t?`Show ${e.floors.length} floor${e.floors.length>1?"s":""}`:"Hide floors",ve=(e,t,o)=>{e.textContent=kt(t,o),e.classList.toggle("is-said",o&&t.floors.length>1&&!t.archived)};async function $e(e,t,o){{const a=t.find(c=>c.id===e.brandKitId)||t[0],n=e.floors.length<=1,r=n||e.archived,i=!n&&e.archived,s=document.createElement("section"),f=e.floors.length>1;s.className="panel"+(r?" collapsed":"")+(f?" panel--many":""),s.dataset.project=e.id;const d='<svg class="chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3l5 5-5 5"/></svg>',m=i?"button":"div";s.innerHTML=`
+      <button class="projMenuBtn btn btn--quiet btn--icon" popovertarget="pm-${e.id}"
+              style="anchor-name: --pm-${e.id}" title="Project menu"
+              aria-label="Project menu, ${b(e.name)}"><span aria-hidden="true">···</span></button>
+      <${m} class="fold${n?" fold--one":""}"${i?` aria-expanded="${!r}"`:""}>
+        <span class="phead">
+          <span class="pname">${b(e.name)}</span>
+          <span class="pcount">${e.floors.length} floor${e.floors.length>1?"s":""}</span>
+        </span>
+        <span class="thumb thumb--empty" data-thumb>${$t}No plan yet</span>
+        <!-- The status band is inside the disclosure button, and it can be:
+             pips, a summary and a chip are all text. Putting it here is what
+             lets the cue below it be the LAST thing in the button. -->
+        <span class="pstatus">
+          <span class="mark"></span>
+          <span class="sum"></span>
+          <span class="chip" title="Brand kit applied to every floor in this project">${b(a?.name||"no kit")}</span>
+          ${e.isSample?'<span class="chip warn" title="A demo plan, not your own work.">Sample</span>':""}
+        </span>
+        <!-- THE DISCLOSURE SAYS WHAT IT DOES, IN WORDS, AT THE FOOT.
+             A bare chevron at the top of the card told the user nothing about
+             what pressing it would produce — it is an icon for a state, not for
+             an outcome, and it sat where nothing else was interactive.
+             It now reads "Show 2 floors" and sits at the bottom of the card,
+             where actions live. The chevron stays beside the words as the state
+             indicator it always was.
+             It cannot go BELOW the next-action button: that button is a real
+             <button>, the disclosure is a real <button>, and one cannot be
+             nested in the other. So the card ends with its primary action and
+             the disclosure sits directly above it. -->
+        ${i?`<span class="foldcue">
+          <span class="foldtext"></span>
+          <span class="chevbox">${d}</span>
+        </span>`:""}
+      </${m}>
+      <!-- ADDING A FLOOR, WHERE THE FLOORS ARE. It was only in the project's
+           ··· menu, and a two-storey home is the ordinary case (the app review,
+           2026-09-30). The menu keeps its own for anyone who looks there.
+           On a single-floor card it takes the band the fold's cue has on the
+           others, with the floor's rename beside it, so the cards stay equal. -->
+      ${n&&e.floors.length?`<div class="onecue">
+        <button type="button" class="btn btn--quiet btn--sm addFloorRow">+ Add a floor</button>
+        <span class="onecue-acts">
+          <span class="onecue-name" aria-hidden="true">${b(e.floors[0].name)}</span>
+          ${be(e.floors[0])}
+        </span>
+      </div>`:""}
+      <div class="nextup"></div>
+      ${n?"":`<div class="fold-body"><div>
+        <ul class="floorlist"></ul>
+        <button type="button" class="btn btn--quiet btn--sm addFloorRow">+ Add a floor</button>
+      </div></div>`}
+      <!-- Outside the fold: the menu's Project PDF reports here, and the menu
+           is reachable on a shut card now. -->
+      <div class="busy" role="status"></div>
+      <div class="projmenu" popover id="pm-${e.id}" style="position-anchor: --pm-${e.id}">
+        <div class="pm-head">${b(e.name)}<span class="pcount">${e.floors.length} floor${e.floors.length>1?"s":""}</span></div>
+        <button class="renameProj">Rename project…</button>
+        <button class="dlAll">Project PDF</button>
+        <button class="archiveBtn"></button>
+        <button class="settingsBtn">Project settings…</button>
+      </div>`,gt(s.querySelector("[data-thumb]"),e),i&&ve(s.querySelector(".foldtext"),e,r);const l=s.querySelector(".floorlist"),u=c=>c==="empty"?["Upload plan","extract.html"]:c==="uploaded"?["Continue review","review.html"]:c==="confirmed"?["Style it","studio.html"]:["Open Studio","studio.html"];let y=null;const $={},A=[];let j=null;for(const c of e.floors){const T=c.verified,g=await et(e.id,c.id);j=g==="styled"?await Ke(x(e.id,c.id)).catch(()=>null):null;const[k,te]=u(g),oe={empty:0,uploaded:1,confirmed:2,styled:3};if((!y||oe[g]<oe[y.stage])&&(y={stage:g,label:k,page:te,floor:c}),$[g]=($[g]||0)+1,A.push(g),n)continue;const E=document.createElement("li");E.className="floorrow",E.dataset.floor=c.id;const C=document.createElement("a");C.className="floorlink",C.href=M(te,e.id,c.id),C.innerHTML=`
+        <span class="dot dot--${ye(g,T)}"></span>
+        <span class="fl-main">
+          <span class="fl-name">${b(c.name)}</span>
+          <span class="fl-meta">${ge(g,T,j)}</span>
+        </span>
+        <span class="fl-next${g==="styled"?" fl-next--go":""}"><span class="fl-word">${k}</span>${g==="empty"?"":he}</span>`,g==="empty"&&(C.href="#",C.title="Choose the plan file. If the sheet shows several floors, you will pick this floor on it.",C.onclick=Me=>{Me.preventDefault(),Ne(e.id,c.id)}),E.append(C),E.insertAdjacentHTML("beforeend",be(c)),we(E,e,c),l.append(E)}if(vt(s,e,A,j),!n&&y&&y.stage!=="styled"&&l.querySelector(`[data-floor="${y.floor.id}"] .floorlink`)?.classList.add("is-next"),!n&&!e.archived&&y){const c=s.querySelector(".fold");c.style.cursor="pointer",c.onclick=()=>(l.querySelector(".floorlink.is-next")||l.querySelector(".floorlink"))?.click()}if(n){e.floors.length&&we(s.querySelector(".onecue-acts"),e,e.floors[0]);const c=s.querySelector(".fold--one");e.archived?c.classList.add("is-inert"):c.onclick=()=>s.querySelector(".nextbtn")?.click()}const q=async()=>{let c="Each floor gets its own plan, review and images. If one sheet shows several floors, upload it for each floor and pick that floor on it. A plain plan reads best: walls, doors, windows, names and dimensions. Furniture is fine; dense construction notes can be misread.",T=`Floor ${e.floors.length+1}`;for(;;){const g=await W({title:`Add a floor to "${e.name}"`,lead:c,label:"Floor name",value:T,confirm:"Add floor"});if(!g)return;if(e.floors.some(k=>k.name.trim().toLowerCase()===g.toLowerCase())){T=g,c=`Another floor of ${e.name} is already called ${g}.`;continue}h.addFloor(e.id,g),U("floor_added",{floors:e.floors.length+1}),v();return}};for(const c of s.querySelectorAll(".addFloorRow"))c.onclick=q;const L=e.floors.filter(c=>c.verified).length,S=s.querySelector(".dlAll");S.disabled=L===0,S.classList.toggle("btn--primary",L>0),S.innerHTML=`<span>Plan${f?"s":""} + verification report${f?"s":""} (PDF)</span><span class="pm-sub"></span>`,S.querySelector(".pm-sub").textContent=L===0?"Needs a confirmed floor":`${L} of ${e.floors.length} floor${f?"s":""} · two pages each`,S.title=L===0?"No floor is confirmed yet. Finish a review first.":"One PDF. Each floor gets its styled plan, then its verification report.",S.onclick=()=>At(e,a,s);const N=s.querySelector("button.fold"),B=s.querySelector(".foldtext");N&&(N.onclick=()=>{const c=!s.classList.contains("collapsed");s.classList.toggle("collapsed",c),N.setAttribute("aria-expanded",String(!c)),ve(B,e,c),h.setProjectCollapsed(e.id,c)});const F=s.querySelector(".archiveBtn");F.innerHTML=e.archived?"Restore from archive":'<span>Archive</span><span class="pm-sub">You can undo this</span>',F.title=e.archived?"Move back into the working list":"Keep the project and its files, out of the working list",F.onclick=()=>{h.archiveProject(e.id,!e.archived),v()},s.querySelector(".settingsBtn").onclick=()=>{s.querySelector(":scope > .projmenu")?.hidePopover?.(),St(e,a)},s.querySelector(".renameProj").onclick=()=>{s.querySelector(":scope > .projmenu")?.hidePopover?.(),_("project",e)};const D=s.querySelector(".nextup");if(e.archived){const c=document.createElement("button");c.className="btn btn--secondary nextbtn",c.textContent=`Restore ${e.name} from archive`,c.onclick=()=>{h.archiveProject(e.id,!1),v()},D.append(c)}else if(e.floors.length){if(y){const c=document.createElement("button");c.className="btn btn--secondary nextbtn",f?(c.textContent=`${wt(e,$)} · show floors`,c.onclick=()=>s.querySelector(".fold").click()):(c.textContent=`${y.label} · ${y.floor.name}`,y.stage!=="empty"&&c.insertAdjacentHTML("beforeend",he),c.onclick=()=>{y.stage==="empty"?Ne(e.id,y.floor.id):location.href=M(y.page,e.id,y.floor.id)}),D.append(c)}}else{const c=document.createElement("button");c.className="btn btn--secondary nextbtn",c.textContent="Add a floor",c.onclick=q,D.append(c)}o.append(s)}}async function _(e,t,o=null){let a=e==="project"?t.name:o.name,n=e==="project"?"The new name is used on every floor’s images and files from now on. Images already downloaded keep the old one.":`A floor of ${t.name}. Its images and files take the new name from now on.`;for(;;){const r=await W({title:e==="project"?`Rename ${t.name}`:`Rename ${o.name}`,lead:n,label:e==="project"?"Project name":"Floor name",value:a,confirm:"Rename"});if(!r)return;const i=e==="project"?h.renameProject(t.id,r):h.renameFloor(t.id,o.id,r);if(i.ok){U(e==="project"?"project_renamed":"floor_renamed"),v();return}a=r,n=i.error}}function St(e,t){const o=document.createElement("dialog");o.className="auth-dialog",o.innerHTML=`
+    <form method="dialog" class="auth-form">
+      <div class="ps-head"><h2>${b(e.name)}</h2><button type="button" class="btn btn--secondary btn--sm ps-rename">Rename</button></div>
+      <p class="subtle">${e.floors.length} floor${e.floors.length>1?"s":""}</p>
+      <!-- WHICH KIT, chosen here (the user-flow review, 2026-10-04). A project
+           kept the kit it was made with and nothing could change it; Studio
+           used the active kit instead, so it did not matter. Now Studio uses
+           the project's, so the project's has to be choosable. -->
+      <label class="ps-kit">Brand kit
+        <select class="ps-kitsel">${h.getKits().map(r=>`<option value="${b(r.id)}"${r.id===t?.id?" selected":""}>${b(r.name)}</option>`).join("")}</select>
+      </label>
+      <p class="subtle ps-kitnote">Its logo, name and colours go on every floor of this project.</p>
+      <div class="ps-floors"></div>
+      <div class="auth-actions">
+        <span class="act-aside"></span>
+        <button class="btn btn--secondary" value="close">Close</button>
+      </div>
+    </form>`;const a=o.querySelector(".ps-floors");o.querySelector(".ps-kitsel").onchange=r=>{const i=h.getProjects().find(s=>s.id===e.id)||e;i.brandKitId=e.brandKitId=r.target.value,h.saveProject(i),v()},o.querySelector(".ps-rename").onclick=async()=>{o.close(),await _("project",e)};for(const r of e.floors){const i=document.createElement("div");i.className="ps-row",i.innerHTML=`<span class="ps-floor">${b(r.name)}</span><span class="ps-acts"></span>`;const s=i.querySelector(".ps-acts"),f=(m,l)=>{const u=document.createElement("button");u.type="button",u.className="btn btn--secondary btn--sm",u.textContent=m,u.onclick=()=>{o.close(),l()},s.append(u)},d=document.querySelector(`[data-project="${e.id}"]`);if(f("Rename",()=>_("floor",e,r)),!r.verified){a.append(i);continue}f("Report",()=>Tt(e,r,t,d,!0)),f("History",()=>xt(e,r)),f("Copy to project…",()=>Et(e,r,d)),a.append(i)}if(!e.floors.some(r=>r.verified)){const r=document.createElement("p");r.className="subtle",r.textContent="Reports, history and reuse appear here once a floor has been confirmed.",a.append(r)}const n=document.createElement("button");n.type="button",n.className="btn btn--destructive btn--sm",n.textContent="Delete project",n.onclick=()=>{o.close(),jt(e)},o.querySelector(".act-aside").replaceWith(n),n.classList.add("act-aside"),o.addEventListener("close",()=>Oe(o)),document.body.append(o),o.showModal()}async function jt(e){const t=e.floors.length;await le({published:()=>Le(e.floors),ask:o=>I({title:`Delete “${e.name}”?`,body:[`This removes ${t} floor${t>1?"s":""}, every uploaded plan and every render.`,Ae(o.length,t),"It cannot be undone. To keep the files but clear the list, use Archive instead."],confirm:"Delete project",danger:!0}),takeDown:Te,commit:async()=>{const o=h.deleteProject(e.id);for(const a of o)await ae(a)},hold:o=>Se({projectId:e.id,commit:o,title:`“${e.name}” deleted.`,sub:`Its ${t>1?`${t} floors`:"floor"} and renders go in a few seconds.`})})==="deleted"&&v()}const ke=8e3,K=st({delay:ke,onClear:()=>{je().hidden=!0},onDone:()=>v()});async function Se({projectId:e,floorId:t=null,title:o,sub:a,commit:n}){await K.hold({projectId:e,floorId:t,commit:n}),v();const r=je();r.querySelector(".un-title").textContent=o,r.querySelector(".un-sub").textContent=a;const i=r.querySelector(".un-bar");i.style.transition="none",i.style.transform="scaleX(1)",r.hidden=!1,requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.transition=`transform ${ke}ms linear`,i.style.transform="scaleX(0)"})),r.querySelector(".un-undo").focus({preventScroll:!0})}function je(){let e=document.getElementById("undoNotice");return e||(e=document.createElement("div"),e.id="undoNotice",e.className="undo-notice",e.setAttribute("role","status"),e.hidden=!0,e.innerHTML='<p><b class="un-title"></b> <span class="un-sub"></span></p><button type="button" class="btn btn--secondary btn--sm un-undo">Undo</button><span class="un-bar" aria-hidden="true"></span>',e.querySelector(".un-undo").onclick=()=>K.undo(),document.body.append(e),e)}async function Le(e){const t=await rt(e.map(o=>o.id));return t.floors?t.floors:(await I({title:"Nothing was deleted",body:["We could not check whether this is shared as a 3D view, so nothing was removed. Try again in a moment."],confirm:"Close",cancel:null}),null)}const Ae=(e,t)=>t===1?"Its 3D view is shared. Deleting takes it down, and the link and any embed on your website stop working.":`The 3D view of ${e} of its floors is shared. Deleting takes ${e===1?"it":"them"} down, and the links and any embeds on your website stop working.`;async function Te(e){if(!e.length)return!0;let t;try{t=await at(e)}catch(o){t={error:o?.message||"unknown error"}}return t.error?(await I({title:"Nothing was deleted",body:[`The shared 3D view could not be taken down (${t.error}), so nothing was removed. Try again in a moment.`],confirm:"Close",cancel:null}),!1):!0}async function Lt(e,t){const o=!!t.verified;await le({published:()=>Le([t]),ask:()=>I({title:`Remove “${t.name}”?`,body:[o?`This floor is confirmed. Removing it deletes its plan, its renders, and the sign-off${t.verified.confirmedBy?` by ${t.verified.confirmedBy}`:""} on ${pe(t.verified)}.`:"This deletes its uploaded plan and any renders it has.",Ae(1,1),"It is removed from your account too, on every device. It cannot be undone."],confirm:"Remove floor",danger:!0}),takeDown:Te,commit:async()=>{const a=h.removeFloor(e.id,t.id,{force:!0});a&&await ae(a)},hold:a=>Se({projectId:e.id,floorId:t.id,commit:a,title:`“${t.name}” removed.`,sub:o?"Its plan, renders and sign-off go in a few seconds.":"Its plan and renders go in a few seconds."})})==="deleted"&&v()}let P=[],O=[];async function At(e,t,o){const a=e.floors.filter(l=>l.verified),n=o.querySelector(".busy");if(!a.length){w(n,"No confirmed floors yet. Run Review first.","warn");return}w(n,"Checking renders…");const r=t?.palette?.theme==="dark"?"dark":"light",i=[];for(const l of a){const u=l.verified.artifactScope||x(e.id,l.id);await Ze(u,await V(u,r),l.verified.erases)&&i.push(l.name)}if(i.length){w(n,"");const l=i.length>1;if(!await I({title:l?"Download older renders?":"Download an older render?",body:[`The ${l?"renders":"render"} of ${i.join(", ")} ${l?"are":"is"} from before your latest changes in Review.`,`To get the current ${l?"ones":"one"}, open ${l?"each floor":"the floor"} in Studio and choose Render again first.`],confirm:"Download anyway",danger:!0}))return}P=[],O=[],w(n,"Composing floors…");const s=[];for(const l of a)s.push(...await Ct(l,t,e)),w(n,`Composed ${l.name}…`);w(n,"Building PDF pack…");const f=await ce(s),d=`${e.name.replaceAll(" ","-")}-plans-and-reports.pdf`;xe(f,d);const m=[P.length?`with a placeholder for ${P.join(", ")}: open ${P.length>1?"each":"it"} in Studio and render it first.`:"",O.length?`Your kit is set to ${t?.palette?.theme==="dark"?"dark":"light"}, but only the other look is rendered for ${O.join(", ")}.`:""].filter(Boolean);m.length?w(n,P.length?`Downloaded, ${m.join(" ")}`:`Downloaded. ${m.join(" ")}`,"warn"):(w(n,""),J(`Downloaded ${d} · ${s.length} page${s.length>1?"s":""}`,"ok"))}async function Tt(e,t,o,a,n){const r=a.querySelector(".busy");w(r,"Rendering report…"),await Ce(o);const i=t.verified?.artifactScope||x(e.id,t.id),s=await Promise.all(["light","dark"].map(async u=>({look:u,n:await ue(i,u).catch(()=>0)}))),f=o?.logoDataUrl?await H(o.logoDataUrl).catch(()=>null):null,d=de({kit:o,projectName:e.name,floorName:t.name,verified:{...t.verified,specs:fe(e,t)||{}},edits:s,logo:f}),m=await ce([d]),l=`${e.name.replaceAll(" ","-")}-${t.name.replaceAll(" ","-")}-verification.pdf`;xe(m,l),w(r,""),J(`Downloaded ${l}`,"ok")}function w(e,t,o){if(e.textContent=t,e.classList.toggle("is-done",o==="done"),e.classList.toggle("is-warn",o==="warn"),e.classList.toggle("busy-x",o==="warn"),o==="warn"){const a=document.createElement("span");a.textContent=t;const n=document.createElement("button");n.type="button",n.setAttribute("aria-label","Dismiss"),n.textContent="×",n.onclick=()=>w(e,""),e.replaceChildren(a,n)}}async function Ct(e,t,o){await Ce(t);const a={...e.verified,specs:fe(o,e)||{}},n=e.specsHidden?null:a.specs,r=a.artifactScope||x(o.id,e.id),i=t?.palette?.theme==="dark"?"dark":"light",s=await V(r,i),f=s?.url||null;s&&s.theme&&!s.exact&&O.push(`${e.name} (${s.theme})`);const d=h.projectAppearance(o),m=ft(t,s?.theme||i,d),l=d?.font||t?.font;l&&await Promise.all([400,600,700].map(k=>document.fonts.load(`${k} 20px "${l}"`)));const u=f?await H(f):ct(m);if(f||P.push(e.name),s&&!s.theme&&f){const k=Qe(u);k&&k!==i&&O.push(`${e.name} (${k})`)}const y=ut(m),$=t.logoDataUrl?await H(t.logoDataUrl):dt(y.footerInk),A={companyName:t.companyName,tagline:t.tagline,font:l,canvasBg:m.background,labelInk:y.labelInk,footerInk:y.footerInk,disclaimerOn:t.disclaimerOn!==!1,disclaimerText:t.disclaimerText||mt,logo:$},j=f?await ne(r,"wireframe").catch(()=>null):null,q=j?await H(j).catch(()=>null):null,L=q?Ye(q,a.erases):null,S=s?.theme==="dark"?"light":"dark",N=L&&s?.theme?await V(r,S):null,B=N?.theme===S?await H(N.url).catch(()=>null):null,F=We({planImage:u,labels:Ge(a.labels.filter(k=>k.name),L,u,B?[B]:[]),brand:A,specs:n,meta:{title:`${e.name} · ${o.name}`},freeMark:!!R()?.user&&R()?.clean===!1}),D=F.portrait||Object.values(F)[0],c=t.logoDataUrl?$:null,T=lt({kit:t,projectName:o.name,floorName:e.name,verified:a,logo:c}),g=de({kit:t,projectName:o.name,floorName:e.name,verified:a,logo:c,edits:s?.theme?[{look:s.theme,n:await ue(r,s.theme).catch(()=>0)}]:[]});return[D,T,g]}async function Ce(e){await Promise.all(it.map(o=>document.fonts.load(o).catch(()=>null)));const t=e?.font;t&&await Promise.all([400,600,700].map(o=>document.fonts.load(`${o} 20px "${t}"`)))}const H=e=>new Promise((t,o)=>{const a=new Image;a.onload=()=>t(a),a.onerror=o,a.src=e});function xe(e,t){const o=document.createElement("a");o.href=URL.createObjectURL(e),o.download=t,o.click(),URL.revokeObjectURL(o.href)}function W({title:e,lead:t,label:o,value:a="",placeholder:n="",confirm:r="Create"}){const i=p("nameDlg"),s=p("nameField");return p("nameTitle").textContent=e,p("nameLead").textContent=t||"",p("nameLead").hidden=!t,p("nameLabel").textContent=o,p("nameGo").textContent=r,s.value=a,s.placeholder=n,new Promise(f=>{let d=null;p("nameCancel").onclick=()=>i.close(),p("nameGo").onclick=()=>{const m=s.value.trim();if(!m){s.focus();return}d=m,i.close()},i.onkeydown=m=>{m.key==="Enter"&&m.target===s&&(m.preventDefault(),p("nameGo").click()),m.key==="Escape"&&(m.preventDefault(),i.close())},i.addEventListener("close",()=>f(d),{once:!0}),i.showModal(),s.focus(),s.select()})}let G=null;function Ne(e,t){G={projectId:e,floorId:t},p("planFile").value="",p("planFile").click()}p("planFile").onchange=async()=>{const e=p("planFile").files[0];if(!e||!G)return;const{projectId:t,floorId:o}=G;G=null,await ie(x(t,o),"pending",e),location.href=M("extract.html",t,o)};function xt(e,t){const o=p("histDlg"),a=p("histList"),n=t.versions||[];p("histTitle").textContent=`${t.name} · ${e.name}`,p("histLead").textContent=n.length>1?"Newest first. Each sign-off shows what changed from the one before it.":"Newest first.";const r=l=>l?new Date(l).toLocaleString(void 0,{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}):"date unknown",i=n.map((l,u)=>({at:l.at,kind:"signoff",v:l,i:u})),s=t.verified?.openings?.confirmedAt;s&&i.push({at:s,kind:"openings"});const f={openings:"Windows and doors confirmed",published:"Shown on your website",updated:"Last updated on your website"},d=l=>{const u=document.createElement("div");if(u.className="hist-v",l.kind!=="signoff")return u.innerHTML=`<h4>${f[l.kind]}</h4><div class="when">${b(r(l.at))}</div>`,u;const{v:y,i:$}=l,A=$>0?tt(n[$-1],y):[];return u.innerHTML=`<h4>Reviewed and confirmed · version ${$+1}${$===n.length-1?" (current)":""}</h4><div class="when">${b(y.by||"the account holder")} · ${b(r(y.at))}</div>`,$===0?u.innerHTML+='<div class="same">First sign-off.</div>':A.length?u.innerHTML+=`<ul>${A.map(j=>`<li>${b(j.text)}</li>`).join("")}</ul>`:u.innerHTML+='<div class="same">Re-confirmed with no change to the record.</div>',u},m=()=>a.replaceChildren(...i.map((l,u)=>({e:l,n:u,t:Date.parse(l.at)||0})).sort((l,u)=>u.t-l.t||u.n-l.n).map(({e:l})=>d(l)));m(),p("histClose").onclick=()=>o.close(),o.onkeydown=l=>{l.key==="Escape"&&(l.preventDefault(),o.close())},o.showModal(),p("histClose").focus(),Nt(t.id).then(l=>{!l?.published_at||!o.open||(i.push({at:l.published_at,kind:"published"}),l.updated_at&&Date.parse(l.updated_at)-Date.parse(l.published_at)>6e4&&i.push({at:l.updated_at,kind:"updated"}),m())}).catch(()=>{})}async function Nt(e){const t=await ot();if(!t)return null;const{data:o}=await t.auth.getUser();if(!o?.user)return null;const{data:a,error:n}=await t.from(nt).select("published_at, updated_at").eq("floor_id",e).maybeSingle();return n?null:a}p("newProject").onclick=async()=>{if(!R().user){await Q();return}const e=await W({title:"New project",lead:"One project is one home model. Its floors share a brand kit.",label:"Project name",placeholder:"e.g. The Aspen",confirm:"Create project"});if(!e)return;const t=h.createProject(e,h.getActiveKit()?.id);U("project_created");const o=t?.floors?.[0];if(o){location.href=M("extract.html",t.id,o.id);return}v()};const X="pr.resume",z="inbox",Ft=36e5;async function Q(e=null){e&&await ze(z,"pending",e).catch(()=>{e=null});try{localStorage.setItem(X,JSON.stringify({what:e?"file":"new",at:Date.now()}))}catch{}const t=Ue();Be(t,t==="up"?e?"Your plan is ready to go. Create an account and it carries on from here.":"Your projects are kept on your account. Your first floor is free.":`Sign in to start a project${e?" with this plan":""}, so it is saved to your account.`,"info")}let Fe=!1;if(Y(async e=>{if(!e.user||Fe)return;let t=null;try{t=JSON.parse(localStorage.getItem(X)||"null"),localStorage.removeItem(X)}catch{}if(!t)return;Fe=!0;const o=t.what==="file"?await Ve(z,"pending").catch(()=>null):null;if(await se(z,"pending").catch(()=>{}),!(Date.now()-t.at>Ft)){for(let a=0;a<60&&document.querySelector("dialog[open]");a++)await new Promise(n=>setTimeout(n,250));document.querySelector("dialog[open]")||(o?Ee(o):p("newProject").onclick())}}),new URLSearchParams(location.search).has("start")){history.replaceState(null,"",location.pathname+location.hash);let e=!1;Y(t=>{e||(e=!0,!t.user&&!document.querySelector("dialog[open]")&&Q())})}async function Ee(e){if(!ht(e)){J("That file is not a plan this can read. Use a PDF, PNG, JPG or WebP.","warn");return}if(!R().user){await Q(e);return}const t=await W({title:"New project",lead:`From ${e.name}. One project is one home model. Its floors share a brand kit.`,label:"Project name",value:pt(e.name),placeholder:"e.g. The Aspen",confirm:"Create project"});if(!t)return;const o=h.createProject(t,h.getActiveKit()?.id);U("project_created");const a=o?.floors?.[0];if(!a){v();return}await ie(x(o.id,a.id),"pending",e),location.href=M("extract.html",o.id,a.id)}{const e=n=>[...n.dataTransfer?.types||[]].includes("Files"),t=()=>document.querySelector("dialog[open]");let o=0;const a=n=>{p("dropCover").hidden=!n};addEventListener("dragenter",n=>{!e(n)||t()||(o++,a(!0))}),addEventListener("dragover",n=>{!e(n)||t()||(n.preventDefault(),n.dataTransfer.dropEffect="copy")}),addEventListener("dragleave",n=>{e(n)&&(o=Math.max(0,o-1),o||a(!1))}),addEventListener("drop",n=>{if(!e(n)||(n.preventDefault(),o=0,a(!1),t()))return;const r=n.dataTransfer.files[0];r&&Ee(r)})}function Et(e,t,o){const a=p("reuseDlg"),n=p("reuseList"),r=p("reuseNew"),i=h.getProjects().filter(d=>d.id!==e.id&&!d.archived);p("reuseTitle").textContent=`Copy "${t.name}" to another project`,p("reuseLead").textContent="Put this confirmed floor into another project: the same model on a different lot. Its plan, labels and figures come with it. Nothing to upload, nothing to review again.",n.innerHTML="",r.value="";let s=null;const f=(d,m)=>{s=d,r.value="";for(const l of n.querySelectorAll(".reuse-opt"))l.setAttribute("aria-pressed","false");m&&m.setAttribute("aria-pressed","true")};if(p("reuseNewLabel").textContent=i.length?"Or start a new project":"Name the new project",!i.length){const d=document.createElement("p");d.className="reuse-empty",d.textContent="This is your only project so far.",n.append(d)}for(const d of i){const m=document.createElement("button");m.type="button",m.className="reuse-opt",m.setAttribute("aria-pressed","false");const l=d.floors.length;m.innerHTML=`<b>${b(d.name)}</b><span class="meta">${l} floor${l===1?"":"s"}</span>`,m.onclick=()=>f(d,m),n.append(m)}r.oninput=()=>{if(r.value.trim()){s=null;for(const d of n.querySelectorAll(".reuse-opt"))d.setAttribute("aria-pressed","false")}},p("reuseCancel").onclick=()=>a.close(),a.onkeydown=d=>{d.key==="Escape"&&(d.preventDefault(),a.close())},p("reuseGo").onclick=async()=>{const d=r.value.trim();if(!s&&!d){r.focus();return}a.close(),await Pt(e,t,o,s,d)},a.showModal(),(n.querySelector(".reuse-opt")||r).focus()}async function Pt(e,t,o,a,n){const r=o.querySelector(".busy")||o;w(r,"Copying the verified plan…");let i=a;if(!i){i=h.createProject(n,e.brandKitId);const u=i?.floors?.[0]?.id;u&&h.removeFloor(i.id,u)}if(!i){w(r,"Could not create that project.","warn");return}const s=await He()||t.verified?.confirmedBy||h.getActiveKit()?.companyName,f=h.reuseFloor(e.id,t.id,i.id,s);if(!f){w(r,"Could not reuse that floor.","warn");return}const d=await Xe(f.sourceScope,f.scope);if(!(i.brandKitId===e.brandKitId))for(const u of Je)await se(f.scope,u);await v();const l=document.querySelector(`[data-project="${i.id}"]`);if(l){l.classList.add("just-added"),l.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const u=l.querySelector(".busy");u&&w(u,`"${t.name}" reused. ${d} image${d===1?"":"s"} copied, ready to style.`,"done")}}async function qt(){const e=new URLSearchParams(location.search),t=e.get("p"),o=e.get("f");if(!t||!h.getProjects().find(s=>s.id===t))return;const n=document.querySelector(`[data-project="${t}"]`);if(!n)return;n.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const i=(o?n.querySelector(`.floorrow[data-floor="${o}"]`):null)||n;i.classList.add("just-added"),setTimeout(()=>i.classList.remove("just-added"),2400)}v().then(qt);const Pe=()=>h.getProjects().map(e=>`${e.id}:${e.updatedAt||""}:${e.archived?1:0}:`+(e.floors||[]).map(t=>t.id).join(",")).join("|"),qe=e=>`${e.sync?.ok??""}|${e.sync?.restored??""}`;let De=qe(R()),Ie=Pe(),Z=null,ee=!1;const Re=()=>{if(Z){ee=!0;return}Z=Promise.resolve(v()).finally(()=>{Z=null,ee&&(ee=!1,Re())})};Y(e=>{const t=qe(e);if(t===De)return;De=t;const o=Pe(),a=Number(e.sync?.restored||0)>0;o===Ie&&!a||(Ie=o,Re())});
+</script>
+</body>
+</html>

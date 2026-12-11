@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-6P/5SVi4NEbzn5CQF4KZBFR6UWplQ0eOWhYhZA0QhRA=' 'sha256-ES6I7TuTMz7Fj60jYDrqW9JsStyqJnaHTXDkn/6/xJ0=' 'sha256-UNhCJ8JS/DS4naqDLAXHBcRnjAWSGfwkqKxeA9GjYbM=' 'sha256-NlBRvMAmIY/oPkm9pD6gCJw3lNVOvFfOOUR/FSFWoVg=' 'sha256-L6ENVVyROEStmQC0UTdElbp2zMsh0KK5f6sZv5AoRec=' 'sha256-luu4MYqelO7Pr6Odmhe9POpBu2SmOdrqQprq3PZbHS0=' 'sha256-fXMsWQMkL8zo3PYoBkQ5QqkKyN6MUv0qvjy0oO71eeo=' 'sha256-KvtlgkVHwC49Rvz+QvAMC/ZYYTKTVpW+YpY/v2HRScw=' 'sha256-FpAwngehfACD/jzt3XFUJiXSEPZPKgh9j5i3RcRrXds='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<script>(function(){var q=new URLSearchParams(location.search);if(q.get("embed")==="1"||q.get("share")==="1")return;try{if(window.top===window.self||window.top.location.origin===location.origin)return}catch(e){}document.documentElement.style.setProperty("display","none","important");try{window.top.location.replace(location.href)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>3D view · StyloPlan</title>
+
+<script type="importmap">
+{"imports":{"three":"./src/vendor/three.module.js?v=d6e592eb1c61"}}
+</script>
+
+<link rel="modulepreload" href="./src/vendor/three.module.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/vendor/OrbitControls.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/engine.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/fixtures.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/garage.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sheet-part.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/geometry.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/theme3d.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/palettes.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/merge.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/railing.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/rails.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/edge-guards.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/extrude.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/openings.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/outline.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/l1-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-plan.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-l1.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sample-project.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/aspect.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/plan-trim.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/ink.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/registration.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/eraser.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/api.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/supabase-client.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/api-origin.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/credit-jobs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/floor-context.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/store.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/house-style.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/versions.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/artifacts.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/chrome.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/events.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth-ui.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/captcha.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/google-signin.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/buy.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/report-ui.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/packs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/compositor.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/formats.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/footer.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/spec-strip.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/listing.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/patch.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/recolour.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/text-runs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/xmp.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/label-frame.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/fit-cache.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/sweep-fit.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/stairs.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/stair-chain.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/ask.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/publish.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/cloud-publish.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/render-history.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/window-read.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/rooms.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/calibrate.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/look-memory.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/doors.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/door-symbols.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/fireplace.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/posts.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/closets.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/published-read.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/published-paths.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/level.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/glide.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/read-cache.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/build-id.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="modulepreload" href="./src/render-keep.js?v=d6e592eb1c61" fetchpriority="low">
+<link rel="preload" href="./src/vendor/supabase.js?v=d6e592eb1c61" as="script">
+<script>import('./src/supabase-client.js?v=d6e592eb1c61').then(function (m) { return m.getSupabase(); }).catch(function () {});</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Lato:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/ui.css?v=d6e592eb1c61">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap">
+
+<script>try{var q=new URLSearchParams(location.search),l=q.get("look"),v=q.get("embed")==="1"||q.get("share")==="1";var t=v&&(l==="dark"||l==="light")?l:localStorage.getItem("pr-theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+
+
+
+<script>try{var p=new URLSearchParams(location.search);var r=document.documentElement;if(p.get("embed")==="1"||p.get("poster"))r.classList.add("embedded");if(p.get("share")==="1")r.classList.add("shared");if(p.get("debug")==="1")r.classList.add("debug")}catch(e){}</script>
+
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="A floor plan you can walk through">
+<meta property="og:description" content="Open on a phone or a laptop. Drag to turn it, scroll to zoom. Nothing to install.">
+<meta property="og:image" content="https://styloplan.com/assets/tour-3-studio.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A floor plan you can walk through">
+<meta name="twitter:description" content="Open on a phone or a laptop. Drag to turn it, scroll to zoom. Nothing to install.">
+<style>
+  
+  body { --page-max: 1600px; }
+  
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 24px;
+         padding-block: var(--s-2) var(--s-6); align-items: start; }
+  
+  main > * { min-width: 0; }
+  #embed { max-width: 100%; }
+  .panel + .panel { margin-top: 16px; }
+  
+  .panel[hidden] + .panel { margin-top: 0; }
+  
+  @media (min-width: 901px) {
+    body:not(.embedded):not(.shared) #stageCol { position: sticky; top: 68px; }
+  }
+  
+  @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } }
+  .panel.reveal { animation: panelIn .45s var(--ease) both; }
+  @media (prefers-reduced-motion: reduce) { .panel.reveal { animation: none; } }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+
+  
+  #stageWrap { position: relative; border: 1px solid var(--line);
+               border-radius: var(--r-panel, 10px); overflow: hidden;
+               background: var(--surface); }
+  #stage { height: min(76vh, 820px); }
+  
+  
+  #stageWrap { --stage-ground: var(--paper); }
+  #stageWrap[data-look] { background: var(--stage-ground); }
+  #stageWrap[data-look] #loading { background: color-mix(in srgb, var(--stage-ground) 72%, transparent); }
+  #stageWrap[data-look="light"] #loading { --ink: #211E19; --load: #211E19; --load-hi: #D1B678; }
+  #stageWrap[data-look="dark"] #loading { --ink: #ECEAE5; --load: #D1B678; --load-hi: #F3EBD9; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  
+  #overlay { position: absolute; left: 14px; bottom: 64px; right: 66px;
+             pointer-events: none; font-size: 11.5px; line-height: 1.5; }
+  #overlay .item { margin-top: 4px; }
+  #overlay .warn { color: var(--warn); }
+  #lookWarn, #modelNote { color: var(--warn); }
+  .behind-line { font-size: 14px; line-height: 1.45; color: var(--ink); padding: 12px; margin: 0 0 8px; border-radius: 4px;
+                 background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 2px 0 0 var(--accent); }
+  #lookWarn .item + .item { margin-top: 8px; }
+  body[data-view="dark"] #overlay { color: #93a0b0; }
+  body[data-view="light"] #overlay { color: var(--ink-2); }
+  
+  
+  #pubState:not(:empty) { background: var(--surface-2); border: 1px solid var(--line);
+                          border-radius: 10px; padding: 11px 12px; }
+  #pubState .pub-name { font-weight: 600; }
+  
+  #pubState .pub-act { margin-top: 9px; }
+
+  #viewTop { position: absolute; top: 12px; left: 14px; right: 14px;
+             display: flex; flex-wrap: wrap; gap: 8px 10px;
+             align-items: flex-start; justify-content: space-between;
+             
+             pointer-events: none; }
+  #capCol { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  #madeWith { pointer-events: auto; align-self: flex-start; font-size: 11px; font-weight: 500; letter-spacing: .01em;
+              text-decoration: none; opacity: .62; padding: 2px 0; }
+  #madeWith[hidden] { display: none; }
+  #madeWith:hover, #madeWith:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 2px; }
+  body[data-view="dark"] #madeWith { color: #e6e9ee; }
+  body[data-view="light"] #madeWith { color: #211e19; }
+  #planCaption { min-width: 0; max-width: 100%;
+                 font-size: 13px; font-weight: 600; letter-spacing: .01em; }
+  body[data-view="dark"] #planCaption { color: #e6e9ee; }
+  body[data-view="light"] #planCaption { color: #211e19; }
+  
+  
+  #viewFoot { position: absolute; left: 14px; right: 68px; bottom: 14px; display: flex; gap: 14px; align-items: flex-end; }
+  
+  #viewFoot > .btn { flex: 0 0 auto; white-space: nowrap; }
+  
+  #wordmark { font-family: Poppins, system-ui, sans-serif; font-weight: 600; font-size: 14px;
+              letter-spacing: .01em; text-decoration: none;
+              transition: color var(--d-std, .18s) var(--ease, ease); }
+  
+  #viewFoot > #wordmark { color: rgba(33,30,25,.6); }
+  body[data-view="dark"] #viewFoot > #wordmark { color: rgba(230,233,238,.6); }
+  #viewFoot > #wordmark:hover, #viewFoot > #wordmark:focus-visible { color: #211e19; }
+  body[data-view="dark"] #viewFoot > #wordmark:hover, body[data-view="dark"] #viewFoot > #wordmark:focus-visible { color: #e6e9ee; }
+  
+  #viewSide #bReset { width: 38px; height: 38px; min-height: 0; padding: 0; margin-top: 4px;
+                      display: grid; place-items: center; border-radius: 10px;
+                      background: rgba(255,255,255,.86); color: #211e19; border-color: transparent;
+                      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); pointer-events: auto; }
+  body[data-view="dark"] #viewSide #bReset { background: rgba(30,36,46,.86); color: #e6e9ee; }
+  
+  @media (pointer: coarse) {
+    #viewSide #bReset { width: 44px; height: 44px; }
+    #madeWith { position: relative; } #madeWith::before { content: ''; position: absolute; inset: -12px 0; }
+  }
+  #sectionNote { flex: 1 1 auto; min-width: 0; text-align: center;
+                 font-size: 11px; line-height: 1.35; color: var(--ink-3); opacity: .85;
+                 pointer-events: none; text-wrap: pretty; padding-bottom: 2px;
+                 transition: opacity .4s ease; }
+  
+  #viewFoot.quiet #sectionNote { opacity: 0; }
+
+  
+  
+  #viewSide { position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+              display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  
+  #viewSide .cap { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #6E6759;
+                   cursor: pointer; padding: 4px 6px; user-select: none; }
+  #viewSide .cap.on { color: #211E19; }
+  body[data-view="dark"] #viewSide .cap.on { color: #ECEAE5; }
+  body[data-view="dark"] #viewSide .cap { color: #9A958C; }
+  
+  #viewSide .switch { background: #6E6759; }
+  #viewSide .switch::after { background: #fff; }
+  #viewSide .switch[aria-checked="true"] { background: #D1B678; }   
+  body[data-view="dark"] #viewSide .switch { background: #6B7380; }
+  body[data-view="dark"] #viewSide .switch::after { background: #1E2124; }
+  body[data-view="dark"] #viewSide .switch[aria-checked="true"] { background: #D1B678; }
+  .switch-v { display: block; position: relative; width: 26px; height: 44px; }
+  
+  .switch-v .switch { position: absolute; left: -9px; top: 9px; transform: rotate(-90deg); }
+  #cornerTools { position: absolute; right: 14px; bottom: 14px; display: flex; flex-direction: column;
+                 align-items: flex-end; gap: 12px; pointer-events: none; }
+  #zoomTools { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; pointer-events: auto; }
+  #bFull { width: 38px; height: 38px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 10px; }
+  #bFull[hidden] { display: none; }
+  #bFull .fs-close, #bFull.on .fs-open { display: none; }
+  #bFull.on .fs-close { display: block; }
+  #zoomTools button { width: 38px; height: 38px; padding: 0; border: 0;
+                      border-radius: 0; font-size: 17px; line-height: 1;
+                      display: grid; place-items: center; }
+  
+  #zoomTools button + button { box-shadow: inset 0 1px 0 rgba(128,128,128,.3); }
+  
+  #zoomTools button[disabled] { opacity: .42; cursor: default; }
+  
+  .by-touch { display: none; }
+  @media (pointer: coarse) { .by-touch { display: inline; } .by-pointer { display: none; } }
+  @media (pointer: coarse) { #zoomTools button, #bFull { width: 44px; height: 44px; } }
+
+  
+  
+  #viewTools { display: flex; gap: 8px; flex-wrap: nowrap; flex-shrink: 0;
+               justify-content: flex-end; pointer-events: none; }
+  #viewTools button { font-size: 12px; }
+  
+  
+  
+  #roomCard { position: absolute; left: 14px; bottom: 60px; width: fit-content; z-index: 6;
+    display: flex; align-items: center; gap: 4px; max-width: calc(100% - 78px); padding: 6px;
+    border-radius: 14px; background: rgba(255,255,255,.94); color: #211e19;
+    box-shadow: 0 10px 30px rgba(20,24,30,.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  #roomCard[hidden] { display: none; }
+  body[data-view="dark"] #roomCard { background: rgba(30,36,46,.94); color: #e6e9ee; }
+  #roomCard .rc-text { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 4px 8px; text-align: center; }
+  #roomCard b { font-size: 15px; font-weight: 700; letter-spacing: .02em; line-height: 1.25; overflow-wrap: anywhere; }
+  #roomCard span { font-size: 14px; opacity: .78; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  #roomCard button { width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: inherit;
+    font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+  #roomCard button:hover, #roomCard button:focus-visible { background: rgba(128,128,128,.16); }
+  #roomCard .rc-close { font-size: 20px; }
+  @media (pointer: coarse) { #roomCard button { width: 44px; height: 44px; } }
+  #gestureHint {
+    position: absolute; inset: auto 0 0 0; margin: 0 auto 18px; width: max-content;
+    max-width: calc(100% - 32px); padding: 8px 14px; border-radius: 999px;
+    background: rgba(20,24,30,.82); color: #fff; font-size: 13px; text-align: center;
+    pointer-events: none; opacity: 0; visibility: hidden;
+    transition: opacity .18s ease, visibility 0s linear .18s;
+  }
+  #gestureHint.show { opacity: 1; visibility: visible; transition: opacity .18s ease; }
+
+  
+  #loading {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: 10px;
+    justify-items: center; background: color-mix(in srgb, var(--bg) 72%, transparent);
+    
+    color: var(--ink); font-size: 13px; letter-spacing: .01em;
+    opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility 0s linear .2s;
+    z-index: 3;
+    
+    pointer-events: none;
+  }
+  #loading.show { opacity: 1; visibility: visible; transition: opacity .2s ease; }
+  
+  
+  #loading { --cube: #D1B678; }
+  #stageWrap[data-look="light"] #loading { --cube: #B89A56; }
+  #loading .loadcube { position: relative; display: block; width: 52px; height: 52px; order: -1; margin-bottom: 6px;
+    color: var(--cube); transform-origin: 26.00px 24.70px; animation: lcTurn 26.4s infinite; }
+  #loading .loadcube i { position: absolute; display: block; height: 1.25px; margin-top: -.625px; transform-origin: 0 50%; }
+  #loading .loadcube i > b { display: block; height: 100%; transform-origin: 0 50%; animation: 4.4s linear infinite both; }
+  #loading .loadcube i > b > b { display: block; height: 100%; background: currentColor; border-radius: 1px; transform-origin: 100% 50%; animation: 4.4s linear infinite both; }
+  #loading .loadcube i.bk { opacity: .45; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4.6px); }
+  @keyframes lcD0{0%,0%{transform:scaleX(0)}9.778%,100%{transform:scaleX(1)}}@keyframes lcE0{0%,67.045%{transform:scaleX(1)}74.868%,100%{transform:scaleX(0)}}
+  @keyframes lcD1{0%,9.778%{transform:scaleX(0)}12.611%,100%{transform:scaleX(1)}}@keyframes lcE1{0%,74.868%{transform:scaleX(1)}77.134%,100%{transform:scaleX(0)}}
+  @keyframes lcD2{0%,12.611%{transform:scaleX(0)}14.432%,100%{transform:scaleX(1)}}@keyframes lcE2{0%,77.134%{transform:scaleX(1)}78.591%,100%{transform:scaleX(0)}}
+  @keyframes lcD3{0%,14.432%{transform:scaleX(0)}15.826%,100%{transform:scaleX(1)}}@keyframes lcE3{0%,78.591%{transform:scaleX(1)}79.706%,100%{transform:scaleX(0)}}
+  @keyframes lcD4{0%,15.826%{transform:scaleX(0)}17.045%,100%{transform:scaleX(1)}}@keyframes lcE4{0%,79.706%{transform:scaleX(1)}80.682%,100%{transform:scaleX(0)}}
+  @keyframes lcD5{0%,17.045%{transform:scaleX(0)}18.265%,100%{transform:scaleX(1)}}@keyframes lcE5{0%,80.682%{transform:scaleX(1)}81.658%,100%{transform:scaleX(0)}}
+  @keyframes lcD6{0%,18.265%{transform:scaleX(0)}19.658%,100%{transform:scaleX(1)}}@keyframes lcE6{0%,81.658%{transform:scaleX(1)}82.772%,100%{transform:scaleX(0)}}
+  @keyframes lcD7{0%,19.658%{transform:scaleX(0)}21.48%,100%{transform:scaleX(1)}}@keyframes lcE7{0%,82.772%{transform:scaleX(1)}84.229%,100%{transform:scaleX(0)}}
+  @keyframes lcD8{0%,21.48%{transform:scaleX(0)}24.313%,100%{transform:scaleX(1)}}@keyframes lcE8{0%,84.229%{transform:scaleX(1)}86.496%,100%{transform:scaleX(0)}}
+  @keyframes lcD9{0%,24.313%{transform:scaleX(0)}34.091%,100%{transform:scaleX(1)}}@keyframes lcE9{0%,86.496%{transform:scaleX(1)}94.318%,100%{transform:scaleX(0)}}
+  @keyframes lcTurn{7.386%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}10.417%{transform:rotate(60deg);animation-timing-function:linear}24.053%{transform:rotate(60deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}27.083%{transform:rotate(120deg);animation-timing-function:linear}40.72%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}43.75%{transform:rotate(180deg);animation-timing-function:linear}57.386%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}60.417%{transform:rotate(240deg);animation-timing-function:linear}74.053%{transform:rotate(240deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}77.083%{transform:rotate(300deg);animation-timing-function:linear}90.72%{transform:rotate(300deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}93.75%{transform:rotate(360deg);animation-timing-function:linear}0%{transform:rotate(0deg);animation-timing-function:linear}100%{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce) {
+    #loading .loadcube, #loading .loadcube b { animation: none; }
+  }
+  
+  
+  #loading.steps #loadingText { display: none; }
+  #loading:not(.steps) #loadingStep { display: none; }
+  
+  #loadingStep { position: relative; display: block; height: 22px; width: min(340px, 84vw); overflow: hidden;
+    
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+            mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent); }
+  #loadingStep .step { position: absolute; inset: 0; text-align: center; white-space: nowrap; overflow: hidden;
+    text-overflow: ellipsis; font-size: 13px; line-height: 22px; color: var(--ink); will-change: opacity, transform;
+    animation: stepIn .32s var(--ease) .18s both; }
+  
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) and (color: color-mix(in srgb, red 50%, blue)) {
+    #loadingStep .step.working { animation: stepIn .32s var(--ease) .18s both, working 2.4s linear infinite; }
+  }
+  #loadingStep .step.out { animation: stepOut .2s var(--ease-in) both; }
+  @keyframes stepIn { from { opacity: 0; transform: translateY(70%); } }
+  @keyframes stepOut { to { opacity: 0; transform: translateY(-70%); } }
+  @media (prefers-reduced-motion: reduce) {
+    #loading { transition: none; }
+    #loadingStep .step, #loadingStep .step.working, #loadingStep .step.out { animation: none; }
+    #loadingStep .step.out { opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { #gestureHint { transition: none; } }
+  #viewTools select { font-size: 12px; min-width: 0; }
+
+  
+  @media (max-width: 900px) {
+    main > section { order: -1; }
+  }
+  
+  @media (max-width: 600px) {
+    
+    
+    #viewTop { left: 10px; right: 60px; top: 10px; }
+    #viewSide { top: 10px; right: 10px; transform: none; gap: 8px; }
+    #viewSide .cap { font-size: 10px; }
+    #viewFoot { left: 10px; right: 64px; bottom: 10px; gap: 10px; }
+    #cornerTools { right: 10px; bottom: 10px; }
+    #roomCard { left: 10px; }
+    
+    #sectionNote { font-size: 10px; text-align: left; }
+    #overlay { left: 10px; right: 62px; }
+    
+    #viewTools { gap: 6px; flex-wrap: nowrap; }
+    #viewTools select { text-overflow: ellipsis; min-width: 0; }
+    #viewTools button { flex: 0 0 auto; white-space: nowrap; }
+  }
+
+
+  
+  .wins { border: 1px solid var(--line); border-radius: var(--r-ctl);
+          overflow: hidden; background: var(--surface); margin-top: 12px;
+          max-height: 46vh; overflow-y: auto; }
+  
+  .wins > div { display: grid; grid-template-columns: 26px minmax(0, 1fr) 116px;
+                grid-template-areas: "pin name sel" "pin what what"; gap: 2px 8px;
+                align-items: center; padding: 7px 10px; }
+  .wins > div.fixable { grid-template-areas: "pin name sel" "pin what fix"; }
+  .wins .fix { grid-area: fix; justify-self: end; padding: 2px 6px; background: none; border: 0; cursor: pointer;
+               color: var(--accent); font-size: 12px; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+  .wins .fix:hover { color: var(--ink); }
+  @media (pointer: coarse) { .wins .fix { min-height: 44px; min-width: 44px; } }
+  .wins > div + div { border-top: 1px solid var(--line); }
+  .wins > div:hover, .wins > div.hot { background: var(--surface-2); }
+  .wins .pin { grid-area: pin; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+               background: var(--accent-soft); color: var(--accent);
+               font: 500 12px/1 var(--display); }
+  .wins > div.hot .pin { background: var(--select); color: var(--accent-ink, #fff); }
+  
+  .wins > div.picked { animation: win-picked 1.4s var(--ease); }
+  @keyframes win-picked { 0%, 35% { background: var(--select-soft, var(--surface-2)); } }
+  @media (prefers-reduced-motion: reduce) { .wins > div.picked { animation: none; background: var(--surface-2); } }
+  
+  #stage canvas.over-pin { cursor: pointer; }
+  #stage canvas.adding { cursor: crosshair; }
+  .addrow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 6px 0 4px; }
+  .addrow .btn { margin-left: -8px; }
+  .addrow .subtle { font-size: 12px; }
+  .wins .n { grid-area: name; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap;
+             overflow: hidden; text-overflow: ellipsis; }
+  .wins .d { grid-area: what; min-width: 0; font-size: 12px; color: var(--ink-2); white-space: nowrap;
+             overflow: hidden; text-overflow: ellipsis; }
+  .wins .m { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .wins select { grid-area: sel; min-height: 30px; padding: 2px 4px; font-size: 13px; width: 116px; }  
+  @media (pointer: coarse) { .wins select { min-height: 44px; } }
+  .wins > div.off .n { color: var(--ink-2); font-weight: 500; }
+  
+  .wins .sec { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 10px;
+               background: var(--surface-2); border: 0; border-top: 1px solid var(--line);
+               color: var(--ink); font: 600 12px/1.2 var(--display); letter-spacing: .02em;
+               text-transform: uppercase; cursor: pointer; text-align: left; }
+  .wins .sec:first-child { border-top: 0; }
+  .wins .sec__chev { width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent;
+                     border-top: 6px solid var(--ink-2); transition: transform .15s; }
+  .wins .sec:not(.open) .sec__chev { transform: rotate(-90deg); }
+  .wins .sec__n { margin-left: auto; color: var(--ink-2); font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .wins .none { padding: 10px; font-size: 12px; color: var(--ink-2); }
+  
+  .wins .posts-intro { margin: 0; padding: 8px 10px 6px; font-size: 12px; line-height: 1.45; }
+  .wins > div > .btn { justify-self: end; }
+  
+  .wins > div.stair-row { grid-template-areas: "pin name name" "pin what what" "pin acts acts"; }
+  .wins .stair-row .n { grid-area: name; }
+  .wins .stair-row .d { grid-area: what; }
+  .wins .stair-acts { grid-area: acts; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .wins .stair-acts .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  #winVerdict { margin-top: 10px; }
+  #winVerdict .verdict__title { font-size: 14px; }
+
+  #embed { width: 100%; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+           resize: vertical; min-height: 92px; }
+
+  #err { position: fixed; inset: 0; z-index: 30; display: none; place-items: center;
+         background: var(--bg); padding: 24px; }
+  #err .box { max-width: 520px; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    #stage { height: 56vh; }
+  }
+
+  
+  .embedded .app-header, .embedded .page-head, .embedded aside { display: none; }
+  
+  html.embedded:not(.debug) #overlay { display: none; }
+  
+  .embedded main, .shared main { display: block; padding: 0; max-width: none; height: 100%; }
+  .embedded main > section, .shared main > section { height: 100%; }
+  .embedded #stageWrap { border: 0; border-radius: 0; height: 100%; }
+  .embedded #stage { height: 100%; }
+
+  
+  html.shared, html.shared body { margin: 0; height: 100dvh; overflow: hidden; }
+  @supports not (height: 100dvh) {
+    html.shared, html.shared body { height: 100vh; }
+  }
+  .shared .app-header, .shared .page-head, .shared aside { display: none; }
+  .shared #overlay { display: none; }
+  .shared main > section { display: flex; flex-direction: column; }
+  
+  .shared #stageWrap { border: 0; border-radius: 0; flex: 1 1 auto; min-height: 0; }
+  .shared #stage { height: 100%; }
+  .shared #stageHint, .shared #modelNote { display: none; }
+  
+  .share-bar { display: none; }
+  .shared .share-bar {
+    display: flex; align-items: center; gap: 12px; flex: 0 0 auto;
+    padding: 10px max(14px, env(safe-area-inset-left)) 10px max(14px, env(safe-area-inset-right));
+    border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .share-bar .t { font-weight: 600; font-size: var(--t-15); min-width: 0;
+                  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .share-bar .by { margin-left: auto; flex: 0 0 auto; font-size: var(--t-12);
+                   color: var(--ink-3); text-decoration: none; }
+  .share-bar .by:hover { color: var(--accent); }
+  
+  .embedded #stageHint, .embedded #modelNote { display: none; }
+  html.embedded, html.embedded body { margin: 0; height: 100%; overflow: hidden; }
+  
+  
+  
+  #viewTools > *, #viewFoot > .btn, #zoomTools > *, #bFull {
+    background: rgba(255,255,255,.86); color: #211e19; border-color: transparent;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    pointer-events: auto;
+  }
+  body[data-view="dark"] #viewTools > *,
+  body[data-view="dark"] #viewFoot > .btn,
+  body[data-view="dark"] #zoomTools > *, body[data-view="dark"] #bFull { background: rgba(30,36,46,.86); color: #e6e9ee; }
+  .embedded #viewTools select { font-size: 12px; }
+  
+  #viewTools select { max-width: 190px; }
+  
+  
+  body[data-view] #viewTools select {
+    --chev: #211E19;
+    padding-right: 34px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--chev) 50%),
+                      linear-gradient(135deg, var(--chev) 50%, transparent 50%);
+    background-position: calc(100% - 19px) 50%, calc(100% - 13px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+  }
+  body[data-view="dark"] #viewTools select { --chev: #D1B678; }
+  
+  body[data-view] #viewTools .on { background: #D1B678; color: #211E19; }   
+  body[data-view="dark"] #viewTools .on { background: #D1B678; color: #211E19; }
+  @media (prefers-reduced-transparency: reduce) {
+    #viewTools > *, #viewFoot > .btn, #zoomTools > *, #bFull { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>
+<!-- modulepreload, written by tools/build-site.mjs -->
+<link rel="modulepreload" href="./src/published-withdraw.js?v=d6e592eb1c61" fetchpriority="low">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<script>try{var q=new URLSearchParams(location.search),l=q.get("look");if((q.get("embed")==="1"||q.get("share")==="1")&&(l==="dark"||l==="light"))document.body.dataset.view=l}catch(e){}</script>
+<header class="app-header"></header>
+<script>/* THE HEADER AS IT WAS WHEN THE LAST PAGE WAS LEFT, in this page's first frame (keepHeader, src/chrome.js). */(function(){try{var h=document.querySelector("header.app-header"),s=JSON.parse(sessionStorage.getItem("pr.header")||"null");if(!h||!s||h.firstChild)return;var q=new URLSearchParams(location.search),f=location.pathname.split("/").pop()||"index.html";if(f==="index.html")f="projects.html";h.className=s.cls;h.innerHTML=s.html;if(s.floor!==(q.get("p")||"")+"/"+(q.get("f")||""))h.querySelectorAll(".crumbs,.pipeline").forEach(function(n){n.remove()});h.querySelectorAll(".pipeline a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href");a.removeAttribute("data-href")});h.querySelectorAll(".pipeline a[href],.libnav a").forEach(function(a){if((a.getAttribute("href")||"").split("?")[0]===f)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});var o=s.mark,n=o&&h.querySelector("."+o.bar+" a[aria-current]");if(n&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var b=h.getBoundingClientRect(),r=n.getBoundingClientRect();if(r.width&&Math.abs(r.left-b.left-o.x)>2){var m=document.createElement("i");m.className="nav-slide";m.setAttribute("aria-hidden","true");var E=Math.max(o.w,r.width)*1.25;m.style.cssText="top:"+(r.bottom-2)+"px;width:"+E+"px;transform:translateX("+(b.left+o.x)+"px) scaleX("+o.w/E+")";document.body.appendChild(m);h.classList.add("slide-"+o.bar);m.getBoundingClientRect();var L=r.left,X=r.width,s0=performance.now(),k=s0;m.style.transform="translateX("+L+"px) scaleX("+X/E+")";requestAnimationFrame(function step(){var t=h.querySelector("."+o.bar+" a[aria-current]"),q=t&&t.getBoundingClientRect(),now=performance.now();if(q&&q.width&&(q.left!==L||q.width!==X)){L=q.left;X=q.width;if(X>E){E=X;m.style.width=E+"px"}m.style.transform="translateX("+L+"px) scaleX("+X/E+")";m.style.top=q.bottom-2+"px";k=now}if((now-k<350||!h.hasAttribute("data-drawn")||document.fonts&&document.fonts.status!=="loaded")&&now-s0<2500)requestAnimationFrame(step);else{m.remove();h.classList.remove("slide-"+o.bar)}})}}}catch(e){}})();</script>
+<div class="page-head">
+  <h1 id="hTitle">3D view</h1>
+  <span class="sub">The plan you confirmed, in 3D. It is built from your render.</span>
+</div>
+
+<main id="main" tabindex="-1">
+  <aside>
+    
+    <section class="panel" id="floorPanel">
+      <h3>Floor</h3>
+      <select id="bFloor" class="grow" aria-label="Floor" autocomplete="off"></select>
+      <div class="subtle" id="floorHint" hidden style="margin-top:8px">A floor opens here once it is rendered.</div>
+    </section>
+
+    
+    <section class="panel" id="lookPanel">
+      <h3>Plan look</h3>
+      
+      <div class="look-toggle" id="lookSeg" role="group" aria-label="Plan look">
+        <button type="button" data-look="light">Light</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-look="dark">Dark</button>
+      </div>
+      <div class="subtle" id="lookNote" style="margin-top:8px"></div>
+      <div class="subtle warn" id="lookWarn" hidden style="margin-top:8px"></div>
+    </section>
+
+    
+    
+    <section class="panel" id="winPanel" hidden>
+      <h3>Windows and doors</h3>
+      <div class="subtle" id="winIntro" style="margin:-2px 0 0">Read from your plan's symbols and numbered on the model. <span class="by-pointer">Click</span><span class="by-touch">Tap</span> one on the model to find it here. Change any that is wrong, and the model follows.</div>
+      <div class="wins" id="winList"></div>
+      
+      <div class="addrow" id="addRow">
+        <button id="bAddOpening" type="button" class="btn btn--quiet btn--sm">+ Add a door or window</button>
+        <span class="subtle" id="addNote" role="status"></span>
+      </div>
+      <div class="verdict" id="winVerdict" role="status">
+        <span class="dot" id="winDot"></span>
+        <div><div class="verdict__title" id="winTitle"></div><div class="verdict__detail" id="winDetail"></div></div>
+        <span></span>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="bConfirmWin" class="btn btn--secondary btn--sm">Confirm windows and doors</button>
+        <button id="bWinEdit" class="btn btn--secondary btn--sm" hidden>Edit</button>
+        <span class="subtle" id="winNote">Free. It opens the title and sharing below.</span></div>
+      
+      
+      <div id="repRow" class="subtle" hidden style="margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line)">
+        Something looks wrong in the 3D? <button type="button" class="btn btn--link" id="bReport3d">Tell us where</button>
+      </div>
+    </section>
+
+    
+    <section class="panel" id="titlePanel" hidden>
+      <h3>Plan title</h3>
+      <div id="titleShow" style="font-weight:600;margin:-2px 0 2px"></div>
+      <div class="subtle" id="titleFrom" style="margin-bottom:var(--s-3)"></div>
+      
+      <div class="row" style="gap:var(--s-3);align-items:center;margin:0">
+        <button id="bCaption" class="switch" role="switch" aria-checked="true" aria-labelledby="captionLabel"></button>
+        <span id="captionLabel">Show on the model</span>
+      </div>
+    </section>
+
+    
+    
+    <section class="panel" id="shareLock" hidden>
+      <h3>Share</h3>
+      <p class="subtle" style="margin:0 0 10px">Sharing opens once you confirm the windows and doors above. Checking them is free.</p>
+      <button type="button" class="btn btn--secondary btn--sm" id="bToWins">Go to windows and doors</button>
+    </section>
+    <section class="panel" id="embedPanel" hidden>
+      <h3>Share</h3>
+
+      
+      <div id="pubState" style="margin-bottom:10px"></div>
+      <div id="embedReady">
+        
+        <div id="embedCodeBox">
+        <textarea id="embed" readonly spellcheck="false"></textarea>
+        
+        <div class="row"><button id="copyEmbed" class="btn btn--primary btn--sm">Copy code</button>
+          <button id="copyLink" class="btn btn--sm">Copy link</button>
+          <span class="subtle" id="embedNote"></span></div>
+        <p class="subtle" id="linkNote" style="margin:8px 0 0"></p>
+        </div>
+
+        
+        
+        <div id="embedOptions" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">
+          <div class="subtle" style="margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em;font-size:11px">What visitors see</div>
+          <div class="row" id="embedScope" hidden style="gap:var(--s-3);align-items:center;margin-bottom:var(--s-3)">
+            <button id="bAllFloors" class="switch" role="switch" aria-checked="false"
+                    aria-label="Show every floor"></button>
+            <span id="scopeLabel">All floors</span>
+          </div>
+          
+          <div class="subtle" id="embedCan"></div>
+        </div>
+      </div>
+      <div class="subtle" id="embedBlock" hidden></div>
+    </section>
+  </aside>
+
+  <section id="stageCol">
+    
+    <div class="share-bar">
+      <span class="t" id="shareTitle"></span>
+      <a class="by" href="index.html" target="_blank" rel="noopener">Made with StyloPlan</a>
+    </div>
+    
+    <p class="behind-line" id="behindLine" role="status" hidden><b>This 3D is from before your latest changes.</b> It is built from your render, so <a id="behindStudio" href="studio.html">render again in Studio</a> to update it.</p>
+    <div id="stageWrap">
+      
+      <script>try{var w=document.currentScript.parentNode,u=new URLSearchParams(location.search),k=u.get("look")||(u.get("f")&&localStorage.getItem("pr.look."+u.get("f")));if(k==="light"||k==="dark"){w.dataset.look=k;w.style.setProperty("--stage-ground",k==="light"?"#f8f7f4":"#1b1e23")}}catch(e){}</script>
+      <div id="stage"></div>
+      
+      <div id="gestureHint" aria-live="polite"></div>
+      
+      <div id="roomCard" role="group" aria-label="Room" hidden>
+        <button type="button" class="rc-step" id="rcPrev" aria-label="Previous room">&#8249;</button>
+        <div class="rc-text" aria-live="polite"><b id="rcName"></b><span id="rcDim"></span></div>
+        <button type="button" class="rc-step" id="rcNext" aria-label="Next room">&#8250;</button>
+        <button type="button" class="rc-close" id="rcClose" aria-label="Back to the whole home">&times;</button>
+      </div>
+      
+      <div id="loading" class="show steps" aria-live="polite"><span id="loadingText" class="working">Loading…</span><span id="loadingStep"><span class="step working">Reading your render</span></span><span class="loadcube" aria-hidden="true"><i style="left:7.99px;top:14.30px;width:20.80px;transform:rotate(-30.00deg)"><b style="animation-name:lcD0"><b style="animation-name:lcE0"></b></b></i><i style="left:26.00px;top:3.90px;width:20.80px;transform:rotate(30.00deg)"><b style="animation-name:lcD1"><b style="animation-name:lcE1"></b></b></i><i style="left:44.01px;top:14.30px;width:20.80px;transform:rotate(150.00deg)"><b style="animation-name:lcD2"><b style="animation-name:lcE2"></b></b></i><i style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(-150.00deg)"><b style="animation-name:lcD3"><b style="animation-name:lcE3"></b></b></i><i style="left:7.99px;top:14.30px;width:20.80px;transform:rotate(90.00deg)"><b style="animation-name:lcD4"><b style="animation-name:lcE4"></b></b></i><i style="left:7.99px;top:35.10px;width:20.80px;transform:rotate(30.00deg)"><b style="animation-name:lcD5"><b style="animation-name:lcE5"></b></b></i><i style="left:26.00px;top:45.50px;width:20.80px;transform:rotate(-90.00deg)"><b style="animation-name:lcD6"><b style="animation-name:lcE6"></b></b></i><i style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(90.00deg)"><b style="animation-name:lcD7"><b style="animation-name:lcE7"></b></b></i><i style="left:26.00px;top:45.50px;width:20.80px;transform:rotate(-30.00deg)"><b style="animation-name:lcD8"><b style="animation-name:lcE8"></b></b></i><i style="left:44.01px;top:35.10px;width:20.80px;transform:rotate(-90.00deg)"><b style="animation-name:lcD9"><b style="animation-name:lcE9"></b></b></i><i class="bk" style="left:7.99px;top:35.10px;width:20.80px;transform:rotate(-30.00deg)"></i><i class="bk" style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(30.00deg)"></i><i class="bk" style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(-90.00deg)"></i></span></div>
+      
+      
+      <div id="viewTop">
+        
+        <div id="capCol"><div id="planCaption" hidden></div><a id="madeWith" hidden target="_blank" rel="noopener">Made with StyloPlan</a></div>
+        
+        <div id="viewTools">
+          <button id="bLabels" class="on btn btn--secondary btn--sm">Labels</button>
+          <button id="bTheme" class="btn btn--secondary btn--sm"></button>
+          
+          <button id="bShot" class="btn btn--secondary btn--sm">Save image</button>
+        </div>
+      </div>
+      
+      <div id="viewFoot">
+        <a id="wordmark" class="btn btn--secondary btn--sm" href="index.html" target="_blank" rel="noopener" aria-label="StyloPlan: open the StyloPlan site">StyloPlan</a>
+        
+        <div id="sectionNote">Built from the plan's own symbols: windows at a standard height, doors as the plan draws them. Details may vary in construction.</div>
+      </div>
+      
+      
+      <div id="viewSide">
+        <span class="cap on" aria-hidden="true" data-walls="up">3D</span>
+        <span class="switch-v"><button id="bWalls" class="switch" role="switch" aria-checked="true" aria-label="Walls up (off shows the flat plan)" title="Walls up / flat plan"></button></span>
+        <span class="cap" aria-hidden="true" data-walls="down">2D</span>
+        
+        <button id="bReset" class="btn btn--secondary btn--sm" aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 4a8 8 0 1 0 6.93 12l-2.6-1.5A5 5 0 1 1 12 7v3l5-4-5-4z"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div id="cornerTools">
+        <button id="bFull" class="btn btn--secondary btn--sm" hidden aria-label="Full screen" title="Full screen">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="fs-open"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" class="fs-close"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div id="zoomTools">
+          <button id="bZoomIn" class="btn btn--secondary btn--sm" aria-label="Zoom in" title="Zoom in">+</button>
+          <button id="bZoomOut" class="btn btn--secondary btn--sm" aria-label="Zoom out" title="Zoom out">&#8722;</button>
+        </div>
+      </div>
+      <div id="overlay"></div>
+    </div>
+    
+    <div class="subtle" id="modelNote" hidden style="margin-top:8px"></div>
+    
+    <div class="subtle" id="stageHint" style="margin-top:8px"><span id="gestureWords">Drag to turn, scroll to zoom, Shift-drag to move.</span> Pocket, bypass, bifold and garage doors are shown shut.</div>
+  </section>
+</main>
+
+<div id="err"><div class="box panel">
+  <h3>This plan cannot be shown in 3D</h3>
+  <div id="errBody" class="subtle"></div>
+</div></div>
+
+<script type="module">import*as y from"three";import{OrbitControls as ri}from"./src/vendor/OrbitControls.js?v=d6e592eb1c61";import{buildExtruded as Oo,THEMES as St}from"./src/model3d/engine.js?v=d6e592eb1c61";import{SECTION_H as Do}from"./src/model3d/fixtures.js?v=d6e592eb1c61";import{extrudeWalls as rt,GEOMETRY_VERSION as Yt,MIN_SHIPPED_VERSION as si}from"./src/model3d/extrude.js?v=d6e592eb1c61";import{fetchHealth as ai}from"./src/l1-client.js?v=d6e592eb1c61";import{lookOfTone as li,lookOfImage as ci}from"./src/model3d/theme3d.js?v=d6e592eb1c61";import{readFloorContext as di,floorStage as jo,floorHref as Xt,planTitleOf as fi}from"./src/floor-context.js?v=d6e592eb1c61";import{setFloorGeoLook as ui,setFloorOpenings as pi,setFloorPosts as hi,setFloorStair as mi,kitOf as st}from"./src/store.js?v=d6e592eb1c61";import{lookToOpen as wi,rememberLook as gi,lastLook as xi}from"./src/look-memory.js?v=d6e592eb1c61";import{applyErases as bi}from"./src/review/eraser.js?v=d6e592eb1c61";import{getArtifact as Ct,getArtifactUrl as at,hasArtifact as Kt,scopeFor as yi,styledKind as Mt,styledKeyKind as vi,resolveStyled as ki}from"./src/artifacts.js?v=d6e592eb1c61";import{behindDrawing as Ei,outdatedLook as $i}from"./src/render-keep.js?v=d6e592eb1c61";import{sourceFingerprint as Li}from"./src/versions.js?v=d6e592eb1c61";import{renderChrome as Si}from"./src/chrome.js?v=d6e592eb1c61";import{onAuthChange as Ci}from"./src/auth.js?v=d6e592eb1c61";import{startReport as Mi}from"./src/report-ui.js?v=d6e592eb1c61";import{track as zi}from"./src/events.js?v=d6e592eb1c61";import{isPrintable as Ti}from"./src/compositor.js?v=d6e592eb1c61";import{labelsOnRender as Fi,stairsOnRender as Pi,frameFit as Ii,primeFit as Ri}from"./src/label-frame.js?v=d6e592eb1c61";import{cachedFit as zt}from"./src/fit-cache.js?v=d6e592eb1c61";import{readStairs as Ai,outsideOf as Ni}from"./src/model3d/stairs.js?v=d6e592eb1c61";import{railsFromWireframe as Oi}from"./src/model3d/rails.js?v=d6e592eb1c61";import{findPosts as Di,filledPosts as ji,applyPosts as Wo,postFrame as Wi,snapPost as Bi}from"./src/model3d/posts.js?v=d6e592eb1c61";import{edgeGuards as _i}from"./src/model3d/edge-guards.js?v=d6e592eb1c61";import{askConfirm as lt}from"./src/ask.js?v=d6e592eb1c61";import{glide as Ui}from"./src/glide.js?v=d6e592eb1c61";import{floorPayload as Hi,homePayload as Bo,publishState as Gi,brandOf as Vi,brandBehind as qi}from"./src/publish.js?v=d6e592eb1c61";import{publishedState as Yi,staleFloors as Xi,publishFloors as Ki,withdrawFloors as Zi}from"./src/cloud-publish.js?v=d6e592eb1c61";import{readPublishedHome as Qi,webHref as Ji}from"./src/published-read.js?v=d6e592eb1c61";await Si();import{fitToBox as er,extentOf as tr,windowsFromRecord as or,windowsOnWall as nr,DEFAULT_WIDTH_FT as ir}from"./src/model3d/geometry.js?v=d6e592eb1c61";import{planGaps as rr,classifyPlan as sr,buildingExtent as ar,ftPerPx as Tt,glazedOpenings as lr,exteriorGaps as cr,medianWallThickness as dr,OUTDOOR_ROOM as fr}from"./src/model3d/openings.js?v=d6e592eb1c61";import{planInkOf as ur,inkMaskOf as pr,readPlan as hr,readWindows as mr,applyDecisions as wr,wallRaster as gr,decisionsFrom as xr,fixFor as br,openingRoom as yr,sightRaster as vr,sameOpening as kr}from"./src/model3d/window-read.js?v=d6e592eb1c61";import{readingCache as Er,hashInputs as Zt}from"./src/model3d/read-cache.js?v=d6e592eb1c61";import{CODE_IDS as $r}from"./src/build-id.js?v=d6e592eb1c61";import{findDoors as Lr}from"./src/model3d/doors.js?v=d6e592eb1c61";import{roomGraph as Sr}from"./src/model3d/rooms.js?v=d6e592eb1c61";import{belowGrade as Cr,floorLevel as _o,stairFromFloors as Mr}from"./src/model3d/level.js?v=d6e592eb1c61";const We=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),d=e=>document.getElementById(e);let Uo=null;function ct(e){const t=document.getElementById("loading");if(t){if(clearTimeout(Uo),e===null){t.classList.remove("show"),Uo=setTimeout(()=>{t.hidden=!0},250);return}t.hidden=!1,t.classList.remove("steps"),document.getElementById("loadingText").textContent=e,t.classList.add("show")}}const Ho=700;async function dt(e){if(ve)return;const t=document.getElementById("loadingStep");if(!t||document.getElementById("loading")?.hidden||t.querySelector(".step:not(.out)")?.textContent===e)return;const o=t.querySelector(".step:not(.out)"),n=o?performance.now()-Number(o.dataset.at||0):1/0;n<Ho&&await new Promise(s=>setTimeout(s,Ho-n));for(const s of t.querySelectorAll(".step:not(.out)"))s.classList.add("out"),setTimeout(()=>s.remove(),400);const i=document.createElement("span");i.className="step working",i.textContent=e,i.dataset.at=String(performance.now()),t.append(i),await new Promise(s=>{requestAnimationFrame(()=>setTimeout(s,0)),setTimeout(s,100)})}const be=e=>(ct(null),d("err").style.display="grid",d("errBody").textContent=e,M.get("poster")&&parent.postMessage({type:"styloplan-poster",floorId:M.get("f"),posters:null,why:e},location.origin),new Promise(()=>{})),M=new URLSearchParams(location.search),ye=M.get("embed")==="1",Go=M.get("inner")==="1"&&window.parent!==window,Qt=M.get("doors")==="1",Be=M.get("debug")==="1",Ft=M.get("windows")==="1",Pt=M.get("windows")==="wall",Vo=Pt&&M.get("glass")!=="0",It=!Ft&&!Pt&&M.get("windows")!=="open";It||(document.getElementById("sectionNote").textContent="3D view built from the floor plan. Doors and windows are not modelled: they appear as plan symbols on the floor, with the wall left open. Details may vary in construction.");const F=M.get("demo"),ve=(()=>{const e=(M.get("poster")||"").split(",").map(t=>/^(\d{2,4})x(\d{2,4})$/.exec(t)).filter(Boolean).map(t=>({w:Number(t[1]),h:Number(t[2])}));return e.length?{w:e[0].w,h:e[0].h,shapes:e}:null})(),zr=!ve&&(M.get("share")==="1"||M.get("embed")==="1");ve&&(d("stage").style.width=`${ve.w}px`,d("stage").style.height=`${ve.h}px`);let u=F||zr?null:di();function Rt(e){const t=document.getElementById("stageWrap");!t||e!=="light"&&e!=="dark"||(t.dataset.look=e,t.style.setProperty("--stage-ground",`#${St[e].bg.toString(16).padStart(6,"0")}`))}Rt(M.get("look")||xi(M.get("f"))||null);let b=null;!F&&!u&&(b=await Qi(M.get("p"),M.get("f")),b&&(u=b.ctx)),!F&&!u&&await be(M.get("p")?"This floor plan is not being shared. If it is yours, open it in StyloPlan and turn on “Share this plan”; otherwise ask whoever sent you this page.":"No floor was named. Open this from a confirmed floor in Studio.");async function Tr(e){const t=e?.verified;return t?{confirmedLabels:(t.labels||[]).filter(Ti),confirmedStairs:t.staircases||[],buildingWidthFt:ir,name:e.name,below:typeof t.specs?.below=="boolean"?t.specs.below:null,openings:t.openings||null,posts:t.posts||null}:null}const L=F?await fetch(`test/fixtures/${F}-geometry.json`).then(e=>e.ok?e.json():null).catch(()=>null):await Tr(u.floor);F&&!L&&await be(`No fixture for “${F}”. The demo plans ship with the source, not with the deployed site. Run it from a local checkout.`),L||await be("This floor has not been confirmed in Review yet.");const _e=e=>new Promise((t,o)=>{const n=new Image;n.onload=()=>t(n),n.onerror=()=>o(new Error(e)),n.src=e});let q=b?.geometry?.extent?.x1||L.buildingWidthFt,qo=b?.geometry?.extent?.x1?`width ${q.toFixed(1)}ft from the published reading`:`width assumed ${q}ft`;const Jt=M.get("look");let _=(F||b)&&Jt!=="light"&&Jt!=="dark"?u?.project&&st(u.project)?.palette?.theme==="light"?"light":"dark":wi({asked:Jt,floorId:F||b?null:M.get("f"),kitLook:u?.project?st(u.project)?.palette?.theme:null}),ie=null;async function ya(e){if(b){const o=await b.renderUrl(e)||await b.renderUrl(b.look);if(!o)throw new Error("this floor has no published render");return ie=b.look,_=b.look,o}const t=await ki(u.scope,e);if(!t)throw new Error("this floor has no render yet");return ie=t.theme,t.theme&&(_=t.theme),t.url}const eo=new Map,to=new Set;function ft(e){return eo.has(e)||eo.set(e,(async()=>b?e===b.look||e===b.geoLook?b.renderUrl(e):null:await $i(u.scope,e,u.floor?.verified?.erases)?(to.add(e),null):await Ct(u.scope,Mt(e))?at(u.scope,Mt(e)):null)()),eo.get(e)}const Ue=new Map,Te=e=>{const t=St[e==="light"?"light":"dark"].bg;return[t>>16&255,t>>8&255,t&255]};async function Fr(){if(F){const t=[];for(const o of["dark","light"]){const n=`test/fixtures/${F}-styled-${o}.jpg`;await fetch(n,{method:"HEAD"}).then(s=>s.ok).catch(()=>!1)&&t.push({look:o,url:n})}return t}const e=[];for(const t of["dark","light"]){const o=await ft(t);o&&e.push({look:t,url:o})}return!e.length&&await Ct(u.scope,"styled")&&e.push({look:null,url:await at(u.scope,"styled")}),e}const Yo=e=>{const t=e.walls.filter(o=>Math.max(o.x1-o.x0,o.z1-o.z0)>(e.extent?e.extent.x1*.09:4)).length;return t?e.rects/t:1/0};await dt("Reading your render");const Fe=await Fr();Fe.length||await be("This floor has no render yet. The 3D is built from the render: render it in Studio first, at no extra credit.");const Xo=F?null:b?b.geoLook||null:u.floor?.geoLook||null,Ko=Xo?Fe.filter(e=>e.look===Xo):[],Zo=Ko.length?Ko:Fe;let He=null,P=null,h=null;if(!F&&!b&&!await ft(_)){const e=_==="dark"?"light":"dark";await ft(e)&&(_=e)}const pe=_,J=b?.geometry||null;let he=null;const Qo=!b&&Zo.length===1;for(const e of Zo){const t=await _e(e.url);if(Qo){P=t,He=e.url,he=e.look;break}const o=rt(t,q,{sheetBg:Te(pe),geometry:b?J:null,floor:!1});o.extent&&(!h||Yo(o)<Yo(h))&&(h=o,P=t,He=e.url,he=e.look)}if(!h&&!Qo&&await be("No walls could be found in this render."),!b&&L.confirmedLabels?.length){const e=F?`test/fixtures/${F}-wireframe-v3.png`:await at(u.scope,"wireframe").catch(()=>null),t=e?await _e(e).catch(()=>null):null,o=t?bi(t,u?.floor?.verified?.erases):null,n=o?(await Promise.all(Fe.filter(i=>i.url!==He).map(i=>_e(i.url).catch(()=>null)))).filter(Boolean):[];if(await dt("Reading the rooms, doors and windows"),o&&P){const{value:i}=await zt("frameFit",[o,P,...n],()=>Ii(o,P,n));Ri(o,P,n,i)}L.confirmedLabels=Fi(L.confirmedLabels,o,P,n),L.confirmedStairs=Pi(L.confirmedStairs,o,P,n)}let ke=[],ut="",Jo=[],me=[],pt=null,U=null,Y=null,W=[],we=[],Ge=[],Ee=null,ht=null,Ve=!1,B={windows:[],doors:[],posts:[],stairs:[]},D="windows",re=!1;const en=1.5,tn=M.get("level")==="basement"||M.get("level")!=="above"&&Cr({confirmed:L.below??L.specs?.below??null,names:[L.name,u?.floor?.name,u?.floor?.planTitle],labels:L.confirmedLabels||[]});let mt=null;if(h?.fromPublished){if(It&&J?.openings?.length){const e=P.naturalWidth,t=P.naturalHeight,o=h.trim.x1-h.trim.x0,n=h.trim.y1-h.trim.y0,i=r=>h.extent.x0+(r/e-h.trim.x0)/o*(h.extent.x1-h.extent.x0),s=r=>h.extent.z0+(r/t-h.trim.y0)/n*(h.extent.z1-h.extent.z0);me=J.openings.map(r=>({x0:i(r.x0),x1:i(r.x1),z0:s(r.y0),z1:s(r.y1),horizontal:r.horizontal,kind:r.kind,units:r.units,leaves:r.leaves?.map(c=>({hx:i(c.x),hz:s(c.y),ax:c.ax,az:c.ay,ix:c.ix,iz:c.iy,len:c.r/e/o*(h.extent.x1-h.extent.x0),deg:c.deg})),fire:r.fire?(()=>{const c=r.horizontal?i:s,a=r.horizontal?s:i,l=r.fire;return{side:l.side,backC:a(l.face+l.side*l.depth),back:[c(l.back[0]),c(l.back[1])],hearth:l.hearth?{far:a(l.hearth.far),lo:c(l.hearth.lo),hi:c(l.hearth.hi)}:null}})():void 0,wall:r.wall?{x0:i(r.wall.x0),x1:i(r.wall.x1),z0:s(r.wall.y0),z1:s(r.wall.y1)}:void 0})),ut=`${me.length} opening(s) from the published reading`+on()}}else{await dt("Reading the rooms, doors and windows");const e=b?null:await Er(mr),t=p=>rt(P,p,{sheetBg:Te(pe),geometry:null,floor:!1}),o=p=>hr({plan:Le(P),first:p?h:h||=t(q),labels:L.confirmedLabels||[],assumedWidthFt:q,retrace:t,known:p,...e?{read:e.read}:{}});let n=null,i=null;if(!b){let p=null;try{p=`reader:width:${Zt({w:q,bg:Te(pe),labels:L.confirmedLabels||[],planInk:String(Le),v:Yt})}`}catch{}if(p){mt={question:p,reader:$r.reader||""};const{value:f,hit:m}=await zt(p,[P],()=>(n=o(null),{widthFt:n.widthFt,calibrated:n.calibrated,why:n.why}));m&&f&&Number.isFinite(f.widthFt)&&typeof f.why=="string"&&(i=f)}}n||=o(i),Be&&(window.__keptWidth=i),e&&(Be&&(window.__readCache={hits:e.hits,misses:e.misses}),e.save()),(L.confirmedLabels?.length||n.calibrated==="doors")&&(qo=n.calibrated?`width ${n.widthFt.toFixed(1)}ft, ${n.why}`:`width assumed ${q}ft: ${n.why}`),q=n.widthFt,h=n.ex,h.extent||await be("No walls could be found in this render.");let s=null;(Pt||It)&&(s={...n.read,plan:n.plan},pt=s,Pt&&(ke=s.fills,ut=s.note)),ke.length&&(h=rt(P,q,{sheetBg:Te(pe),geometry:null,fill:ke,floor:!1}),h.extent||await be("No walls could be found in this render."));const r=P.naturalWidth,c=P.naturalHeight,a=h.trim.x1-h.trim.x0,l=h.trim.y1-h.trim.y0,w=p=>h.extent.x0+(p/r-h.trim.x0)/a*(h.extent.x1-h.extent.x0),g=p=>h.extent.z0+(p/c-h.trim.y0)/l*(h.extent.z1-h.extent.z0),v=p=>({x0:w(p.x0),x1:w(p.x1),z0:g(p.y0),z1:g(p.y1),horizontal:p.horizontal}),k=p=>({hx:w(p.x),hz:g(p.y),ax:p.ax,az:p.ay,ix:p.ix,iz:p.iy,len:p.r/r/a*(h.extent.x1-h.extent.x0),deg:p.deg}),C=(p,f)=>{const m=p.horizontal?w:g,T=p.horizontal?g:w;return{side:f.side,backC:T(f.face+f.side*f.depth),back:[m(f.back[0]),m(f.back[1])],hearth:f.hearth?{far:T(f.hearth.far),lo:m(f.hearth.lo),hi:m(f.hearth.hi)}:null}};Jo=ke.map(v),It&&s&&(U={w:r,h:c,toModel:v,fromModel:f=>({x0:((f.x0-h.extent.x0)/(h.extent.x1-h.extent.x0)*a+h.trim.x0)*r,x1:((f.x1-h.extent.x0)/(h.extent.x1-h.extent.x0)*a+h.trim.x0)*r,y0:((f.z0-h.extent.z0)/(h.extent.z1-h.extent.z0)*l+h.trim.y0)*c,y1:((f.z1-h.extent.z0)/(h.extent.z1-h.extent.z0)*l+h.trim.y0)*c}),toLeaf:k,toFire:C,read:s},Y=L.openings||null,qe())}function on(){const e=me.filter(n=>n.kind==="garage").length,t=me.filter(n=>n.kind==="door").length,o=me.filter(n=>n.kind==="fireplace").length;return(e?` · ${e} garage door(s) shuttered`:"")+(t?` · ${t} door(s) hung`:"")+(o?` · ${o} fireplace(s)`:"")+` · ${tn?"basement":"above-grade"} sill`}function nn(e){return e.raw==="door"||e.raw==="fireplace"||e.raw==="garage"||["door","sliding","pocket","bifold","garage","fireplace"].includes(e.kind)?"doors":"windows"}function qe(){if(!U)return;const{w:e,h:t,toModel:o,toLeaf:n,toFire:i,read:s}=U,r=wr(s.openings,Y,e,t,U.wall||=gr(s.plan.seg,e,t));W=r.rows,me=r.openings.filter(l=>l.kind==="win"||l.kind==="garage"||l.kind==="door"||l.kind==="fireplace").map(l=>({...o(l),kind:l.kind,units:l.units,leaves:l.leaves?.map(n),fire:l.fire?i(l,l.fire):void 0,wall:l.wall?o({...l.wall,horizontal:l.horizontal}):void 0,...l.cut?{cut:!0}:{}}));const c=Tt(Le(P).seg,q)||0,a=W.map((l,w)=>w).filter(l=>{const w=W[l].g,g=(w.horizontal?w.x1-w.x0:w.y1-w.y0)*c;return!(W[l].kind==="open"&&g<en)});B={windows:a.filter(l=>nn(W[l])==="windows"),doors:a.filter(l=>nn(W[l])==="doors"),posts:B.posts||[],stairs:B.stairs||[]},we=B[D],Ge=D==="posts"||D==="stairs"?we.map((l,w)=>({n:w+1,x:(l.box.x0+l.box.x1)/2,z:(l.box.z0+l.box.z1)/2})):we.map((l,w)=>{const g=o(W[l].g);return{n:w+1,x:(g.x0+g.x1)/2,z:(g.z0+g.z1)/2}}),ut=s.note+on()}he&&!F&&!b&&u.floor?.geoLook!==he&&(ui(u.project.id,u.floor.id,he),u.floor.geoLook=he),b&&!ie?(ie=b.look,_=b.look):!F&&!ie&&!he&&(ie=li(h.floorTone||[0,0,0]),_=ie),!F&&!b&&(async()=>{const e=await Ct(u.scope,vi(he||ie)),t=(await Li(await Ct(u.scope,"wireframe")))?.sha||"";Ei(e?await e.text():"",u.floor?.verified?.erases,t)&&(d("behindStudio").href=Xt("studio.html",M.get("p"),M.get("f")),d("behindLine").hidden=!1)})().catch(e=>console.warn("[3d] could not tell how old the render is:",e?.message||e));async function oo(e){if(Ue.has(e))return Ue.get(e);const t=F?(Fe.find(l=>l.look===e)||Fe[0])?.url:await ft(e)||He;if(!t)return null;const o=t===He&&e===pe,n=o?P:await _e(t),i=o?h:rt(n,q,{sheetBg:Te(e),geometry:b&&t===He?J:null,fill:ke,floor:!1}),s=i.extent&&h.extent?Math.abs(i.extent.z1/h.extent.z1-1):0,r=s<=.02,c=r?null:e===pe?h:rt(P,q,{sheetBg:Te(e),geometry:b?J:null,fill:ke,floor:!1}),a={theme:e,render:n,aspectDelta:s,borrowedFloor:!r,ex:r?{...h,floor:i.floorWith(Xe),floorRect:i.floorRect,planFloor:i.planFloorWith(Xe)}:{...h,floor:c.floorWith(Xe),floorRect:c.floorRect,planFloor:c.planFloorWith(Xe)}};return Ue.set(e,a),a}const Pr=(()=>{const e=P.naturalWidth,t=P.naturalHeight,o=h.trim.x1-h.trim.x0,n=h.trim.y1-h.trim.y0,i=r=>h.extent.x0+(r/e-h.trim.x0)/o*(h.extent.x1-h.extent.x0),s=r=>h.extent.z0+(r/t-h.trim.y0)/n*(h.extent.z1-h.extent.z0);return r=>({x0:i(r.x0),x1:i(r.x1),z0:s(r.y0),z1:s(r.y1)})})(),Ye=[...pt?.openings||J?.openings||[],...pt?.plan?.gaps||J?.gaps||[]].filter(e=>typeof e?.x0=="number").map(Pr),Xe=Ni(h,Ye);if(!h.fromPublished&&!h.rails&&M.get("rails")!=="0"){await dt("Building the 3D model");const e=F?`test/fixtures/${F}-wireframe-v3.png`:u?await at(u.scope,"wireframe").catch(()=>null):null,t=e?await _e(e).catch(()=>null):null;if(t){const o=()=>Oi(h,P,t);let n=null;try{n=mt?`rails:${Zt({...mt,fills:ke})}`:null}catch{}h.rails=n?(await zt(n,[P,t],o)).value:o()}}let G=await oo(_)||await oo(_==="dark"?"light":"dark");G||(G={theme:_,render:P,ex:h,aspectDelta:0},Ue.set(_,G)),_=G.theme,Rt(_);const rn=G.render,N=G.ex,$e=P;N.extent||await be("No walls could be found in this render.");function Le(e){Le.cache??=new Map;const t=Le.cache;if(t.has(e))return t.get(e);const o=ur(e),n={...o,ext:ar(o.seg)};return t.set(e,n),n}async function Ir(e,t){if(!e)return{windows:[],note:"no render for this floor"};const{ink:o,w:n,h:i,seg:s,ext:r,gaps:c}=Le(e),a=Tt(s,q);if(!r||!a)return{windows:[],note:"no walls found in the wireframe"};const l={},{band:w}=sr(o,n,i,c,a,l),g=lr({w:n},{mask:o,low:null},c),v=rr(s,{minGap:20,maxGap:4e3}),k=dr(o,n,i)||Math.round(n/100),C=cr(o,n,i,s,g,{bridge:v,faceDepth:Math.max(3,Math.round(k*2))}),p=g.length-C.length,f=t.trim.x1-t.trim.x0,m=t.trim.y1-t.trim.y0,T=A=>t.extent.x0+(A/n-t.trim.x0)/f*(t.extent.x1-t.extent.x0),I=A=>t.extent.z0+(A/i-t.trim.y0)/m*(t.extent.z1-t.extent.z0),O=A=>({x0:T(A.x0),x1:T(A.x1),z0:I(A.y0),z1:I(A.y1),horizontal:A.horizontal,byLines:A.byLines}),R=1,Q=1.5,K=t.extent,ne=C.map(O),je=ne.filter(A=>(A.horizontal?A.x1-A.x0:A.z1-A.z0)<Q?!1:A.x0>=K.x0-R&&A.x1<=K.x1+R&&A.z0>=K.z0-R&&A.z1<=K.z1+R),qt=ne.length-je.length;let Io=[],Ro="";if(Qt){const A=Lr(o,n,i,s,{ftPerPx:a,gaps:c,wallPx:t.wallFloorFt?t.wallFloorFt/a:0}),it=Sr({mask:o,W:n,H:i,segments:s,gaps:c,doors:A}).report,Ao=c.filter(Z=>{const No=(Z.horizontal?Z.x1-Z.x0:Z.y1-Z.y0)*a;return No>=2&&No<=4.2}).length;Ro=`${A.length} doors read · ${it.rooms} rooms · ${it.joinTwoRooms} join two rooms · ${it.toOutside} to outside`+(it.sameRoomBothSides?` · ${it.sameRoomBothSides} SUSPECT (same room both sides)`:"")+` · ${Ao} door-width openings`+(A.length>Ao?" · more doors than openings":""),Io=A.map(Z=>({x:T(Z.x),z:I(Z.y),r:Z.radius/n/f*(t.extent.x1-t.extent.x0),deg:Z.deg,along:Z.along,into:Z.into,score:Z.score}))}return{windows:je,doors:Io,doorNote:Ro,dropped:qt,note:`${je.length} window(s) read off the render`+(p?` · ${p} on an interior wall, left solid`:"")+(qt?` · ${qt} set aside as too small or off the building`:"")+` · glazing ${(w.lo*100).toFixed(0)}-${(w.hi*100).toFixed(0)}% (${w.from})`}}const wt=Ft||Qt||Be?await Ir($e,N):{windows:[],doors:[],doorNote:"",dropped:0,note:""},Rr=M.get("stairs")!=="0",Ar=u?.project?.floors?.length>1?Mr({level:_o({below:L.below??L.specs?.below??null,name:L.name}),stairs:L.confirmedStairs||[]},u.project.floors.filter(e=>e.id!==u.floor?.id).map(e=>({level:_o({below:e.verified?.specs?.below??null,name:e.name})}))):null,Nr=Ar?.direction||(L.below===!0?"up":/\b(upper|second|2nd|third|3rd|top|attic|loft)\b/i.test(L.name||"")?"down":"up");let se=null;function sn(){se=Rr?Ai($e,N,L,{openings:Ye,defaultDirection:Nr}):null}sn();const an=()=>Di($e,N,{openings:Ye});let no=null;try{no=mt&&M.get("posts")!=="0"?`posts:${Zt({...mt,fills:ke,sealed:Ye})}`:null}catch{}const ln=M.get("posts")==="0"?[]:no?(await zt(no,[$e],an)).value:an(),cn=M.get("posts")!=="0"&&Xe?ji(N,Xe,me.filter(e=>e.kind==="win"||e.kind==="door"||e.kind==="garage")):[],gt=Wi(N);let Pe=L.posts||null,Se=Wo({read:ln,filled:cn,decisions:Pe,frame:gt});function dn(){Se=Wo({read:ln,filled:cn,decisions:Pe,frame:gt}),B.posts=Se.rows,D==="posts"&&(we=Se.rows,Ge=Se.rows.map((e,t)=>({n:t+1,x:(e.box.x0+e.box.x1)/2,z:(e.box.z0+e.box.z1)/2})))}dn();function Or(){const e=new Map((se?.stairs||[]).map(o=>[o.st?.id,o])),t=new Map((se?.held||[]).map(o=>[o.st?.id,o]));return(L.confirmedStairs||[]).map((o,n)=>{const i=e.get(o.id)||null,s=i||t.get(o.id)||null,r=s?.mx??0,c=s?.mz??0;return{st:o,s:i,i:n,box:{x0:r,x1:r,z0:c,z1:c}}})}function fn(){B.stairs=Or(),D==="stairs"&&(we=B.stairs,Ge=we.map((e,t)=>({n:t+1,x:e.box.x0,z:e.box.z0})))}fn();function At(e,t){u?.project?.id&&mi(u.project.id,u.floor.id,e,t);for(const o of L.confirmedStairs||[])o.id===e&&Object.assign(o,t);for(const o of u?.floor?.verified?.staircases||[])o.id===e&&Object.assign(o,t);sn(),un(),fn(),Me(),X(),uo()}function Dr(e){if(!e?.pieces)return"";if(e.round)return"curved";const t=e.pieces.find(o=>o.winders);return/^U/.test(e.why)?"U-shaped, with a landing":/^L/.test(e.why)?t?`L-shaped, turning by ${t.winders.n} winders`:"L-shaped, with a landing":"straight"}function jr(e){const t=document.createElement("p");if(t.className="subtle posts-intro",t.textContent="Read from your plan. Set which way each one goes from this floor, or leave it flat on the floor.",e.appendChild(t),B.stairs.forEach((o,n)=>{const{st:i,s}=o,r=document.createElement("div");r.className=`stair-row${i.off3d?" off":""}`,r.dataset.n=String(n+1);const c=document.createElement("span");c.className="pin",c.textContent=String(n+1);const a=document.createElement("span");a.className="n",a.textContent=`Staircase ${n+1}${s?.near?` (by ${s.near.toUpperCase()})`:""}`,a.title=a.textContent;const l=document.createElement("div");l.className="stair-acts";const w=(k,C,p,f)=>{const m=document.createElement("button");return m.type="button",m.className="btn btn--quiet btn--sm",m.textContent=k,m.setAttribute("aria-pressed",String(C)),m.setAttribute("aria-label",p),m.addEventListener("click",f),m},g=s?.pieces?s.down?"down":"up":i.direction;if(!i.off3d&&(l.append(w("Up",g==="up",`Staircase ${n+1} goes up from this floor`,()=>At(i.id,{direction:"up",directionSet:!0})),w("Down",g==="down",`Staircase ${n+1} goes down from this floor`,()=>At(i.id,{direction:"down",directionSet:!0}))),s?.round)){const k=i.turn!=="ccw";l.append(w(k?"Turns ↻":"Turns ↺",!0,`Staircase ${n+1} turns ${k?"clockwise":"counterclockwise"} going up; switch`,()=>At(i.id,{turn:k?"ccw":"cw"})))}l.append(w(i.off3d?"Show":"Flat",!!i.off3d,i.off3d?`Build staircase ${n+1} in 3D`:`Leave staircase ${n+1} flat on the floor`,()=>At(i.id,{off3d:!i.off3d})));const v=document.createElement("span");v.className="d",v.textContent=i.off3d?"left flat on the floor by you":s?.pieces?`${s.n} steps · ${Dr(s)}${s.turned?s.travelBy==="arrow"?" · follows the arrow on your plan":" · starts from its open end":""}${s.guessed?" · direction set from this floor, check it":""}${s.round&&!s.turnSet?" · turn not set, check it":""}`:s?.unread==="treads"?"no steps could be read beside it, so it is flat":"flat",r.addEventListener("pointerenter",()=>ze(n+1,!0)),r.addEventListener("pointerleave",()=>ze(n+1,!1)),r.append(c,a,l,v),e.appendChild(r)}),!B.stairs.length){const o=document.createElement("div");o.className="none",o.textContent="No staircases on this plan.",e.appendChild(o)}}let io=[];function un(){io=M.get("guards")!=="0"?_i($e,N,{stairs:se,openings:Ye,exclude:(se?.stairs||[]).flatMap(e=>e.guards||[])}):[]}un();const Wr=.02,Br=.8,_r=(L.rooms||[]).length>0&&(L.walls||[]).length>0,Ie=_r?or(L.walls,tr(L.rooms),N.extent):{windows:[],aspectError:0},ro=nr(Ie.windows,N.walls),pn=Ie.aspectError<=Wr,Ur=Ie.windows.length>0&&ro.keep.length/Ie.windows.length>=Br,hn=pn&&Ur,Hr=M.get("outline")!=="0",Gr=M.get("merge")!=="0",so=()=>({outline:Hr,merge:Gr,headers:M.get("openings")==="header",theme:z,labels:L.confirmedLabels,staircases:L.confirmedStairs,stairs3d:se,posts3d:Se.stand,postCuts:Se.cut,guards3d:io,windows:Ft?hn?ro.keep:wt.windows:Vo?Jo:[],glass:Vo&&!Ft,market:me,belowGrade:tn,markers:b||Ve||ve?[]:Ge});let z=_,Ke=!0;const Ze={};for(const e of["light","dark"])Ze[e]=!!F||(b?e===b.look:!!await ft(e));ie&&(Ze[ie]=!0);function Vr(e){const t=new y.Group;if(!e?.length)return t;const o=new y.LineBasicMaterial({color:3791242,depthTest:!1}),n=(i,s,r=.06)=>new y.Vector3(i,r,s);for(const i of e){const s=i.deg*Math.PI/180,r=i.along[0]*Math.cos(s)+i.into[0]*Math.sin(s),c=i.along[1]*Math.cos(s)+i.into[1]*Math.sin(s);t.add(new y.Line(new y.BufferGeometry().setFromPoints([n(i.x,i.z),n(i.x+r*i.r,i.z+c*i.r)]),o));const a=[];for(let w=0;w<=24;w++){const g=s*(w/24);a.push(n(i.x+(i.along[0]*Math.cos(g)+i.into[0]*Math.sin(g))*i.r,i.z+(i.along[1]*Math.cos(g)+i.into[1]*Math.sin(g))*i.r))}t.add(new y.Line(new y.BufferGeometry().setFromPoints(a),o));const l=[];for(let w=0;w<=16;w++){const g=w/16*Math.PI*2;l.push(n(i.x+Math.cos(g)*i.r*.06,i.z+Math.sin(g)*i.r*.06))}t.add(new y.Line(new y.BufferGeometry().setFromPoints(l),o))}return t.renderOrder=998,t}await dt("Building the 3D model");const mn=Oo(N,so());let S=mn;Be&&(window.__model=()=>({current:S,ex:N,windows:so().windows,openings:pt?.openings||[],plan:pt?.plan,market:me,rows:W,decisions:Y,stairs:se,edges:io,sealed:Ye,renderer:E,scene:H,camera:x}));let ao="";Be&&ai().then(e=>{ao=(e?.build||"").slice(0,7),fo()}).catch(()=>{});const lo=new WeakMap;function co(e){if(!e)return"none";if(lo.has(e))return lo.get(e);let t;try{const o=document.createElement("canvas");o.width=64,o.height=64;const n=o.getContext("2d",{willReadFrequently:!0});n.drawImage(e,0,0,64,64);const i=n.getImageData(0,0,64,64).data;let s=2166136261;for(let a=0;a<i.length;a+=4)for(let l=0;l<3;l++)s^=i[a+l],s=Math.imul(s,16777619);const r=e.naturalWidth||e.width,c=e.naturalHeight||e.height;t=`${r}x${c}#${(s>>>0).toString(16).padStart(8,"0")}`}catch(o){t=`unreadable (${o.name})`}return lo.set(e,t),t}function fo(e){if(!Be){d("overlay").innerHTML="";return}const t=[];if(ao&&t.push(`<span class="subtle">build ${ao}</span>`),t.push(`<span class="subtle">floor: showing ${z} · traced as ${pe}`+(pe===_?"":` (asked ${pe}, render is ${_})`)+` · borrowed ${G.borrowedFloor?"YES":"no"} · aspect Δ ${((G.aspectDelta||0)*100).toFixed(2)}% · sheetBg [${Te(z).join(",")}] · floorTone [${(N.floorTone||[]).map(o=>Math.round(o)).join(",")||"?"}] · embed ${ye?"yes":"no"}</span>`),t.push(`<span class="subtle">picture: ${Fe.length} candidate(s) · walls traced from ${co(P)} · floor drawn from ${co(G.render)} · plan ${N.fromPublished?"from the published reading":"traced here"} · ${We(qo)}`+(ut?` · ${We(ut)}`:"")+(b&&!N.fromPublished&&J?` (record v${J.version} refused: older than v${si} or another picture)`:"")+(b&&N.fromPublished&&J&&J.version!==Yt?` (record v${J.version}, this engine v${Yt})`:"")+"</span>"),t.push(...S.notes.map(We)),wt.note&&t.push(We(wt.note)),!hn){const o=Ie.windows.length===0?"your confirmed record carries no window openings, so nothing was placed from it.":pn?`${ro.dropped} of ${Ie.windows.length} did not sit in a wall.`:`the record and the render differ by ${(Ie.aspectError*100).toFixed(1)}% in shape.`;t.push(`<span class="warn">No confirmed window positions on this plan: ${o}</span>`)}e&&t.push(`<span class="warn">${We(e)}</span>`),d("overlay").innerHTML=t.map(o=>`<div class="item">${o}</div>`).join("")}function uo(){const e=[];if(G.borrowedFloor&&e.push("The two renders of this floor are too different in shape to share one set of walls, so the plan you are seeing is the other look. Rendering this one again in Studio usually fixes it."),Ze[z]||e.push(`This floor has no ${z} render, so the plan you are seeing is your ${z==="dark"?"light":"dark"} one. Render it in ${z} in Studio to match.`),!b&&(se?.flat||se?.stairs.some(o=>o.derived||o.guessed||o.turned||o.st?.paired||o.pieces&&o.round&&!o.turnSet))){const o=u?Xt("review.html",u.project.id,u.floor.id):"review.html",n=a=>String(a).replace(/[&<>"]/g,l=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[l]),i=new Map,s=(a,l,w)=>i.set(w,[...i.get(w)||[],{n:a+1,near:l.near}]),r=a=>`<a href="#winPanel" data-stairs>${a}</a>`,c=a=>`<a href="${o}">${a}</a>`;se.stairs.forEach((a,l)=>{a.pieces?((a.derived||a.guessed)&&s(l,a,`shown going ${a.down?"down":"up"}. ${r("Change it")} if that is wrong.`),a.round&&!a.turnSet&&s(l,a,`shown turning clockwise. ${r("Change it")} if that is wrong.`),a.st?.paired?s(l,a,`shown as two stairs, one up and one down. If it is one, ${c("say so in Review")}.`):a.turned&&a.st?.printed!==!1&&s(l,a,`the arrow on your image points the wrong way. ${c("Turn it in Review")}.`)):a.unread==="direction"?s(l,a,`stairs stay flat until you ${r("set Up or Down")}.`):a.unread==="treads"&&s(l,a,`steps could not be read, so the stairs stay flat. ${c("Move the marker onto the stair")} in Review.`)});for(const[a,l]of i){const w=l.length>1?`Staircases ${l.slice(0,-1).map(g=>g.n).join(", ")} and ${l.at(-1).n}`:`Staircase ${l[0].n}${l[0].near?` (by ${n(l[0].near.toUpperCase())})`:""}`;e.push(`${w}: ${a}`)}}const t=d("lookWarn");t.innerHTML=e.map(o=>`<div class="item">${o}</div>`).join(""),t.hidden=e.length===0;for(const o of t.querySelectorAll("[data-stairs]"))o.onclick=n=>{n.preventDefault(),Ee=!0,Lo("stairs"),X(),d("winPanel").scrollIntoView({behavior:le.matches?"auto":"smooth",block:"start"})}}function qr(){const e=d("modelNote");e&&(e.hidden=!0)}qr(),d("hTitle").textContent=F?F.charAt(0).toUpperCase()+F.slice(1):L.name||"Floor",document.body.dataset.view=z;const H=new y.Scene;if(new URLSearchParams(location.search).get("probe")&&addEventListener("click",e=>{const t=new y.Raycaster,o=E.domElement.getBoundingClientRect();t.setFromCamera(new y.Vector2((e.clientX-o.left)/o.width*2-1,-((e.clientY-o.top)/o.height*2-1)),x);const n=t.intersectObjects(H.children,!0).filter(c=>c.object.isMesh)[0];if(!n){console.log("probe: nothing hit");return}const i=new y.Box3().setFromObject(n.object).getSize(new y.Vector3),s=n.uv?[Math.round(n.uv.x*1696),Math.round((1-n.uv.y)*2528)]:null,r={geometry:n.object.geometry.type,sizeFt:[i.x,i.y,i.z].map(c=>+c.toFixed(2)),world:[n.point.x,n.point.y,n.point.z].map(c=>+c.toFixed(2)),planImagePx:s};console.log("probe:",JSON.stringify(r)),window.__probe=r}),H.background=new y.Color(St[z].bg),H.add(mn.group),Qt){H.add(Vr(wt.doors));const e=document.createElement("div");e.className="subtle warn",e.style.marginTop="8px",e.textContent=wt.doorNote,d("stageHint").after(e)}const Yr=()=>{const e=S.group;e.updateWorldMatrix(!0,!0);const t=new y.Matrix4().copy(e.matrixWorld).invert(),o=new y.Box3,n=new y.Matrix4;return e.traverse(i=>{if(!i.isMesh||!i.geometry||!i.visible)return;for(let r=i.parent;r&&r!==e;r=r.parent)if(!r.visible)return;i.geometry.boundingBox||i.geometry.computeBoundingBox();const s=i.geometry.boundingBox.clone().applyMatrix4(n.multiplyMatrices(t,i.matrixWorld));s.max.y-s.min.y>.05&&o.union(s)}),o.isEmpty()?null:o.applyMatrix4(e.matrixWorld)},po=()=>{const e=G.ex.extent,t=new y.Box3().setFromObject(S.group),o=Math.max(t.max.y,.1),n=new y.Box3(new y.Vector3(e.x0,0,e.z0),new y.Vector3(e.x1,o,e.z1)),i=Yr();return i&&n.union(i),er(n,40,j().w/j().h,1.02)};let V=po();function j(){const e=d("stage");return{w:Math.max(1,e.clientWidth),h:Math.max(1,e.clientHeight)}}const x=new y.PerspectiveCamera(40,j().w/j().h,.5,4e3),E=new y.WebGLRenderer({antialias:!0,stencil:!0}),wn=Math.min(devicePixelRatio,2),gn=1,Xr=37e5,xn=()=>{const{w:e,h:t}=j();return Math.max(Math.min(1,wn),Math.min(wn,Math.sqrt(Xr/(e*t))))};let Ce=xn(),Qe=16.7,Nt=300,xt=0;E.setPixelRatio(Ce),E.setSize(j().w,j().h,!1),d("stage").append(E.domElement);const $=new ri(x,E.domElement);$.target.set(V.target.x,V.target.y,V.target.z),$.zoomToCursor=!0,$.enablePan=!0,$.screenSpacePanning=!0,$.panSpeed=.8,$.enableDamping=!0,$.dampingFactor=.08,$.minPolarAngle=.18,$.maxPolarAngle=Math.PI/180*55;function ho(){$.minDistance=Math.min(V.distance*.35,Do/Math.cos($.maxPolarAngle)),$.maxDistance=V.distance*1.5}if(ho(),ye){$.touches={ONE:null,TWO:y.TOUCH.DOLLY_ROTATE},E.domElement.style.touchAction="pan-y",d("stage").addEventListener("wheel",o=>{o.ctrlKey||o.metaKey||wo()||(o.stopPropagation(),go(Je()?"Use two fingers to turn the model":"Hold Ctrl and scroll to zoom"))},{capture:!0,passive:!0});const e=new Set;let t=null;E.domElement.addEventListener("pointerdown",o=>{if(!(o.pointerType!=="touch"||wo())){if(e.add(o.pointerId),e.size>1){clearTimeout(t);return}t=setTimeout(()=>{e.size===1&&go("Use two fingers to turn the model")},120)}},{passive:!0});for(const o of["pointerup","pointercancel","pointerleave"])E.domElement.addEventListener(o,n=>e.delete(n.pointerId),{passive:!0})}const Je=()=>matchMedia("(pointer: coarse)").matches,mo=Go?window.parent.document:document,wo=()=>!!(mo.fullscreenElement||mo.webkitFullscreenElement);function Kr(e){let t=document.getElementById("floorFrame");t||(t=document.createElement("iframe"),t.id="floorFrame",t.title="Floor plan in 3D",t.allow="fullscreen",t.style.cssText="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:transparent",document.body.append(t)),t.src=`${location.pathname}${e}`,ei=!0,Lt()}let bn=null;function go(e){const t=d("gestureHint");t.textContent=e,t.classList.add("show"),clearTimeout(bn),bn=setTimeout(()=>t.classList.remove("show"),2200)}const te=new y.Vector3,ae=new y.Vector3;let Ot=0;function Re(){V=po(),ho(),ae.set(V.target.x,V.target.y,V.target.z),vn()}const Zr=.01/Do,Qr=900;let Ae=!0,xo=1,Dt=0,bo=0,yo=0,Ne=1,et=0,yn=0;function vn(){if(!Ae){const r=G.ex.extent,c=Math.tan(x.fov*Math.PI/180/2),a=c*(j().w/j().h),l=Math.max((r.z1-r.z0)/(2*c),(r.x1-r.x0)/(2*a))*1.25;ae.set((r.x0+r.x1)/2,V.target.y,(r.z0+r.z1)/2),te.set(ae.x,ae.y+l,ae.z+l*.02);return}const e=Math.hypot(.55,.72),t=Math.tan(x.fov*Math.PI/180/2),o=Math.atan(t*(j().w/j().h)),n=Math.max(V.distance*e,V.radius*1.02/Math.sin(o)),i=n*.55/e,s=n*.72/e;te.set(V.target.x+Math.sin(Ot)*s,V.target.y+i,V.target.z+Math.cos(Ot)*s)}function vo(){Re(),$.target.copy(ae),x.position.copy(te),x.lookAt($.target),$.update()}vo();const le=matchMedia("(prefers-reduced-motion: reduce)"),tt=15e3,kn=1.6,jt=4;let bt=kn,oe=performance.now()-tt,ee=!1;const Wt=e=>d("viewFoot")?.classList.toggle("quiet",e);$.addEventListener("start",()=>{ee=!1}),$.addEventListener("end",()=>{oe=performance.now()});for(const e of["pointerdown","wheel"])E.domElement.addEventListener(e,()=>{oe=performance.now(),Wt(!0)},{passive:!0});E.domElement.addEventListener("pointermove",e=>{e.buttons&&(oe=performance.now())},{passive:!0});function Jr(e){if(!ee){if(performance.now()-oe<tt)return;if(Wt(!1),le.matches){Re(),x.position.copy(te),$.target.copy(ae),x.lookAt($.target);return}if(x.position.distanceTo(te)<.01){En(e);return}if(Re(),x.position.distanceTo(te)<.01){En(e);return}ee=!0,bt=kn}const t=1-Math.exp(-bt*e);x.position.lerp(te,t),$.target.lerp(ae,t),x.position.distanceTo(te)<.02&&(x.position.copy(te),$.target.copy(ae),ee=!1)}const es=75;function En(e){Ot+=Math.PI*2/es*e,vn(),x.position.copy(te),x.lookAt($.target)}const $n=1.3,ts=11;let ge=null;const Ln=()=>x.position.distanceTo($.target);function Sn(e){const t=ge??Ln();ge=Math.min($.maxDistance,Math.max($.minDistance,t*e)),oe=performance.now(),ee=!1,Wt(!0)}function os(e){if(ee&&(ge=null),ge==null)return;const t=x.position.clone().sub($.target),o=t.length();if(!(o>0)){ge=null;return}const n=o+(ge-o)*(1-Math.exp(-ts*e));x.position.copy($.target).addScaledVector(t.divideScalar(o),n),Math.abs(n-ge)<Math.max(.001,ge*.002)&&(ge=null)}let Cn="";function ns(){const e=Ln(),t=`${e<=$.minDistance*1.01}|${e>=$.maxDistance*.99}`;if(t===Cn)return;Cn=t;const[o,n]=t.split("|");d("bZoomIn").disabled=o==="true",d("bZoomOut").disabled=n==="true"}for(const[e,t]of[["bZoomIn",1/$n],["bZoomOut",$n]]){const o=d(e);o.addEventListener("click",()=>Sn(t));let n=null,i=null;const s=()=>{clearTimeout(n),clearInterval(i),n=i=null};o.addEventListener("pointerdown",()=>{s(),n=setTimeout(()=>{i=setInterval(()=>{if(o.disabled){s();return}Sn(t)},90)},380)});for(const r of["pointerup","pointercancel","pointerleave"])o.addEventListener(r,s)}const is={empty:"needs a plan",uploaded:"needs review",confirmed:"not rendered yet"};async function rs(){if(!u)return d("bFloor").closest(".panel").hidden=!0,0;const e=u.project.floors||[],t=d("bFloor");let o=0;for(const n of e){const i=b?"styled":await jo(u.project.id,n.id),s=i==="styled";if(s&&o++,ye&&!s)continue;const r=document.createElement("option");r.value=n.id,r.textContent=s?n.name:`${n.name} (${is[i]||"not rendered yet"})`,r.disabled=!s,r.selected=n.id===u.floor.id,t.append(r)}return t.disabled=t.options.length<2,d("floorPanel").hidden=e.length<2,d("floorHint").hidden=![...t.options].some(n=>n.disabled),t.onchange=()=>{if(t.value===u.floor.id)return;const n=[...t.options].find(s=>s.value===t.value)?.textContent;ct(n?`Loading ${n}…`:"Loading…");const i=new URLSearchParams(location.search);if(i.set("p",u.project.id),i.set("f",t.value),i.set("look",z),b&&!Go&&wo()){i.set("inner","1"),Kr(`?${i}`);return}location.search=`?${i}`},o}const ss=await rs();async function as(e){try{const t=await at(e,"styled");return t?ci(await _e(t)):null}catch{return null}}const ce=[];if(u&&!b)for(const e of u.project.floors||[]){const t=yi(u.project.id,e.id);ce.push({id:e.id,name:e.name||"Floor",stage:await jo(u.project.id,e.id),light:await Kt(t,Mt("light")),dark:await Kt(t,Mt("dark"))});const o=ce[ce.length-1];!o.light&&!o.dark&&await Kt(t,"styled")&&(o[await as(t)]=!0)}function ko(e){const t=ce.filter(o=>!o[e]);return{ok:t.length===0,render:t.filter(o=>o.stage==="confirmed"||o.stage==="styled"),review:t.filter(o=>o.stage!=="confirmed"&&o.stage!=="styled")}}function Eo(e){const t=e.map(o=>o.name);return t.length<=1?t[0]||"":`${t.slice(0,-1).join(", ")} and ${t[t.length-1]}`}const ls=[{id:"light",name:"Light"},{id:"dark",name:"Dark"}];function Mn(e){const t=u?Xt("studio.html",u.project.id,u.floor.id):"studio.html";return e?t+(t.includes("?")?"&":"?")+"look="+encodeURIComponent(e):t}function zn(){if(b){d("lookPanel").hidden=!0;return}for(const o of d("lookSeg").querySelectorAll("button[data-look]")){const n=o.dataset.look;o.classList.toggle("active",z===n),o.setAttribute("aria-pressed",String(z===n)),o.disabled=!Ze[n]}const e=d("lookNote");e.replaceChildren();const t=ls.find(o=>!Ze[o.id]);if(t){const o=document.createElement("a");o.href=Mn(t.id),o.textContent=to.has(t.id)?"Render it again in Studio":"Render it in Studio",e.append(to.has(t.id)?`${t.name} is from before your latest changes. `:`${t.name} is not rendered yet. `,o)}}d("lookSeg").onclick=e=>{const t=e.target.closest("button[data-look]");t&&!t.disabled&&An(t.dataset.look)},Ui(d("lookSeg"));const Oe=F?F.charAt(0).toUpperCase()+F.slice(1):fi(u.project,u.floor);let yt=M.get("title")!=="0";if(ye){const e=d("madeWith");e.href=new URL("index.html?ref=embed",location.href).href,e.hidden=!1}function cs(){const e=d("wordmark");if(!e)return;const t=b?u?.floor?.brand||null:F?null:Vi(st(u?.project));if(!t)return;e.textContent=t.name;const o=Ji(t.website);if(o){e.href=o;let n=o;try{n=new URL(o).host}catch{}e.setAttribute("aria-label",`${t.name}: open ${n}`),e.title=n}else e.removeAttribute("href"),e.removeAttribute("target"),e.removeAttribute("rel"),e.setAttribute("aria-label",t.name),e.removeAttribute("title")}cs();function Tn(){b&&(d("titleShow").closest(".panel").hidden=!0);const e=d("planCaption");e.textContent=Oe,e.hidden=!yt||!Oe,document.documentElement.classList.contains("shared")&&(d("shareTitle").textContent=Oe||"Floor plan",e.hidden=!0,document.title=Oe?`${Oe} · StyloPlan`:"3D view · StyloPlan"),d("bCaption").setAttribute("aria-checked",String(yt)),d("titleShow").textContent=Oe||"Not set",d("titleFrom").innerHTML=u?`Set in <a href="${Mn()}">Studio</a>, where it also prints on your image.`:"From this demo plan."}d("bCaption").onclick=()=>{yt=!yt,Tn(),ot()},Tn(),matchMedia("(pointer: coarse)").matches&&(d("gestureWords").textContent="Drag to turn, pinch to zoom, two fingers to move.");const Fn=(e,t)=>{e.classList.toggle("on",t),e.setAttribute("aria-pressed",t?"true":"false")};function Pn(){const e=(L.confirmedLabels||[]).length>0;if(d("bLabels").disabled=!e,!e){d("bLabels").title="This floor has no room names yet. Name them in Review.",Fn(d("bLabels"),!1);return}Fn(d("bLabels"),Ke),d("bLabels").title=Ke?"Hide the room names":"Show the room names"}Pn(),d("bLabels").onclick=()=>{Ke=!Ke,S.labelGroup.visible=Ke,Pn()};const In=()=>z==="dark"?"light":"dark";function Rn(){const e=In(),t=d("bTheme");t.hidden=!Ze[e]||!b,t.textContent=e==="dark"?"Dark mode":"Light mode",t.title=`Show this plan in ${e} mode`}Rn();async function An(e){if(e===z)return;const t=d("bTheme");t.disabled=!0,Ue.has(e)||(Rt(e),ct(`Loading ${e} view…`));try{const o=await oo(e);if(!o)return;G=o,z=e,!F&&!b&&gi(M.get("f"),e),Me()}finally{t.disabled=!1,Rt(z),ct(null)}}d("bTheme").onclick=()=>An(In()),d("bReset").onclick=()=>{Re(),le.matches?(vo(),ee=!1):(bt=jt,ee=!0),oe=performance.now()-tt};{const e=d("bFull"),t=mo,o=()=>t.fullscreenElement||t.webkitFullscreenElement,n=!!(t.fullscreenEnabled||t.webkitFullscreenEnabled),i=()=>(t.documentElement.requestFullscreen||t.documentElement.webkitRequestFullscreen).call(t.documentElement),s=()=>(t.exitFullscreen||t.webkitExitFullscreen).call(t),r=()=>{const a=new URL(location.href);return a.searchParams.delete("embed"),a.searchParams.set("share","1"),a.toString()},c=()=>{const a=!!o();ye&&($.touches={ONE:a?y.TOUCH.ROTATE:null,TWO:y.TOUCH.DOLLY_ROTATE},E.domElement.style.touchAction=a?"none":"pan-y"),e.classList.toggle("on",a),e.setAttribute("aria-label",a?"Exit full screen":"Full screen"),e.title=a?"Exit full screen":"Full screen"};b&&(n||ye)&&(e.hidden=!1,e.onclick=()=>{if(!n){window.open(r(),"_blank","noopener");return}o()?s():i()},t.addEventListener("fullscreenchange",c),t.addEventListener("webkitfullscreenchange",c),c())}const Bt=(()=>{if(!b)return null;const e=d("roomCard"),t=new y.Raycaster,o=new y.Vector2,n=new y.Plane(new y.Vector3(0,1,0),0),i=new y.Vector3,s=new y.Vector3;let r=null,c=!1;const a=()=>(S.labelGroup?.children||[]).filter(f=>f.userData.room).map(f=>({sp:f,at:f.getWorldPosition(new y.Vector3)})).sort((f,m)=>Math.floor(f.at.z/10)-Math.floor(m.at.z/10)||f.at.x-m.at.x),l=f=>{const m=String(f||"").split(/[x×X]/).map(I=>{const O=I.match(/(\d+(?:\.\d+)?)\s*'(?:\s*-?\s*(\d+(?:\.\d+)?)\s*")?/);if(O)return+O[1]+(O[2]?+O[2]/12:0);const R=I.match(/(\d+(?:\.\d+)?)\s*"/);return R?+R[1]/12:0}),T=Math.max(0,...m);return T>2&&T<80?T:12};function w(f){const m=l(f.sp.userData.room.dim)*2.2,T=Math.tan(x.fov*Math.PI/180/2),I=T*(j().w/j().h),O=Math.max(m/(2*T),m/(2*I)),R=Math.atan2(x.position.x-$.target.x,x.position.z-$.target.z),Q=Ae?62*Math.PI/180:89*Math.PI/180;s.set(f.at.x,0,f.at.z),i.set(s.x+Math.sin(R)*Math.cos(Q)*O,Math.sin(Q)*O,s.z+Math.cos(R)*Math.cos(Q)*O)}function g(f){r=f,w(f),c=!0,ee=!1,oe=performance.now(),d("rcName").textContent=f.sp.userData.room.name,d("rcDim").textContent=f.sp.userData.room.dim||"",d("rcDim").hidden=!f.sp.userData.room.dim,e.hidden=!1,Wt(!0),le.matches&&(x.position.copy(i),$.target.copy(s),c=!1)}function v(){r&&(r=null,c=!1,e.hidden=!0,Re(),bt=jt,ee=!0,oe=performance.now()-tt)}function k(f){const m=a();if(!m.length)return;const T=r?m.findIndex(I=>I.sp===r.sp):-1;g(m[(T+f+m.length)%m.length])}function C(f,m){const T=E.domElement.getBoundingClientRect();o.set((f-T.left)/T.width*2-1,-((m-T.top)/T.height)*2+1),t.setFromCamera(o,x);const I=a();if(!I.length)return;const O=t.intersectObjects(I.map(ne=>ne.sp),!1)[0];if(O)return g(I.find(ne=>ne.sp===O.object));const R=t.ray.intersectPlane(n,new y.Vector3);if(!R)return v();let Q=null,K=1/0;for(const ne of I){const je=Math.hypot(ne.at.x-R.x,ne.at.z-R.z);je<K&&(K=je,Q=ne)}Q&&K<=l(Q.sp.userData.room.dim)*.75?g(Q):v()}let p=null;E.domElement.addEventListener("pointerdown",f=>{p=f.isPrimary?{x:f.clientX,y:f.clientY,t:performance.now(),n:1}:(p&&(p.n=2),p)},{passive:!0}),E.domElement.addEventListener("pointerup",f=>{const m=p;p=null,!(!m||m.n>1||!f.isPrimary)&&(Math.hypot(f.clientX-m.x,f.clientY-m.y)>8||performance.now()-m.t>450||C(f.clientX,f.clientY))},{passive:!0}),$.addEventListener("start",()=>{c=!1}),d("rcPrev").onclick=()=>k(-1),d("rcNext").onclick=()=>k(1),d("rcClose").onclick=v,addEventListener("keydown",f=>{f.key==="Escape"&&r&&v()});try{sessionStorage.getItem("roomTapHint")||setTimeout(()=>{if(!r){go(Je()?"Tap a room to see its name and size":"Click a room to see its name and size");try{sessionStorage.setItem("roomTapHint","1")}catch{}}},2600)}catch{}return{get on(){return r},frame(f){if(!r)return!1;if(performance.now()-oe>=tt)return v(),!1;if(c){const m=1-Math.exp(-jt*f);x.position.lerp(i,m),$.target.lerp(s,m),x.position.distanceTo(i)<.02&&(c=!1)}return!0}}})(),Nn=e=>String(e||"").replace(/[\\/:*?"<>|]/g," ").replace(/\s+/g," ").trim(),On=2,ds=()=>new Promise(e=>{const t=j().w,o=j().h;E.setSize(t*On,o*On,!1),x.aspect=t/o,x.updateProjectionMatrix(),E.render(H,x),E.domElement.toBlob(n=>{E.setSize(t,o,!1),x.updateProjectionMatrix(),E.render(H,x),e(n)},"image/png")});d("bShot").onclick=async()=>{const e=d("bShot");e.disabled=!0;const t=e.textContent;try{const o=await ds();if(!o){e.textContent="Could not save";return}const n=Nn(u?.project?.name||L?.name)||"Floor plan",i=[L?.name,z==="light"?"Light":"Dark","3D"].map(Nn).filter(Boolean).join(" - "),s=document.createElement("a");s.href=URL.createObjectURL(o),s.download=`${n} (${i}).png`,s.click(),setTimeout(()=>URL.revokeObjectURL(s.href),1e4)}finally{setTimeout(()=>{e.disabled=!1,e.textContent=t},400)}};function Me(){H.remove(S.group),ue&&(H.remove(ue),ue=null),S.dispose(),S=Oo(G.ex,so()),S.labelGroup.visible=Ke,H.add(S.group),H.background.set(St[z].bg),document.body.dataset.view=z,Rn(),zn(),ot(),fe(),Re(),fo(),uo()}fo(),uo(),zn();const fs=[["window","Window"],["patio","Patio door"],["door","Door"],["sliding","Sliding doors"],["pocket","Pocket door"],["bifold","Bifold door"],["garage","Garage door"],["fireplace","Fireplace"],["open","Open"]],Dn=new Set(["door","sliding","pocket","bifold"]),vt=[["windows","Windows"],["doors","Doors"],["posts","Posts"],["stairs","Stairs"]],De=!b&&!!U;d("winPanel").hidden=!De,Ci(({user:e})=>{d("repRow").hidden=!(e&&De&&!F&&u?.project?.id)}),d("bReport3d").onclick=()=>Mi({host:E.domElement,surface:"3d",look:z,what:"3D",projectId:u.project.id,floorId:u.floor.id});let $o=null;function us(e){const{w:t,h:o}=U,n=e.fire?r=>((e.horizontal?r.y*o:r.x*t)-e.fire.face)*e.fire.side<0:()=>!0,i=U.read?.plan?.seg;return i&&$o?.seg!==i&&($o={seg:i,wall:vr(i,U.read?.openings||[],t,o)}),(yr(e,L.confirmedLabels||[],$o?.wall,t,o,{keep:r=>!fr.test(r.name)&&n(r)})?.name||"").toUpperCase()}function jn(e){const t=e.horizontal?e.x1-e.x0:e.y1-e.y0,o=Tt(Le(P).seg,q);return o?t*o:0}const ps={fixed:"fixed",slider:"sliding","double-hung":"double-hung",jalousie:"jalousie",patio:"patio"};function hs(e){const o=(e.units||[]).map(i=>ps[i.style]||i.style);return o.length?o.every(i=>i===o[0])?{style:o[0],n:o.length>1?` · ${o.length} units`:""}:{style:o.join(" + "),n:""}:{style:"fixed",n:""}}function Lo(e){if(D===e){re&&(re=!1,X());return}re=!1,D=e,qe(),Me(),X()}function X(){if(!De)return;const e=d("winList");e.innerHTML="";const t=(n,i,s)=>{const r=document.createElement("button");r.type="button",r.className=`sec${s?" open":""}`,r.setAttribute("aria-expanded",String(s));const c=B[n].length;return r.innerHTML='<span class="sec__chev" aria-hidden="true"></span><span class="sec__name"></span><span class="sec__n"></span>',r.querySelector(".sec__name").textContent=i,r.querySelector(".sec__n").textContent=c?String(c):"none",r.addEventListener("click",()=>{s?(re=!0,X()):Lo(n)}),r},o=vt.findIndex(([n])=>n===D);for(const[n,i]of vt.slice(0,o))e.appendChild(t(n,i,!1));if(e.appendChild(t(vt[o][0],vt[o][1],!re)),D==="posts"?re||vs(e):D==="stairs"?re||jr(e):(re?[]:we).forEach((n,i)=>{const s=W[n],r=document.createElement("div");r.className=s.kind==="open"?"off":"",r.dataset.n=String(i+1);const c=document.createElement("span");c.className="pin",c.textContent=String(i+1);const a=us(s.g)||`Opening ${i+1}`,l=jn(s.g),{style:w,n:g}=hs(s.g),v=s.lost?"added by you, no wall here now":s.kept?"added by you":s.raw==="door"?`${{bifold:"bifold ",pocket:"pocket ",sliding:"sliding "}[s.read]||""}door${s.g.interior?"":" to outside"}`:s.raw==="fireplace"?"fireplace":s.raw==="garage"?"garage door":s.raw==="win"?s.read==="patio"?"patio door":`${w} window${s.g.interior?" inside":""}${g}`:"opening",k=document.createElement("span");k.className="n",k.textContent=a,k.title=a;const C=document.createElement("span");C.className="d";const p=document.createElement("span");p.className="m",p.textContent=l?`${l.toFixed(1)} ft`:"",C.append(p,document.createTextNode(`${l?" · ":""}${v}`)),C.title=s.lost?"You added this on a wall your render no longer has, so it is left out of the 3D. Set it to Open to take it off the list.":s.kept?"An opening you added":`What the symbol on your plan reads as: ${v}`;const f=document.createElement("select");f.className="select",f.setAttribute("aria-label",`What opening ${i+1} in ${a} is`);for(const[m,T]of fs){if(m==="fireplace"&&s.raw!=="fireplace")continue;const I=document.createElement("option");I.value=m,I.textContent=T,I.selected=s.kind===m,f.appendChild(I)}if(f.addEventListener("change",()=>ws(n,f.value)),r.addEventListener("pointerenter",()=>ze(i+1,!0)),r.addEventListener("pointerleave",()=>{r.contains(document.activeElement)||ze(i+1,!1)}),r.addEventListener("focusin",()=>ze(i+1,!0)),r.addEventListener("focusout",m=>{r.contains(m.relatedTarget)||ze(i+1,!1)}),r.append(c,k,f,C),Dn.has(s.kind)){const m=document.createElement("button");m.type="button",m.className="fix",m.textContent=s.fixed?"Undo":"Fix",m.title=s.fixed?"Back to the door as read from your plan":"Redraw this door in its standard shape",m.setAttribute("aria-label",`${s.fixed?"Undo the fix on":"Fix the shape of"} door ${i+1} in ${a}`),m.addEventListener("click",()=>gs(n)),r.classList.add("fixable"),r.appendChild(m)}e.appendChild(r)}),!re&&!we.length&&D!=="posts"&&D!=="stairs"){const n=document.createElement("div");n.className="none",n.textContent=D==="doors"?"No door symbols read on this plan.":"No window symbols read on this plan.",e.appendChild(n)}for(const[n,i]of vt.slice(o+1))e.appendChild(t(n,i,!1));d("bAddOpening").textContent=kt?"Cancel":D==="posts"?"+ Add a post":"+ Add a door or window",ms()}function ms(){const e={window:0,patio:0,door:0,garage:0,fireplace:0,open:0};for(const c of[...B.windows,...B.doors]){if(W[c].lost)continue;const a=Dn.has(W[c].kind)?"door":W[c].kind;e[a]=(e[a]||0)+1}const t=[];e.window&&t.push(`${e.window} window${e.window===1?"":"s"}`),e.patio&&t.push(`${e.patio} patio door${e.patio===1?"":"s"}`),e.door&&t.push(`${e.door} door${e.door===1?"":"s"}`),e.garage&&t.push(`${e.garage} garage door${e.garage===1?"":"s"}`),e.fireplace&&t.push(`${e.fireplace} fireplace${e.fireplace===1?"":"s"}`),e.open&&t.push(`${e.open} left open`);const o=t.join(", ")||"no openings read",n=d("winVerdict"),i=d("winDot");n.className="verdict",i.className="dot";const s=(D==="posts"||D==="stairs"?[...B.windows,...B.doors]:we).filter(c=>!W[c].decided).length;Y?.confirmedAt&&!s?(n.classList.add("verdict--confirmed"),i.classList.add("dot--ok"),d("winTitle").textContent=`Reviewed and confirmed by you · ${new Date(Y.confirmedAt).toLocaleDateString(void 0,{day:"numeric",month:"short"})}`,d("winDetail").textContent=o,d("bConfirmWin").textContent="Confirm again"):Y?.confirmedAt?(n.classList.add("verdict--checking"),i.classList.add("dot--warn"),d("winTitle").textContent=`${s} opening${s===1?"":"s"} read since you confirmed`,d("winDetail").textContent=`${o} · check the new ones, then confirm`,d("bConfirmWin").textContent="Confirm windows and doors"):(n.classList.add("verdict--checking"),i.classList.add("dot--warn"),d("winTitle").textContent="Check them, then confirm to share",d("winDetail").textContent=`${o} · read from your plan`,d("bConfirmWin").textContent="Confirm windows and doors"),d("bConfirmWin").disabled=!(B.windows.length+B.doors.length);const r=!!Y?.confirmedAt&&!s;Ee===null&&(Ee=!1),Ve=!Ee;for(const c of["winIntro","winList","bConfirmWin","winNote","addRow"])d(c).hidden=(["bConfirmWin","winNote"].includes(c)?Ve&&r:Ve)||c==="addRow"&&(re||D==="stairs");d("bWinEdit").hidden=!Ve,d("bWinEdit").textContent=r?"Edit":"Check one by one",S?.markerGroup&&(S.markerGroup.visible=!Ve&&Ge.length>0)}function So(e=!1){const t=ht||!De||!!Y?.confirmedAt||!!de.rows?.size;for(const o of["titlePanel","embedPanel"]){const n=d(o);n.hidden=!t,n.classList.toggle("reveal",t&&e&&ht===!1)}d("shareLock").hidden=t||!u||b,t&&e&&ht===!1&&d("titlePanel").scrollIntoView({behavior:le.matches?"auto":"smooth",block:"nearest"}),ht=t}function _t(e={}){Y=xr(W,U.w,U.h,{look:he||null,renderKey:co(P),confirmedAt:Y?.confirmedAt||null,...e}),u?.project?.id&&u?.floor?.id&&!F&&(pi(u.project.id,u.floor.id,Y),u.floor.verified&&(u.floor.verified.openings=Y))}function ws(e,t){W[e].kind=t,delete W[e].fixed,_t(),qe(),Me(),X(),fe()}function gs(e){const t=W[e];t.fixed?delete t.fixed:t.fixed=br(t.kind,jn(t.g)),_t(),qe(),Me(),X(),fe()}d("bToWins").addEventListener("click",()=>{Ee=!0,X(),d("winPanel").scrollIntoView({behavior:le.matches?"auto":"smooth",block:"start"})}),d("bConfirmWin").addEventListener("click",()=>{_t({confirmedAt:new Date().toISOString()}),Ee=!1,qe(),X(),So(!0),fe();const e=d("winVerdict");e.classList.remove("is-just"),e.offsetWidth,e.classList.add("is-just"),e.addEventListener("animationend",()=>e.classList.remove("is-just"),{once:!0})}),d("bWinEdit").addEventListener("click",()=>{Ee=!0,X(),Ge.length&&!S?.markerGroup?.children.length&&Me()});function ze(e,t){for(const o of S.markerGroup?.children||[])o.userData.marker===e&&(o.userData.hot=t,o.userData.redraw?.(t));for(const o of d("winList").children)o.classList.toggle("hot",t&&o.dataset.n===String(e))}const xe=new y.Raycaster;function Co(e,t,o=!1){if(!De||!S||!U)return null;const n=E.domElement.getBoundingClientRect();if(xe.setFromCamera(new y.Vector2((e-n.left)/n.width*2-1,-((t-n.top)/n.height*2-1)),x),S.markerGroup?.visible){const l=xe.intersectObjects(S.markerGroup.children,!1)[0];if(l)return{section:D,n:l.object.userData.marker}}if(o)return null;const i=xe.intersectObject(S.group,!0).find(l=>l.object.isMesh&&!l.object.isSprite);if(!i)return null;const s=S.group.worldToLocal(i.point.clone()),r=.75;let c=null,a=1/0;for(const l of["windows","doors"])B[l].forEach((w,g)=>{const v=U.toModel(W[w].g);if(s.x<v.x0-r||s.x>v.x1+r||s.z<v.z0-r||s.z>v.z1+r)return;const k=Math.hypot(s.x-(v.x0+v.x1)/2,s.z-(v.z0+v.z1)/2);k<a&&(a=k,c={section:l,n:g+1})});return c}function Mo({section:e,n:t}){Ee=!0,D!==e?Lo(e):X();const o=[...d("winList").children].find(n=>n.dataset.n===String(t));o&&(o.scrollIntoView({behavior:le.matches?"auto":"smooth",block:Je()?"center":"nearest"}),o.querySelector("select")?.focus({preventScroll:!0}),o.classList.remove("picked"),o.offsetWidth,o.classList.add("picked"))}if(De){let e=null;E.domElement.addEventListener("pointerdown",o=>{e={x:o.clientX,y:o.clientY,id:o.pointerId}},{passive:!0}),E.domElement.addEventListener("pointerup",o=>{const n=e;if(e=null,!n||n.id!==o.pointerId||Math.hypot(o.clientX-n.x,o.clientY-n.y)>6)return;if(kt){bs(o.clientX,o.clientY);return}const i=Co(o.clientX,o.clientY);i&&Mo(i)});let t=null;E.domElement.addEventListener("pointermove",o=>{if(!(o.pointerType!=="mouse"||o.buttons)){if(t){t=[o.clientX,o.clientY];return}t=[o.clientX,o.clientY],requestAnimationFrame(()=>{E.domElement.classList.toggle("over-pin",!!Co(t[0],t[1],!0)),t=null})}},{passive:!0})}let kt=!1;function Et(e,t=""){kt=e,E.domElement.classList.toggle("adding",e);const o=D==="posts";if(d("bAddOpening").textContent=e?"Cancel":o?"+ Add a post":"+ Add a door or window",d("addNote").textContent=e?o?`${Je()?"Tap":"Click"} where your plan draws the post. It snaps to the square on the drawing.`:`${Je()?"Tap":"Click"} the gap or the wall on the model where the door or window should be.`:t,e&&o&&Ae&&Po(!1),e){const n=E.domElement.getBoundingClientRect();(n.top<0||n.bottom>innerHeight)&&E.domElement.scrollIntoView({behavior:le.matches?"auto":"smooth",block:"center"})}}function Wn(e,t,o=.75){const n=E.domElement.getBoundingClientRect();xe.setFromCamera(new y.Vector2((e-n.left)/n.width*2-1,-((t-n.top)/n.height*2-1)),x);const i=xe.intersectObject(S.group,!0).find(l=>l.object.isMesh&&!l.object.isSprite);if(!i)return null;const s=S.group.worldToLocal(i.point.clone()),r=Tt(Le(P).seg,q)||0;let c=null,a=1/0;for(const l of U.read?.plan?.gaps||[]){if((l.horizontal?l.x1-l.x0:l.y1-l.y0)*r<en||W.some(k=>kr(k.g,l)))continue;const g=U.toModel(l);if(s.x<g.x0-o||s.x>g.x1+o||s.z<g.z0-o||s.z>g.z1+o)continue;const v=Math.hypot(s.x-(g.x0+g.x1)/2,s.z-(g.z0+g.z1)/2);v<a&&(a=v,c=l)}return c}function xs(e,t){if(!U?.fromModel)return null;const o=E.domElement.getBoundingClientRect();xe.setFromCamera(new y.Vector2((e-o.left)/o.width*2-1,-((t-o.top)/o.height*2-1)),x);const n=xe.intersectObject(S.group,!0).find(f=>f.object.isMesh&&!f.object.isSprite);if(!n)return null;const i=S.group.worldToLocal(n.point.clone()),s=.15,r=(N.walls||[]).filter(f=>i.x>=f.x0-s&&i.x<=f.x1+s&&i.z>=f.z0-s&&i.z<=f.z1+s).sort((f,m)=>(f.x1-f.x0)*(f.z1-f.z0)-(m.x1-m.x0)*(m.z1-m.z0))[0];if(!r)return null;const c=r.x1-r.x0>=r.z1-r.z0,a=c?"x0":"z0",l=c?"x1":"z1",w=c?"z0":"x0",g=c?"z1":"x1",v=c?i.x:i.z,k=N.wallFloorFt||.5;let C=r[a],p=r[l];for(const f of N.walls||[])if(!(f===r||f[g]-f[w]<k||!(Math.min(f[l],r[l])-Math.max(f[a],r[a])>0&&(Math.abs(f[g]-r[w])<=s||Math.abs(f[w]-r[g])<=s))))if(f[l]<=v)C=Math.max(C,f[l]);else if(f[a]>=v)p=Math.min(p,f[a]);else return null;if(p-C<1)return null;if(p-C>8){const m=Math.min(p-1.335,Math.max(C+1.335,v));C=m-1.335,p=m+1.335}return{...U.fromModel({...r,[a]:C,[l]:p}),horizontal:c}}function bs(e,t){if(D==="posts"){Es(e,t);return}let o=Wn(e,t,0),n=!1;if(!o){const l=Co(e,t);if(l){Et(!1,"That one is already on the list."),Mo(l);return}}if(!o&&(o=xs(e,t))&&(n=!0),o||(o=Wn(e,t)),!o){d("addNote").textContent=`No doorway or wall there. ${Je()?"Tap":"Click"} the gap or the wall where the door or window is, or Cancel.`;return}const{w:i,h:s}=U,r=`added:${Date.now().toString(36)}`,c={id:r,x0:+(o.x0/i).toFixed(4),y0:+(o.y0/s).toFixed(4),x1:+(o.x1/i).toFixed(4),y1:+(o.y1/s).toFixed(4),horizontal:!!o.horizontal,interior:!0,kind:"door",read:n?"wall":"open",...n?{cut:!0}:{}};Y={...Y||{},items:[...Y?.items||[],c]},qe(),_t(),Me(),Et(!1,"Added. Choose what it is.");const a=B.doors.findIndex(l=>W[l].id===r);a>=0?Mo({section:"doors",n:a+1}):X(),fe()}function ys(){u?.project?.id&&u?.floor?.id&&!F&&(hi(u.project.id,u.floor.id,Pe),u.floor.verified&&(u.floor.verified.posts=Pe))}function Ut(e){const t=e.added||[],o=e.removed||[];Pe=t.length||o.length?{added:t,removed:o}:null,ys(),dn(),Me(),X(),fe()}function vs(e){const t=document.createElement("p");if(t.className="subtle posts-intro",t.textContent="Columns on a porch or deck, read where your plan draws a square. Add one the model missed, or remove one it should not have.",e.appendChild(t),Se.rows.forEach((o,n)=>{const i=document.createElement("div");i.className=o.removed?"off":"",i.dataset.n=String(n+1);const s=document.createElement("span");s.className="pin",s.textContent=String(n+1);const r=document.createElement("span");r.className="n";const c=ks((o.box.x0+o.box.x1)/2,(o.box.z0+o.box.z1)/2);r.textContent=c||`Post ${n+1}`,r.title=r.textContent;const a=document.createElement("button");a.type="button",a.className="btn btn--quiet btn--sm",a.textContent=o.removed?"Put back":"Remove",a.setAttribute("aria-label",`${o.removed?"Put back":"Remove"} post ${n+1}`),a.addEventListener("click",()=>{const g=Pe||{},v=gt.toFrac((o.box.x0+o.box.x1)/2,(o.box.z0+o.box.z1)/2);o.kind==="added"?Ut({...g,added:(g.added||[]).filter((k,C)=>C!==o.i)}):o.removed?Ut({...g,removed:(g.removed||[]).filter(C=>{const p=gt.toFt(C.x,C.y);return!(p.x>=o.box.x0-.25&&p.x<=o.box.x1+.25&&p.z>=o.box.z0-.25&&p.z<=o.box.z1+.25)})}):Ut({...g,removed:[...g.removed||[],{x:+v.fx.toFixed(4),y:+v.fy.toFixed(4)}]})});const l=document.createElement("span");l.className="d";const w=document.createElement("span");w.className="m",w.textContent=`${Math.max(o.box.x1-o.box.x0,o.box.z1-o.box.z0).toFixed(1)} ft`,l.append(w,document.createTextNode(` · ${o.kind==="added"?"added by you":o.removed?"removed by you":"read from your plan"}`)),i.addEventListener("pointerenter",()=>ze(n+1,!0)),i.addEventListener("pointerleave",()=>ze(n+1,!1)),i.append(s,r,a,l),e.appendChild(i)}),!Se.rows.length){const o=document.createElement("div");o.className="none",o.textContent="No posts read on this plan.",e.appendChild(o)}}function ks(e,t){const o=N.trim,n=N.extent;let i=null,s=1/0;for(const r of L.confirmedLabels||[]){if(!r.name)continue;const c=n.x0+Bn(r.x,o.x0,o.x1)*(n.x1-n.x0),a=n.z0+Bn(r.y,o.y0,o.y1)*(n.z1-n.z0),l=Math.hypot(c-e,a-t);l<s&&(s=l,i=r.name)}return s<30?i:null}const Bn=(e,t,o)=>(e-t)/(o-t);function Es(e,t){const o=E.domElement.getBoundingClientRect();xe.setFromCamera(new y.Vector2((e-o.left)/o.width*2-1,-((t-o.top)/o.height*2-1)),x);const n=new y.Plane(new y.Vector3(0,1,0),0),i=new y.Vector3;if(!xe.ray.intersectPlane(n,i))return;const s=S.group.worldToLocal(i.clone()),r=$e.naturalWidth,c=$e.naturalHeight,a=gt.toFrac(s.x,s.z);if(a.fx<0||a.fy<0||a.fx>1||a.fy>1){d("addNote").textContent="That is off the plan. Click where the post is drawn, or Cancel.";return}const l=(N.extent.x1-N.extent.x0)/((N.trim.x1-N.trim.x0)*r),w=Bi(pr($e),a.fx*r,a.fy*c,l),g=Pe||{};Ut({...g,added:[...g.added||[],{x0:+(w.x0/r).toFixed(4),y0:+(w.y0/c).toFixed(4),x1:+(w.x1/r).toFixed(4),y1:+(w.y1/c).toFixed(4)}]}),Et(!1,w.snapped?"Added, on the square your plan draws.":"Added where you clicked: no square drawn there, so a 6-inch post.")}De&&(d("bAddOpening").addEventListener("click",()=>Et(!kt)),addEventListener("keydown",e=>{kt&&e.key==="Escape"&&Et(!1)}));let de={signedIn:!1,rows:null,error:null},_n=[];X(),So();function Un(e,t){const o=t==="embed"?"embed.html":"view3d.html";return new URL(o,location.href).href+`?p=${encodeURIComponent(u.project.id)}&f=${encodeURIComponent(u.floor.id)}&look=${encodeURIComponent(z)}`+(t==="share"?"&share=1":"")+(e?"&floors=all":"")}function $s(e){if(!u)return"";const t=e==="all";if(t&&!ko(z).ok)return"";const o=t?u.project.name||"Floor plan":L.name||"Floor plan",n=Un(t,"embed")+(yt?"":"&title=0"),i=o.replace(/"/g,"");return`<div style="display:block;width:100%;max-width:100%;height:100%;margin:0 auto">
+  <div style="position:relative;display:block;width:100%;height:100%;aspect-ratio:${Ls()};min-height:340px;max-height:760px;border-radius:12px;overflow:hidden">
+    <iframe src="${n}" title="${i} in 3D"
+      style="position:absolute;inset:0;width:100%;height:100%;border:0"
+      loading="lazy" allowfullscreen></iframe>
+  </div>
+</div>`}function Ls(){const e=rn?.naturalWidth||4,t=rn?.naturalHeight||5;return`${(e/t).toFixed(2)} / 1`}let zo=!1;function Hn(){return zo?"all":"one"}let Gn="one";function ot(){const e=d("embed").closest(".panel");if(!u||b){e.hidden=!0;return}e.hidden=!ht,d("embedScope").hidden=ce.length<2;const t=ce.length<2?"one":Hn();Gn=t,d("linkNote").textContent="";const o=d("bAllFloors");o.setAttribute("aria-checked",t==="all"?"true":"false");const n=ko(z);o.disabled=!n.ok&&t!=="all",o.style.opacity=o.disabled?".45":"";const i=[...n.render,...n.review];d("scopeLabel").innerHTML=`All ${ce.length} floors`+(n.ok?"":` <span class="subtle">· ${We(Eo(i))} ${i.length>1?"need":"needs"} a ${z} render</span>`),o.title=n.ok?"":`Every floor needs a ${z} render first`;const s=$s(t);if(d("embedReady").hidden=!s,d("embedBlock").hidden=!!s,s){d("embed").value=s,d("embedNote").textContent=`Shows the ${z} look.`,d("embedCan").textContent='Your page shows the plan with a "View in 3D" button, sized to the space you give it. '+(t==="all"?"Visitors can turn the model, switch floors and hide the room names.":"Visitors can turn the model and hide the room names.");return}const r=ko(z),c=[...r.render,...r.review],a=c.length>1;d("embedBlock").textContent=`All floors needs every floor in the same look. ${Eo(c)} ${a?"have":"has"} no ${z} render${r.review.length?` (${Eo(r.review)} still needs Review first)`:""}.`}async function To(){if(!u)return;de=await Yi(u.project.id);const e=Vn();_n=de.rows?await Xi(e,de.rows):[]}function Vn(){return u?.project.floors?.length?Bo(u.project,z,e=>!!ce.find(t=>t.id===e)?.[z],st(u.project)).ready:[]}function qn(){if(!u)return[];const e=st(u?.project);if(Hn()==="all"&&ce.length>1)return Bo(u.project,z,o=>!!ce.find(n=>n.id===o)?.[z],e).ready;const t=Hi(u.project,u.floor,z,e);return t?[t]:[]}const Yn=e=>de.rows?.get(e.floorId)?.look===z;function fe(){So();const e=d("pubState");if(e.innerHTML="",!u||b)return;const t=qn(),o=t.filter(Yn),n=Gi({signedIn:de.signedIn,readable:!!de.rows,total:t.length,live:o.length,behind:o.filter(r=>_n.includes(r.floorId)).length});if(n.showSwitch){const r=document.createElement("button");r.className="switch",r.setAttribute("role","switch"),r.setAttribute("aria-checked",n.on?"true":"false"),r.setAttribute("aria-label","Share this plan"),r.onclick=()=>n.on?Ms():Zn();const c=document.createElement("span");c.className="pub-name",c.textContent="Share this plan";const a=document.createElement("div");a.className="row",a.style.cssText="gap:var(--s-3);align-items:center;margin:0 0 var(--s-2)",a.append(r,c),e.append(a)}const i=document.createElement("div"),s=document.createElement("div");if(s.className=n.tone==="warn"?"subtle warn":"subtle",s.textContent=n.text,i.append(s),n.showUpdate){const r=document.createElement("button");r.className="btn btn--secondary btn--sm pub-act",r.textContent="Update the version on my website",r.onclick=Zn,i.append(r)}e.append(i),Ss(!n.codeWorks)}function Ss(e){d("embedCodeBox")&&(d("embedCodeBox").hidden=!!e,d("copyEmbed").disabled=!!e,d("copyLink").disabled=!!e)}function Cs(e,t){const n=t.width>=t.height?1600:Math.round(1600*t.width/t.height),i=t.width>=t.height?Math.round(1600*t.height/t.width):1600,s=[`${n}x${i}`,"1600x1280"],r=new URL("view3d.html",location.href).href+`?p=${encodeURIComponent(e.projectId)}&f=${encodeURIComponent(e.floorId)}&look=${encodeURIComponent(e.look)}&poster=${s.join(",")}&v=${Date.now()}`;return new Promise(c=>{const a=document.createElement("iframe");a.setAttribute("aria-hidden","true"),a.tabIndex=-1,a.style.cssText="position:fixed;left:-1700px;top:0;width:1600px;height:1600px;border:0;visibility:hidden";let l=!1;const w=k=>{l||(l=!0,clearTimeout(v),removeEventListener("message",g),a.remove(),c(k||null))},g=k=>{if(k.origin!==location.origin||k.source!==a.contentWindow||k.data?.type!=="styloplan-poster")return;k.data.why&&console.warn(`poster: ${e.floorName}: ${k.data.why}`);const C=Array.isArray(k.data.posters)?k.data.posters.map(p=>p?.blob instanceof Blob?p.blob:null):null;w(C&&C[0]?C:null)},v=setTimeout(()=>{console.warn(`poster: ${e.floorName}: no picture after 60s`),w(null)},6e4);addEventListener("message",g),a.src=r,document.body.append(a)})}function Xn(e){const t=document.createElement("span");return t.className="working",t.textContent=e,t}function Kn(e,t){clearTimeout(e._rest),e.dataset.label==null&&(e.dataset.label=e.textContent),e.classList.add("is-done"),e.textContent=`${t} ✓`,e._rest=setTimeout(()=>{e.classList.remove("is-done"),e.textContent=e.dataset.label,delete e.dataset.label},1800)}async function Zn(){const e=qn();if(!e.length)return;const t=e.every(Yn),o=new Set(e.map(a=>a.floorId)),n=de.rows?qi(Vn(),de.rows,z).filter(a=>!o.has(a.floorId)):[],i=[...e,...n],s=n.length?[`Your brand changed, so ${n.map(a=>a.floorName).join(", ")} ${n.length>1?"are":"is"} updated too.`]:[];if(!await lt({title:t?"Update your website?":`Show ${e.length>1?`${e.length} floors`:"this plan"} on your website?`,body:t?["The version on your website is replaced by what you see here.",...s,"Pages that already have the embed code update on their own."]:["Anyone with the link will be able to see this floor plan and its room names.","Your original plan, your other projects and your account are not part of it.","You can turn it off at any time.",...s],confirm:t?"Update":"Show it"}))return;d("pubState").replaceChildren(Xn("Putting it on your website…"));let c;try{c=await Ki(i,{poster:Cs})}catch(a){c={published:0,failed:[{name:i.length>1?"The floors":"This plan",why:a?.message||String(a)}]}}await To(),fe(),zi("publish",{floors:i.length,published:c.published,failed:c.failed.length}),!c.failed.length&&c.noPoster?.length&&await lt({title:"Published, but the preview image could not be made",body:[`${c.noPoster.join(", ")}: the 3D preview did not draw in time, so your website keeps its previous preview (or shows the plan).`,"Reload this page and press Update again."],confirm:"Close",cancel:null}),c.failed.length&&await lt({title:c.published?"Some floors did not go up":"Could not put it on your website",body:c.failed.map(a=>`${a.name}: ${a.why}`).concat(c.published?[`${c.published} published successfully.`]:[]),confirm:"Close",cancel:null})}async function Ms(){const e=[...de.rows||[]].map(([n,i])=>({floorId:n,look:i.look}));if(!e.length||!await lt({title:e.length>1?`Take all ${e.length} floors off your website?`:"Take this plan off your website?",body:['It stops being readable straight away, including on websites that already have the code: they will show a "not published" message instead.',"Nothing on this computer is deleted. You can turn it back on whenever you like."],confirm:"Take it off",danger:!0}))return;d("pubState").replaceChildren(Xn("Taking it off…"));let o;try{o=await Zi(e)}catch(n){o={withdrawn:0,error:n?.message||String(n)}}await To(),fe(),o.error&&await lt({title:"Could not take it off",body:[o.error],confirm:"Close",cancel:null})}d("bAllFloors").onclick=()=>{zo=!zo,ot(),fe()},ot(),await To(),fe(),ye&&(d("bTheme").hidden=!0,d("bShot").hidden=!0),(ye||document.documentElement.classList.contains("shared"))&&M.get("floors")==="all"&&ss>1&&d("viewTools").prepend(d("bFloor")),d("copyEmbed").onclick=async()=>{try{await navigator.clipboard.writeText(d("embed").value),Kn(d("copyEmbed"),"Copied")}catch{d("embed").select(),d("embedNote").textContent="Press Ctrl+C to copy."}setTimeout(ot,2500)},d("copyLink").onclick=async()=>{const e=Un(Gn==="all","share"),t=d("linkNote");try{if(navigator.share){await navigator.share({title:Oe||"Floor plan",url:e});return}await navigator.clipboard.writeText(e),Kn(d("copyLink"),"Copied"),t.textContent="Link copied. Send it in an email or a message."}catch(o){if(o&&o.name==="AbortError")return;t.textContent=e}setTimeout(ot,4e3)};function zs(){const{w:e,h:t}=j();x.aspect=e/t,x.updateProjectionMatrix(),Ce=xn(),Nt=300,Qe=16.7,xt=0,E.setPixelRatio(Ce),E.setSize(e,t,!1),V=po(),ho()}new ResizeObserver(zs).observe(d("stage"));const Ts=.03,Fs=13,Ps=.12;function Qn(){const e=S.markerGroup?.children||[];if(!e.length||!S.markerGroup.visible)return;const t=j().h,o=Math.tan(x.fov*Math.PI/180/2);for(const n of e){const i=x.position.distanceTo(n.position),s=2*o*i/t,r=n.userData.hot?34:26;n.scale.set(r*s,r*s,1)}}function Jn(){const e=S.labelGroup?.children||[];if(!e.length||!S.labelGroup.visible)return;const t=j().h,o=Math.min(t,j().w),n=Math.tan(x.fov*Math.PI/180/2);let i=1/0,s=0;const r=[];for(const p of e){const f=x.position.distanceTo(p.position);r.push(f),f<i&&(i=f),f>s&&(s=f)}const c=s-i,a=1-et,l=(1-Ps)*a;e.forEach((p,f)=>{const m=r[f],T=2*n*m/t,I=p.userData.twoLine?1.33:1,O=Math.max(Ts*o,Fs)*I*T;p.scale.set(O*p.userData.aspect,O,1);const R=c>1e-6?(m-i)/c:0;p.material.opacity=(1-l*(R*R*(3-2*R)))*(1-et)*(Bt?.on&&Bt.on.sp!==p?.3:1),p.renderOrder=999+Math.round((1-R)*100)});const w=j(),g=w.w<600,v=[],k=p=>{const f=p.position.clone().project(x),m=t/(2*n*Math.max(1e-6,x.position.distanceTo(p.position))),T=p.scale.x*m,I=p.scale.y*m,O=(f.x+1)/2*w.w,R=(1-f.y)/2*w.h;return{x0:O-T/2,x1:O+T/2,y0:R-I/2,y1:R+I/2}};if(g&&S.markerGroup?.visible)for(const p of S.markerGroup.children)v.push(k(p));const C=e.map((p,f)=>f).sort((p,f)=>r[p]-r[f]);for(const p of C){const f=e[p];if(!g||Bt?.on?.sp===f){f.visible=!0;continue}const m=k(f);f.visible=!v.some(T=>m.x0<T.x1&&m.x1>T.x0&&m.y0<T.y1&&m.y1>T.y0),f.visible&&v.push(m)}}if(E.render(H,x),ct(null),ve){const e=[],t=({w:o,h:n})=>new Promise(i=>{d("stage").style.width=`${o}px`,d("stage").style.height=`${n}px`,vo(),E.setPixelRatio(1),E.setSize(o,n,!1),x.aspect=o/n,x.updateProjectionMatrix();const s=.86;{const r=G.ex.extent,c=Math.max(new y.Box3().setFromObject(S.group).max.y,.1),a=[];for(const w of[r.x0,r.x1])for(const g of[0,c])for(const v of[r.z0,r.z1])a.push(new y.Vector3(w,g,v));for(const w of S.labelGroup?.children||[])a.push(w.position.clone().setY(w.position.y+1.5));const l=$.target;for(let w=0;w<3;w++){x.updateMatrixWorld();let g=1,v=-1,k=1,C=-1;for(const Q of a){const K=Q.clone().project(x);g=Math.min(g,K.x),v=Math.max(v,K.x),k=Math.min(k,K.y),C=Math.max(C,K.y)}const p=Math.max((v-g)/(2*s),(C-k)/(2*s));x.position.sub(l).multiplyScalar(p).add(l),x.updateMatrixWorld();const f=x.position.distanceTo(l),m=Math.tan(x.fov*Math.PI/180/2)*f,T=m*x.aspect,I=new y.Vector3().setFromMatrixColumn(x.matrixWorld,0),O=new y.Vector3().setFromMatrixColumn(x.matrixWorld,1),R=I.multiplyScalar((g+v)/2*T).add(O.multiplyScalar((k+C)/2*m));x.position.add(R),l.add(R),x.lookAt(l)}}Jn(),Qn(),E.render(H,x),E.domElement.toBlob(r=>{e.push({w:o,h:n,blob:r}),i()},"image/png")});for(const o of ve.shapes)await t(o);parent.postMessage({type:"styloplan-poster",floorId:u?.floor?.id||null,posters:e},location.origin)}let Ht=performance.now(),Fo=!1,Gt=!0,ei=!1,Vt=0,$t=0;function Po(e){Ae=e,d("bWalls").setAttribute("aria-checked",String(e));for(const t of document.querySelectorAll("#viewSide .cap[data-walls]"))t.classList.toggle("on",t.dataset.walls==="up"===e);$.minPolarAngle=e?.18:.01,bo=Dt,yo=e?0:1,Ne=0,yn=performance.now(),le.matches&&(Dt=yo,Ne=1),Re(),le.matches&&(x.position.copy(te),$.target.copy(ae)),bt=jt,ee=!0,oe=performance.now()-tt}let ue=null;function ti(){return ue||!S.planFloor||(ue=S.planFloor(),ue&&H.add(ue)),ue}function Is(){if(Ne<1){Ne=Math.min(1,(performance.now()-yn)/Qr);const t=Ne*Ne*(3-2*Ne);Dt=bo+(yo-bo)*t}et=Dt,xo=Math.max(Zr,1-et),S.group.scale.y=xo,S.labelGroup&&(S.labelGroup.scale.y=1/xo);const e=et>0?ti():ue;if(e){const t=Math.max(0,(et-.25)/.75);e.material.opacity=t,e.visible=t>.001}}d("bWalls").onclick=()=>Po(!Ae);for(const e of document.querySelectorAll("#viewSide .cap[data-walls]"))e.onclick=()=>{e.dataset.walls==="up"!==Ae&&Po(!Ae)};(window.requestIdleCallback||(e=>setTimeout(e,800)))(()=>{ti()});function Rs(e){if(Nt>0){Nt--;return}if(!(e>100)){if(Qe=Qe*.95+e*.05,xt=Qe>24?xt+1:0,xt>=180&&Ce>gn){Ce=Math.max(gn,Ce*.8);const{w:t,h:o}=j();E.setPixelRatio(Ce),E.setSize(t,o,!1),Nt=120,Qe=16.7,xt=0}oi&&(oi.textContent=`${Math.round(1e3/Qe)} fps · ${Ce.toFixed(2)}x`)}}const oi=new URLSearchParams(location.search).get("fps")==="1"?Object.assign(document.body.appendChild(document.createElement("div")),{style:"position:fixed;left:8px;bottom:8px;z-index:2147483600;font:12px/1.4 monospace;color:#fff;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:4px;pointer-events:none"}):null;function ni(){Vt=requestAnimationFrame(ni);const e=performance.now();Rs(e-Ht);const t=Math.min((e-Ht)/1e3,.05);Ht=e,Bt?.frame(t)||Jr(t),Is(),os(t),$.update(),ns(),Jn(),Qn(),E.render(H,x),window.__view3d||(window.__view3d={scene:H,camera:x,THREE:y,renderer:E,controls:$,ex:N,get spin(){return Ot},get idleSince(){return oe},get returning(){return ee},get running(){return Fo}})}const nt={running:!1,onScreen:!0,hidden:!1,changes:[]};window.__loop=nt;function As(e){nt.running=e,nt.onScreen=Gt,nt.hidden=document.hidden,!e&&!$t&&($t=setInterval(Lt,800)),e&&$t&&(clearInterval($t),$t=0),e!==Fo&&(Fo=e,nt.changes.length<40&&nt.changes.push(`${Math.round(performance.now())}ms ${e?"run":"stop"}`+(e?"":` (${document.hidden?"tab hidden":"scrolled away"})`)),e?(Ht=performance.now(),Vt=requestAnimationFrame(ni)):(cancelAnimationFrame(Vt),Vt=0))}const Lt=()=>As(Gt&&!document.hidden&&!ei);for(const e of["visibilitychange","pageshow","focus","resize"])(e==="visibilitychange"?document:window).addEventListener(e,Lt);typeof IntersectionObserver=="function"?new IntersectionObserver(e=>{Gt=e.some(t=>t.isIntersecting),Lt()},{rootMargin:"200px",threshold:.01}).observe(d("stageWrap")):Gt=!0,Lt(),window.__view={ex:()=>G.ex,theme:()=>z,frames:Ue,built:()=>S,scene:H,camera:x,controls:$};
+</script>
+</body>
+</html>
