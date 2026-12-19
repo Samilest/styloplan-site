@@ -1,0 +1,1 @@
+import{addedPlaces as r,drawnAlike as o}from"./source-compare.js?v=78210af6631f";self.onmessage=({data:e})=>{try{self.postMessage({ok:!0,...e.boxes?{alike:o(e.plan,e.drawing,e.boxes)}:r(e.plan,e.drawing)})}catch(s){self.postMessage({ok:!1,error:String(s?.message||s)})}};

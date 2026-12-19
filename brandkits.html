@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-Jc/isErUVHsRyR9GIOytXHQlUplZJfqXpIAOX5PtyHA=' 'sha256-i2g3vIBZfYBCjqlbgtUcqhtwHpHrvlH0gfXzumK74c0=' 'sha256-fXMsWQMkL8zo3PYoBkQ5QqkKyN6MUv0qvjy0oO71eeo=' 'sha256-o+/auQcqt38H3VPZDmtgvlegnr+q1HjmbS6M8gkpPQ8='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<script>(function(){try{if(window.top===window.self||window.top.location.origin===location.origin)return}catch(e){}document.documentElement.style.setProperty("display","none","important");try{window.top.location.replace(location.href)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Brand kits · StyloPlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Lato:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/ui.css?v=78210af6631f">
+<script>try{var t=localStorage.getItem("pr-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>
+  
+  body { --page-max: 1100px; }
+  main { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 8px 24px 32px;
+         align-items: start; }
+  .kit { padding: 12px 12px; border: 1px solid var(--line); border-radius: var(--r-ctl); margin-bottom: 8px;
+         cursor: pointer; font-size: 13px; transition: border-color .12s ease; }
+  .kit:hover { border-color: var(--ink-3); }
+  
+  .kit.editing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  
+  #kMsg { transition: color .15s ease; }
+  #kMsg.dirty { color: var(--warn); }
+  #kMsg.ok { color: var(--ok); font-weight: 600; }
+  
+  @media (prefers-reduced-motion: reduce) { #kMsg { transition: none; } }
+  
+  main > section.panel > .row:last-child { position: sticky; bottom: 0; z-index: 2;
+    background: var(--surface); padding: 12px 0; margin-top: 12px; border-top: 1px solid var(--line);
+    box-shadow: 0 -12px 16px -12px rgba(0,0,0,.35); }
+  .edit-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .edit-head h3 { margin: 0; }
+  .edit-head .row { margin: 0; gap: 4px; }
+  
+  main > section.panel > .row:last-child:has(#kSave[hidden]):has(#kMsg:empty) { display: none; }
+  .kit .top { display: flex; align-items: center; gap: 8px; }
+  .kit .top b { flex: 1; }
+  .kit .subtle { display: block; margin-top: 2px; }
+  
+  .kit .sw { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .kit .sw .band { display: flex; width: 40px; height: 12px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px var(--line-strong); }
+  .kit .sw .band i { flex: 1; display: block; }
+  .kit .sw i.sw-brand { display: block; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line-strong); }
+  .badge { font-size: var(--t-11); font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+           color: var(--ok); background: var(--ok-soft); padding: 2px 8px; border-radius: 999px; }
+
+  label { display: block; font-size: 11.5px; color: var(--ink-2); margin: 12px 0 4px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 24px; }
+  
+  fieldset legend { padding: 0; font-size: 0.9375rem; font-weight: 600;
+                    letter-spacing: -0.005em; color: var(--ink); }
+  fieldset > label:first-of-type { margin-top: 12px; }
+  
+  fieldset { margin-bottom: 32px; }
+  fieldset + fieldset { border-top: 1px solid var(--line); padding-top: 32px; }
+  
+  fieldset legend { float: left; width: 100%; margin-bottom: 16px; font-size: var(--t-17, 1.0625rem); }
+  fieldset legend + * { clear: both; }
+  .kgroup { margin-top: 24px; }
+  .kgroup > .ghead { margin: 0 0 4px; font-size: var(--t-13); font-weight: 600; color: var(--ink); }
+  .kgroup > .ghelp { display: block; margin: 0 0 12px; max-width: 64ch; }
+  .kgroup > select { margin-top: 8px; }
+  .mono-row { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 176px; }
+  
+  .plan-look-body { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+  .plan-look-body > div:first-child { flex: 1 1 360px; max-width: 480px; }
+  .plan-mini { flex: 0 0 176px; min-height: 96px; display: flex; align-items: center; justify-content: center;
+               border: 1px solid var(--line); border-radius: var(--r-ctl); overflow: hidden; }
+  .plan-mini svg { display: block; width: 100%; height: auto; }
+  .mono-body { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+  .mono-body .plan-mini { min-height: 0; }
+  
+  .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .roles label { margin: 0 0 4px; }
+  
+  .logo-row { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+  #logoPreview { height: 40px; max-width: 150px; object-fit: contain; display: none;
+                 border: 1px solid var(--line); border-radius: 4px; padding: 4px; background: #fff; }
+  .row { display: flex; gap: 8px; margin-top: 4px; align-items: center; flex-wrap: wrap; }
+  .row .grow { flex: 1; }
+  
+  .preview { border: 1px solid var(--line); border-radius: var(--r-ctl); padding: 24px 16px;
+             text-align: center; margin-top: 12px; }
+  .preview .co { font-size: 17px; font-weight: 700; letter-spacing: .04em; }
+  .preview .tag { font-size: 11px; margin-top: 4px; opacity: .75; }
+  .preview .bar { display: flex; justify-content: center; margin-top: 16px; }
+  .preview .bar svg { display: block; max-width: 100%; height: auto; }
+  @media (max-width: 760px) { .roles { grid-template-columns: 1fr 1fr; } }
+  
+  #kLogo { font: 400 13px/1 var(--sans); color: var(--ink-3); max-width: 100%; }
+  #kLogo::file-selector-button { font: 600 var(--t-15)/1 var(--sans); min-height: 36px; padding: 0 var(--s-4);
+    margin-right: 12px; border: 1px solid var(--line-strong); border-radius: var(--r-ctl);
+    background: var(--surface); color: var(--ink); cursor: pointer; }
+  #kLogo::file-selector-button:hover { background: var(--surface-2); }
+  .hex { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .04em; color: var(--ink-3); text-transform: uppercase; }
+</style>
+<!-- modulepreload, written by tools/build-site.mjs -->
+<link rel="modulepreload" href="./src/ask.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/glide.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/chrome.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/floor-context.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/store.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/palettes.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/house-style.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/versions.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/listing.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/artifacts.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth-ui.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/supabase-client.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/api-origin.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/google-signin.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/captcha.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/buy.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/packs.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/events.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/plan-colours-ui.js?v=78210af6631f" fetchpriority="low">
+<link rel="modulepreload" href="./src/recolour.js?v=78210af6631f" fetchpriority="low">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="app-header"></header>
+<script>/* THE HEADER AS IT WAS WHEN THE LAST PAGE WAS LEFT, in this page's first frame (keepHeader, src/chrome.js). */(function(){try{var h=document.querySelector("header.app-header"),s=JSON.parse(sessionStorage.getItem("pr.header")||"null");if(!h||!s||h.firstChild)return;var q=new URLSearchParams(location.search),f=location.pathname.split("/").pop()||"index.html";if(f==="index.html")f="projects.html";h.className=s.cls;h.innerHTML=s.html;if(s.floor!==(q.get("p")||"")+"/"+(q.get("f")||""))h.querySelectorAll(".crumbs,.pipeline").forEach(function(n){n.remove()});h.querySelectorAll(".pipeline a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href");a.removeAttribute("data-href")});h.querySelectorAll(".pipeline a[href],.libnav a").forEach(function(a){if((a.getAttribute("href")||"").split("?")[0]===f)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});var o=s.mark,n=o&&h.querySelector("."+o.bar+" a[aria-current]");if(n&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var b=h.getBoundingClientRect(),r=n.getBoundingClientRect();if(r.width&&Math.abs(r.left-b.left-o.x)>2){var m=document.createElement("i");m.className="nav-slide";m.setAttribute("aria-hidden","true");var E=Math.max(o.w,r.width)*1.25;m.style.cssText="top:"+(r.bottom-2)+"px;width:"+E+"px;transform:translateX("+(b.left+o.x)+"px) scaleX("+o.w/E+")";document.body.appendChild(m);h.classList.add("slide-"+o.bar);m.getBoundingClientRect();var L=r.left,X=r.width,s0=performance.now(),k=s0;m.style.transform="translateX("+L+"px) scaleX("+X/E+")";requestAnimationFrame(function step(){var t=h.querySelector("."+o.bar+" a[aria-current]"),q=t&&t.getBoundingClientRect(),now=performance.now();if(q&&q.width&&(q.left!==L||q.width!==X)){L=q.left;X=q.width;if(X>E){E=X;m.style.width=E+"px"}m.style.transform="translateX("+L+"px) scaleX("+X/E+")";m.style.top=q.bottom-2+"px";k=now}if((now-k<350||!h.hasAttribute("data-drawn")||document.fonts&&document.fonts.status!=="loaded")&&now-s0<2500)requestAnimationFrame(step);else{m.remove();h.classList.remove("slide-"+o.bar)}})}}}catch(e){}})();</script>
+<div class="page-head">
+  <h1>Brand kits</h1>
+  <span class="sub">One kit per client. Its logo, colors and type go on every image.</span>
+</div>
+<main id="main" tabindex="-1">
+  <aside class="panel">
+    <h3>Kits</h3>
+    
+    <p class="subtle" style="margin:-4px 0 var(--s-3)">New projects start with the kit marked New projects. To change a project's kit, open its settings.</p>
+    <div id="kitList"></div>
+    <button id="newKit" class="btn btn--secondary">+ New kit</button>
+  </aside>
+  <section class="panel">
+    <div class="edit-head">
+      <h3 id="editHead">Edit kit</h3>
+      <div class="row">
+        <button id="kUse" class="btn btn--secondary btn--sm">Use for new projects</button>
+        <button id="kDelete" class="btn btn--quiet btn--sm">Delete kit</button>
+      </div>
+    </div>
+
+    <fieldset>
+      <legend>Identity</legend>
+      <label for="kCompany">Company name, printed on every image</label><input type="text" id="kCompany">
+      <label for="kTagline">Tagline / contact line</label><input type="text" id="kTagline">
+      
+      <label for="kWebsite">Website, linked from the 3D view's corner chip</label><input type="url" id="kWebsite" placeholder="https://" inputmode="url" autocomplete="url">
+      
+      <button type="button" class="btn btn--link" id="kNameShow" style="margin-top:8px">Use a different name for this kit</button>
+      <div id="kNameRow" hidden>
+        <label for="kName">Kit name, for this list only</label><input type="text" id="kName">
+      </div>
+      <label for="kLogo">Logo</label>
+      <div class="logo-row">
+        <input type="file" id="kLogo" accept="image/png,image/svg+xml,image/jpeg">
+        <img id="logoPreview" alt="">
+        <button id="kLogoClear" class="btn btn--quiet" hidden>Remove</button>
+      </div>
+      <div class="subtle" style="margin-top:8px">PNG with a transparent background works best.</div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Appearance</legend>
+      <div class="kgroup">
+      <label for="kFont" class="ghead">Label font</label>
+      <select id="kFont">
+        <option>Inter</option><option>Roboto</option><option>Montserrat</option>
+        <option>DM Sans</option><option>Playfair Display</option><option>Cormorant Garamond</option>
+      </select>
+      </div>
+      
+      
+      
+      
+      <div class="kgroup">
+      <label id="kPlanLabel" class="ghead">Plan colours</label>
+      <div class="subtle ghelp">Your plans are drawn in these. A project can choose its own in Studio. Images already made keep their colours until you redraw them in Studio, at no cost.</div>
+      <div class="plan-look-row"><span class="plan-look-name">Light</span><div class="plan-look-body"><div id="kPlanLight"></div><div class="plan-mini" id="kMiniLight"></div></div></div>
+      <div class="plan-look-row"><span class="plan-look-name">Dark</span><div class="plan-look-body"><div id="kPlanDark"></div><div class="plan-mini" id="kMiniDark"></div></div></div>
+      </div>
+      
+      <div class="kgroup">
+      <label class="ghead">New plans start in</label>
+      <div class="subtle ghelp">A project PDF uses this look too. Each plan's look can be changed in Studio.</div>
+      <div class="look-toggle" id="kThemeSeg" role="group" aria-label="New plans start in">
+        <button type="button" data-theme="light">Light</button>
+        <span class="sep" aria-hidden="true">/</span>
+        <button type="button" data-theme="dark">Dark</button>
+      </div>
+      </div>
+      
+      <div class="kgroup">
+      <details class="more" id="kPageMore">
+      <summary><span id="kPageSum">Page and text colours</span></summary>
+      <div class="roles" style="margin-top:8px">
+        <div><label for="kBg">Canvas</label><input type="color" id="kBg"><span class="hex num" id="kBgHex"></span></div>
+        <div><label for="kWalls">Text</label><input type="color" id="kWalls"><span class="hex num" id="kWallsHex"></span></div>
+      </div>
+      <div class="subtle" style="margin-top:8px">The page around the plan and the type on it, in the default look. They start as the plan colours' own.</div>
+      <button type="button" class="btn btn--quiet btn--sm" id="kPageReset" style="margin-top:8px" hidden>Follow the plan colours</button>
+      </details>
+      </div>
+
+      
+      <div class="kgroup">
+      <label for="kMono" class="ghead">Brand colour</label>
+      <div class="subtle ghelp">Optional, and off until you turn it on for a plan: in Studio, open <b>Brand</b>, then <b>Adjust here</b>, and tick <b>Tint the plan in one brand colour</b>. The whole plan then takes shades of this colour, like the example here.</div>
+      <div class="mono-body">
+        <div class="mono-row"><input type="color" id="kMono" aria-describedby="kMonoEg"><span class="hex num" id="kMonoHex"></span></div>
+        <div class="plan-mini" id="kMonoEg"></div>
+      </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>House style</legend>
+      
+      <details class="more" id="kStyleMore">
+      <summary><span id="kStyleSum">Rename, merge or hide room names on every plan. Optional.</span></summary>
+      <div class="subtle" style="margin:8px 0 12px">Set once, applied to every plan. Leave empty to keep each plan's own wording.</div>
+
+      <label>Rename rooms. One rule per line, as <code>OLD, OLD → NEW</code></label>
+      <textarea id="kRenames" rows="5" spellcheck="false"
+        placeholder="MASTER BEDROOM, M BEDROOM, PRIMARY BEDROOM &#8594; M.BEDROOM"></textarea>
+
+      <label for="kMerges">Merge into one label, same form. Parts still count as rooms. Only one label prints.</label>
+      <textarea id="kMerges" rows="2" spellcheck="false"
+        placeholder="SUITE LIVING, SUITE KITCHEN, SUITE DINING &#8594; SUITE"></textarea>
+
+      <label for="kHide">Never label these, comma separated. The space still counts as a room.</label>
+      <input type="text" id="kHide" spellcheck="false" placeholder="CLOSET, HALLWAY, ENTRY">
+
+      <label class="check" style="margin-top:16px">
+        <input type="checkbox" id="kRound">
+        Round dimensions to whole feet
+      </label>
+      <div class="subtle" id="kRoundEg" style="margin-top:4px"></div>
+
+      <div class="row" style="margin-top:12px">
+        <button class="btn btn--secondary btn--sm" id="kStyleSuggest">Load a starting point</button>
+        <button class="btn btn--secondary btn--sm" id="kStyleClear">Clear</button>
+      </div>
+      </details>
+    </fieldset>
+
+    <fieldset>
+      <legend>Preview</legend>
+      <div class="preview" id="kPreview">
+        <div class="co" id="pvCo"></div>
+        <div class="tag" id="pvTag"></div>
+        <div class="bar" id="pvBar"></div>
+      </div>
+    </fieldset>
+
+    <div class="row">
+      <button id="kSave" class="btn btn--primary">Save kit</button>
+      <span class="subtle" id="kMsg" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+</main>
+
+<script type="module">import{askConfirm as G}from"./src/ask.js?v=78210af6631f";import{glide as X,afterPaint as J}from"./src/glide.js?v=78210af6631f";import{renderChrome as Q}from"./src/chrome.js?v=78210af6631f";import{authState as B,onAuthChange as Z}from"./src/auth.js?v=78210af6631f";import{openSignIn as ee}from"./src/auth-ui.js?v=78210af6631f";await Q();import*as s from"./src/store.js?v=78210af6631f";import{LOOK_DEFAULTS as te,DEFAULT_TINT as H,PLAN_DEFAULT as K,planChoice as N,planPalette as v,paletteFor as j}from"./src/palettes.js?v=78210af6631f";import{paintPlanColours as ne}from"./src/plan-colours-ui.js?v=78210af6631f";import{monoRamp as oe,rgb as ae}from"./src/recolour.js?v=78210af6631f";import{EMPTY_HOUSE_STYLE as P,SUGGESTED_HOUSE_STYLE as ie,formatDim as le}from"./src/house-style.js?v=78210af6631f";const t=e=>document.getElementById(e),C=()=>B().user?!1:(ee("in","Sign in to keep brand kits on your account.","info"),!0),re=/\s*(?:→|->|=>)\s*/;function U(e=[]){return e.map(n=>{const o=n.any?.length?n.any.join(", "):n.match;return o?`${o} → ${n.to}`:""}).filter(Boolean).join(`
+`)}function F(e){return String(e||"").split(`
+`).map(n=>{const[o,a]=n.split(re);if(!a||!o)return null;const c=o.split(",").map(u=>u.trim()).filter(Boolean);return c.length?{any:c,to:a.trim()}:null}).filter(Boolean)}const se=(e=[])=>e.join(", "),ce=e=>String(e||"").split(",").map(n=>n.trim()).filter(Boolean);function D(e){const n={...P,...e||{}};t("kRenames").value=U(n.renames),t("kMerges").value=U(n.merges),t("kHide").value=se(n.hide),t("kRound").checked=!!n.roundDimensions,W(),t("kStyleMore").open=!!(n.renames?.length||n.merges?.length||n.hide?.length||n.roundDimensions)}function W(){const e=t("kRound").checked,n=`12'-8" x 11'-6"`;t("kRoundEg").textContent=`${n}  prints as  ${le(n,{...P,roundDimensions:e})}`+(e?". Your plan’s exact figures are still printed on the room schedule in your plan pack, and the areas there are calculated from those.":"")}function de(){return{renames:F(t("kRenames").value),merges:F(t("kMerges").value),hide:ce(t("kHide").value),roundDimensions:t("kRound").checked,separator:" X "}}s.ensureSeed();let i=null;const ue=te;let l="light",d={...K};const w=e=>{const n=v(e,d[e]);return{background:n.paper,walls:n.wall}},O=(e,n)=>String(e).toLowerCase()===String(n).toLowerCase(),$=()=>O(t("kBg").value,w(l).background)&&O(t("kWalls").value,w(l).walls);function b(){const e=$();t("kPageSum").textContent=e?"Page and text colours: from the plan colours":"Page and text colours: your own",t("kPageReset").hidden=e}function I(){for(const e of["light","dark"])ne(t(e==="dark"?"kPlanDark":"kPlanLight"),e,d[e],n=>{const o=e===l&&$();d={...d,[e]:n},o&&(m("kBg",w(l).background),m("kWalls",w(l).walls)),I(),b(),h(),f()},`Plan colours, ${e} look`)}t("kPageReset").onclick=()=>{m("kBg",w(l).background),m("kWalls",w(l).walls),b(),h(),f()};function _(e){l=e==="dark"?"dark":"light";for(const n of t("kThemeSeg").querySelectorAll("button[data-theme]"))n.classList.toggle("active",n.dataset.theme===l),n.setAttribute("aria-pressed",String(n.dataset.theme===l))}for(const e of t("kThemeSeg").querySelectorAll("button[data-theme]"))e.onclick=()=>{l!==e.dataset.theme&&(_(e.dataset.theme),J(()=>{const n=w(l);m("kBg",n.background),m("kWalls",n.walls),b(),h()}))};X(t("kThemeSeg"));const y=e=>String(e??"").replace(/[&<>"]/g,n=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[n]);function L(){const e=s.getKits(),n=s.getActiveKit()?.id;t("kitList").innerHTML="";for(const o of e){const a=document.createElement("div");a.className="kit"+(o.id===i?.id?" editing":""),a.innerHTML=`<div class="top"><b>${y(o.name)}</b>`+(o.id===n?'<span class="badge">New projects</span>':"")+`</div><span class="subtle">${[o.companyName,o.font].filter(Boolean).map(y).join(" · ")}</span><span class="sw">${["light","dark"].map(c=>{const u=v(c,N(o,c,null));return`<span class="band" title="${c==="dark"?"Dark":"Light"}: ${y(u.name)}">`+["paper","floor","wall"].map(r=>`<i style="background:${y(u[r])}"></i>`).join("")+"</span>"}).join("")}`+(o.planTint?.brand?`<i class="sw-brand" style="background:${y(o.planTint.brand)}" title="Brand colour"></i>`:"")+"</span>",a.onclick=()=>x(o),t("kitList").append(a)}}function k(e,n=""){const o=t("kMsg");o.textContent=e,o.classList.toggle("dirty",n==="dirty"),o.classList.toggle("ok",n==="ok")}let S=!1,R=0;const g=()=>!!B().user;function f(){i&&(S=!0,t("kSave").disabled=!1,t("kSave").classList.remove("is-done"),t("kSave").textContent="Save kit",g()?(k("Saving…"),clearTimeout(R),R=setTimeout(()=>{S&&t("kSave").click()},700)):k("Unsaved changes","dirty"))}function q(){t("kSave").hidden=g()}function V(){S=!1,t("kSave").disabled=!0}document.querySelector("main > section.panel").addEventListener("input",f),t("kNameShow").onclick=()=>{t("kNameRow").hidden=!1,t("kNameShow").hidden=!0,t("kName").value||(t("kName").value=t("kCompany").value),t("kName").focus()},q(),Z(q),document.querySelector("main > section.panel").addEventListener("change",f);function x(e){if(e){S&&i&&g()&&e.id!==i.id&&(clearTimeout(R),t("kSave").click()),i=structuredClone(e),t("editHead").textContent=`Editing ${e.name}`,t("kName").value=e.name,t("kNameRow").hidden=!e.name||e.name===(e.companyName||""),t("kNameShow").hidden=!t("kNameRow").hidden,t("kCompany").value=e.companyName,t("kTagline").value=e.tagline||"",t("kWebsite").value=e.website||"",t("kFont").value=e.font,_(e.palette.theme),d={light:N(e,"light",null),dark:N(e,"dark",null)};{const n=j(e,l,null);m("kBg",n.background),m("kWalls",n.walls)}I(),b(),t("kPageMore").open=!$(),ke(e.planTint),A(e.logoDataUrl),D(e.houseStyle),k(""),V(),t("kSave").classList.remove("is-done"),t("kSave").textContent="Save kit",L(),h()}}function ke(e){m("kMono",e?.brand||H)}t("kMono").addEventListener("input",()=>{t("kMono").style.background=t("kMono").value,t("kMonoHex").textContent=t("kMono").value,h()});function A(e){t("logoPreview").style.display=e?"block":"none",t("kLogoClear").hidden=!e,e&&(t("logoPreview").src=e)}function h(){const e=t("kBg").value,n=t("kWalls").value,o=t("kFont").value,a=t("kPreview");a.style.background=e,a.style.color=n,a.style.fontFamily=`"${o}", sans-serif`,t("pvCo").textContent=(t("kCompany").value||"Company name").toUpperCase(),t("pvTag").textContent=t("kTagline").value||"Tagline / contact line",t("pvBar").innerHTML=M(v(l,d[l])),t("kMiniLight").innerHTML=M(v("light",d.light)),t("kMiniDark").innerHTML=M(v("dark",d.dark));const c=oe(t("kMono").value),u=p=>{const T=ae(p);if(!c||!T)return p;const E=T[0]*.299+T[1]*.587+T[2]*.114|0;return"#"+[c.r[E],c.g[E],c.b[E]].map(z=>z.toString(16).padStart(2,"0")).join("")},r=v(l,d[l]);t("kMonoEg").innerHTML=M({...r,name:"your brand colour",...Object.fromEntries(["paper","floor","outdoor","wall","line"].map(p=>[p,u(r[p])]))})}function M(e){return`<svg viewBox="0 0 200 110" width="200" height="110" role="img" aria-label="A plan in ${y(e.name)}">
+    <rect x="0" y="0" width="200" height="110" fill="${e.paper}"/>
+    <rect x="132" y="62" width="52" height="34" fill="${e.outdoor}"/>
+    <rect x="20" y="14" width="112" height="82" fill="${e.floor}" stroke="${e.wall}" stroke-width="4"/>
+    <path d="M76 14V58M20 58H58M76 58H132" stroke="${e.wall}" stroke-width="3" fill="none"/>
+    <path d="M76 58A18 18 0 0 1 58 76" stroke="${e.line}" stroke-width="1" fill="none"/>
+    <path d="M58 58V76" stroke="${e.line}" stroke-width="1"/>
+    <path d="M132 70V88" stroke="${e.floor}" stroke-width="5"/>
+    <path d="M132 70V88" stroke="${e.line}" stroke-width="1"/>
+  </svg>`}function m(e,n){t(e).value=n,t(e).style.background=n,t(e+"Hex").textContent=t(e).value}for(const e of["kBg","kWalls"])t(e).addEventListener("input",()=>{t(e).style.background=t(e).value,t(e+"Hex").textContent=t(e).value,h(),b()});for(const e of["kCompany","kTagline"])t(e).addEventListener("input",h);t("kFont").addEventListener("change",h),t("kLogo").onchange=()=>{const e=t("kLogo").files[0];if(!e)return;const n=new FileReader;n.onload=()=>{i.logoDataUrl=n.result,A(n.result),f()},n.readAsDataURL(e)},t("kLogoClear").onclick=()=>{i&&(i.logoDataUrl=null,t("kLogo").value="",A(null),f(),g()||k("Logo removed. Save to keep it that way.","dirty"))},t("kRound").addEventListener("change",W),t("kStyleSuggest").onclick=()=>{D(ie),f(),k(g()?"Loaded. Edit it to match your own wording.":"Loaded. Edit it to match your own wording, then Save.",g()?"":"dirty")},t("kStyleClear").onclick=()=>{D(P),f(),k(g()?"Cleared. Each plan keeps its own wording.":"Cleared. Save to keep each plan’s own wording.",g()?"":"dirty")};let Y=0;t("kSave").onclick=()=>{if(!i||C())return;const e=ue[l],n=$(),o=v(l,d[l]);Object.assign(i,{name:(t("kNameRow").hidden?t("kCompany").value.trim():t("kName").value.trim())||t("kName").value||"Untitled kit",companyName:t("kCompany").value.trim(),tagline:t("kTagline").value,website:me(t("kWebsite").value),font:t("kFont").value,palette:{id:n?o.id:"custom",name:n?o.name:"Custom",theme:l,background:t("kBg").value,walls:t("kWalls").value,plan:{...d},floors:e.floors,accent:e.accent},planTint:{mode:"off",brand:t("kMono").value},houseStyle:de()}),s.saveKit(i),t("editHead").textContent=`Editing ${i.name}`,V();const a=t("kSave");a.classList.add("is-done"),a.textContent="Saved ✓",k("Saved ✓","ok"),clearTimeout(Y),Y=setTimeout(()=>{a.classList.remove("is-done"),a.textContent="Save kit",S||k(`Saved at ${new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}`,"ok")},1800),L()},t("kUse").onclick=()=>{if(!i||C())return;const e=S;S&&t("kSave").click(),s.setActiveKit(i.id),k(e?"Saved. New projects will use it ✓":"New projects will use it ✓","ok"),L()},t("kDelete").onclick=async()=>{if(!i||C())return;if(s.getKits().length<2){k("Keep at least one kit.");return}const n=s.getKits().filter(r=>r.id!==i.id)[0],o=s.getProjects().filter(r=>r.brandKitId===i.id),a=o.map(r=>`"${r.name}"`).join(", ");if(!await G({title:`Delete the brand kit “${i.name}”?`,body:["This cannot be undone.",o.length?`${o.length} project${o.length>1?"s":""} use${o.length>1?"":"s"} it and will be rebranded to “${n.name}”: ${a}.`:""],confirm:"Delete kit",danger:!0}))return;const u=s.getActiveKit()?.id===i.id;for(const r of o)r.brandKitId=n.id,s.saveProject(r);s.deleteKit(i.id),i=null,u&&n&&s.setActiveKit(n.id),x(n)};function me(e){const n=String(e||"").trim();if(!n)return"";const o=/^[a-z][a-z0-9+.-]*:\/\//i.test(n)?n:`https://${n}`;try{const a=new URL(o);return a.protocol==="http:"||a.protocol==="https:"?a.href:""}catch{return""}}t("newKit").onclick=()=>{if(C())return;const e=s.saveKit({id:`kit-${Math.random().toString(36).slice(2,8)}`,name:"New kit",companyName:"",tagline:"",website:"",logoDataUrl:null,font:"Inter",palette:(({id:n,name:o,theme:a,background:c,walls:u,floors:r,accent:p})=>({id:n,name:o,theme:a,background:c,walls:u,floors:r,accent:p,plan:{...K}}))(j(null,"light",null)),planTint:{mode:"off",brand:H},disclaimerOn:!0,disclaimerText:null});L(),x(e)},L();{const e=new URLSearchParams(location.search).get("kit");x(e&&s.getKits().find(n=>n.id===e)||s.getActiveKit())}
+</script>
+</body>
+</html>

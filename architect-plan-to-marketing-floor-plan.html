@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-dKyX2q2f7cM29EEcGGHteE6jtEbP+NeJ2qxYf6gKP4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn an Architect’s Floor Plan into a Marketing Floor Plan</title>
+<meta name="description" content="Three ways to turn an architect’s PDF into a floor plan buyers can read: a rendering studio, design software, or StyloPlan. Cost, time and what to check.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://styloplan.com/architect-plan-to-marketing-floor-plan.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StyloPlan">
+<meta property="og:title" content="How to turn an architect’s floor plan into a marketing floor plan">
+<meta property="og:description" content="Three ways to turn an architect’s PDF into a floor plan buyers can read: a rendering studio, design software, or StyloPlan. Cost, time and what to check.">
+<meta property="og:url" content="https://styloplan.com/architect-plan-to-marketing-floor-plan.html">
+<meta property="og:image" content="https://styloplan.com/assets/hero-star-light.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+
+
+<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:500 700;font-display:swap;src:url(assets/fonts/archivo-500-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/lato-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/lato-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+  :root {
+    --paper:#F2F0EA; --surface:#FBFAF7; --ink:#211E19; --ink-2:#5F5A50; --ink-3:#6E6759;
+    --line:#E3DFD6; --line-strong:#CBC4B6; --accent:#211E19; --gold:#D1B678; --pop:#9E8040;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font-family:Lato, system-ui, sans-serif; font-size:16px; line-height:1.65; }
+  a { color:var(--accent); text-decoration-color:#9E8040; text-underline-offset:2px; }
+  ::selection { background: color-mix(in oklab, var(--gold) 45%, transparent); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wm { font-family:Poppins, system-ui, sans-serif; font-weight:600; }
+  .dsp { font-family:Archivo, system-ui, sans-serif; font-weight:700; letter-spacing:-0.02em; }
+  .num { font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+  .sheet { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line-strong); }
+  header .bar { max-width:1440px; margin:0 auto; padding:0 24px;
+                height:78px; display:flex; align-items:center; gap:24px; }
+  h1 { margin:0; font-size:clamp(30px,5vw,44px); line-height:1.05; }
+  h2 { margin:0; font-size:24px; line-height:1.25; }
+  footer { border-top:1px solid var(--ink); margin-top:64px; }
+  .tap { display:inline-flex; align-items:center; min-height:44px; }
+  .lead { margin-top:20px; font-size:17px; color:var(--ink-2); max-width:62ch; }
+
+  
+  section { margin-top:56px; padding-top:28px; border-top:1px solid var(--line-strong); }
+  .an { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  section > h2 { margin-top:8px; }
+  section > p { color:var(--ink-2); max-width:62ch; }
+
+  
+  .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:28px; }
+  .plans.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  figure { margin:0; }
+  .frame { aspect-ratio:4/3; background:#fff; border:1px solid var(--line-strong);
+           display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .frame img { width:100%; height:100%; object-fit:contain; display:block; }
+  .frame.photo img { object-fit:cover; }
+  .frame.pix img { image-rendering:pixelated; }
+  figcaption { margin-top:12px; font-size:15px; color:var(--ink-2); }
+  figcaption b { color:var(--ink); }
+  .verdict { display:inline-block; margin-bottom:6px; padding:3px 8px; border-radius:3px;
+             font:600 11px/1.3 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .verdict.ok { background:var(--gold); color:var(--ink); }
+  .verdict.no { background:var(--ink); color:#fff; }
+  .verdict.warn { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  
+  .says { margin-top:10px; padding:10px 12px; border-left:2px solid var(--pop); background:var(--surface);
+          font-size:13px; line-height:1.5; color:var(--ink); }
+  .says .an { display:block; margin-bottom:2px; }
+  .made { font-size:12.5px; color:var(--ink-3); }
+
+  
+  .nots { list-style:none; margin:20px 0 0; padding:0; max-width:66ch; }
+  .nots li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:8px; padding:8px 0;
+             border-bottom:1px solid var(--line); color:var(--ink-2); }
+  .nots li::before { content:'–'; color:var(--ink-3); }
+  .nots b { color:var(--ink); }
+
+
+  
+  .tbl { overflow-x:auto; margin-top:28px; border:1px solid var(--line-strong); background:var(--surface); }
+  table { border-collapse:collapse; width:100%; min-width:640px; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:12px 16px; border-bottom:1px solid var(--line); }
+  tr:last-child > * { border-bottom:0; }
+  thead th { font-size:13px; color:var(--ink-3); }
+  tbody th { color:var(--ink); } td { color:var(--ink-2); }
+  .steps { margin:20px 0 0; padding-left:24px; max-width:64ch; color:var(--ink-2); }
+  .steps li { padding:6px 0; } .steps b, section > p b { color:var(--ink); }
+  .src { font-size:13px; color:var(--ink-3) !important; }
+  .live { margin-top:28px; border:1px solid var(--line-strong); background:#1F2125; }
+  .live iframe { display:block; width:100%; aspect-ratio:4/3; border:0; }
+  .go { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; margin-top:20px; background:var(--gold);
+        color:var(--ink); font-weight:700; text-decoration:none; border-radius:3px; }
+  .more { list-style:none; margin:12px 0 0; padding:0; } .more a { display:inline-flex; align-items:center; min-height:44px; }
+
+  @media (max-width: 860px) {
+    .plans, .plans.two { grid-template-columns:minmax(0,1fr); gap:36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="index.html" class="wm tap" style="font-size:21px;color:var(--ink);text-decoration:none">StyloPlan</a>
+    <span style="flex-grow:1"></span>
+    <a href="index.html" class="tap" style="font-size:15px">&larr; Back to the site</a>
+  </div>
+</header>
+
+<main class="sheet" style="padding-top:56px;padding-bottom:24px">
+  <h1 class="dsp">How to turn an architect’s floor plan into a marketing floor plan</h1>
+  <p class="lead">
+    Keep the walls, rooms and sizes exactly as drawn, take out the construction notes, and set the room names in
+    type a buyer can read on a phone. You can pay a rendering studio, redraw the plan in design software, or use a
+    tool such as StyloPlan that works from the PDF you already have.
+  </p>
+
+  <section aria-labelledby="h-1">
+    <div class="an">01 · The difference</div>
+    <h2 class="dsp" id="h-1">What changes, and what must not</h2>
+    <p>An architect’s plan tells a crew how to build. A marketing floor plan tells a buyer how the home is laid out.
+      So the dimension chains, wall notes and schedules go. The walls, doors, windows, stairs and room sizes stay.</p>
+    <div class="plans two">
+      <figure>
+        <div class="frame"><img src="assets/hero-star-before-1366.webp" width="1366" height="1024" loading="lazy"
+          alt="A technical floor plan of a one-storey house: thin lines, dimension marks and small room names."></div>
+        <figcaption><b>The plan as it was drawn.</b></figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img src="assets/hero-star-light-1366.webp" width="1366" height="1024" loading="lazy"
+          alt="The same floor plan as a clean marketing image, with the same walls and rooms, and the room names and sizes set in clear type."></div>
+        <figcaption><b>The same plan as a marketing image,</b> made in StyloPlan.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section aria-labelledby="h-2">
+    <div class="an">02 · The choices</div>
+    <h2 class="dsp" id="h-2">Three ways to get it done</h2>
+    <div class="tbl" tabindex="0" role="region" aria-label="Three ways compared">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Rendering studio</th><th scope="col">Design software</th><th scope="col">StyloPlan</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who does the work</th><td>A person, from your PDF</td><td>You draw the plan, or import it and work over it</td><td>The app drafts it from your PDF; you check it</td></tr>
+          <tr><th scope="row">Time</th><td>Typically 1 to 3 business days a round</td><td>Depends on the plan and on you</td><td>Minutes, plus your own check</td></tr>
+          <tr><th scope="row">Cost</th><td>Typically from about $100 a plan</td><td>Often a subscription</td><td>$8.63 to $12.50 a floor, no subscription</td></tr>
+          <tr><th scope="row">Room sizes</th><td>Typed in by hand; check them</td><td>Typed or measured by you</td><td>Copied from your plan; you confirm each one</td></tr>
+          <tr><th scope="row">Best when</th><td>You want furniture, finishes or an exterior picture</td><td>You are still changing the design</td><td>The plan is done and you need to show it</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Studio figures: price pages we read in August 2026. Ask for a current quote.</p>
+  </section>
+  <section aria-labelledby="h-3">
+    <div class="an">03 · Before you publish</div>
+    <h2 class="dsp" id="h-3">What to check on any marketing floor plan</h2>
+    <ul class="nots">
+      <li><span><b>Count the rooms.</b> Small baths and closets are the first to go missing.</span></li>
+      <li><span><b>Read every size against the drawing.</b> A wrong number in an ad is a promise you did not mean to make.</span></li>
+      <li><span><b>Follow the stairs.</b> Same place, same number of flights, same direction.</span></li>
+      <li><span><b>Look for additions.</b> A door, window or wall that your architect did not draw has no place on it.</span></li>
+      <li><span><b>Open it on a phone.</b> If you cannot read the room names there, your buyers cannot either.</span></li>
+      <li><span><b>Say what it is for.</b> Note that it is marketing material and not for construction.</span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="h-4">
+    <div class="an">04 · With StyloPlan</div>
+    <h2 class="dsp" id="h-4">How it works here</h2>
+    <ol class="steps">
+      <li><b>Upload the plan.</b> PDF, PNG, JPG or WebP. From CAD, print the sheet to PDF.</li>
+      <li><b>Check our drawing of it.</b> You confirm every room name and size, and correct anything that is wrong. This part is free.</li>
+      <li><b>Make the image.</b> Light or dark, with your logo, in square, landscape and portrait.</li>
+      <li><b>Share the 3D.</b> Each floor comes with a 3D view, as a link and as a code for your website.</li>
+    </ol>
+    <p>It is built for houses of one to three floors and side-by-side duplexes. It does not read apartment
+      buildings, offices or site plans, and it does not make photorealistic pictures.</p>
+    <p>The first floor is free, with a small StyloPlan mark and no card. After that it is
+      <span class="num">$8.63</span> to <span class="num">$12.50</span> a floor, bought once; credits never expire.</p>
+    <a class="go" href="projects.html?start">Try it on your own plan</a>
+  </section>
+  <section aria-labelledby="h-5">
+    <div class="an">05 · More</div>
+    <h2 class="dsp" id="h-5">Related questions</h2>
+    <ul class="more">
+      <li><a href="market-a-home-before-its-built.html">Market a home before it’s built</a></li>
+      <li><a href="3d-floor-plan-on-your-website.html">Put a 3D floor plan on your website</a></li>
+      <li><a href="guide.html">Which floor plan file to send</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="sheet num" style="padding:22px 24px;font-size:11.5px;color:var(--ink-3);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <span>© <span data-year>2026</span> StyloPlan</span><script>/* The year turns over by itself; never earlier than the year this was written. */document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=Math.max(2026,new Date().getFullYear())})</script>
+    <a href="mailto:support@styloplan.com" style="color:var(--ink-3);display:inline-flex;align-items:center;
+      min-height:44px;padding:0 4px;margin:-13px -4px">support@styloplan.com</a>
+<a href="index.html" style="color:var(--ink-3);display:inline-flex;align-items:center;
+      min-height:44px;padding:0 4px;margin:-13px -4px">styloplan</a>
+  </div>
+</footer>
+</body>
+</html>

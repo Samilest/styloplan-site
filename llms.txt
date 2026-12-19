@@ -1,0 +1,37 @@
+# StyloPlan
+
+> StyloPlan turns an architect's floor plan (PDF or image) into a branded marketing floor plan and an interactive 3D view, for home builders who sell homes before they are built. The builder confirms every room name and size before anything is rendered.
+
+## Who it is for
+- Small and custom home builders in North America, and the people who market their homes.
+- Houses of one to three floors, and side-by-side duplexes.
+
+## Who it is not for
+- Apartment buildings, offices, site plans and elevations.
+- Photorealistic renderings, interior design, or designing a house from scratch.
+- Permits, construction or measured surveys. The images are presentation material.
+
+## What you get for each floor
+- A marketing floor plan in a light and a dark look, with your logo and colours.
+- Square, landscape and portrait versions. The plan is never cropped.
+- An interactive 3D view of the layout: a link to send and an embed code for a website, with no hosting fee.
+- Room names and sizes copied from the plan and confirmed by you, never measured or calculated.
+
+## Price (US dollars, bought once, no subscription, credits never expire)
+One credit covers one floor plan, in both looks.
+- First floor: free, with a small StyloPlan mark, no card.
+- One Home: $25 for 2 floors ($12.50 each)
+- Starter: $79 for 8 floors ($9.88 each)
+- Builder: $259 for 30 floors ($8.63 each)
+
+## Pages
+- [Home](https://styloplan.com/): what it does, examples, prices and common questions
+- [Turn an architect's plan into a marketing floor plan](https://styloplan.com/architect-plan-to-marketing-floor-plan.html)
+- [Market a home before it's built](https://styloplan.com/market-a-home-before-its-built.html)
+- [Put an interactive 3D floor plan on your website](https://styloplan.com/3d-floor-plan-on-your-website.html)
+- [Which floor plan to upload](https://styloplan.com/guide.html)
+- [What's new](https://styloplan.com/updates.html)
+- [Terms and privacy](https://styloplan.com/legal.html)
+
+## Contact
+support@styloplan.com
