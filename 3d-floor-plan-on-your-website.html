@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-dKyX2q2f7cM29EEcGGHteE6jtEbP+NeJ2qxYf6gKP4k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Put an Interactive 3D Floor Plan on Your Website</title>
+<meta name="description" content="Add a 3D floor plan that buyers can turn and zoom to your home builder website: what you need, how to paste the code, and what to check on a phone.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://styloplan.com/3d-floor-plan-on-your-website.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StyloPlan">
+<meta property="og:title" content="How to put an interactive 3D floor plan on your website">
+<meta property="og:description" content="Add a 3D floor plan that buyers can turn and zoom to your home builder website: what you need, how to paste the code, and what to check on a phone.">
+<meta property="og:url" content="https://styloplan.com/3d-floor-plan-on-your-website.html">
+<meta property="og:image" content="https://styloplan.com/assets/tour-4-view3d.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+
+
+<style>@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/poppins-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Archivo';font-style:normal;font-weight:500 700;font-display:swap;src:url(assets/fonts/archivo-500-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/lato-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/lato-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ibmplexmono-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+  :root {
+    --paper:#F2F0EA; --surface:#FBFAF7; --ink:#211E19; --ink-2:#5F5A50; --ink-3:#6E6759;
+    --line:#E3DFD6; --line-strong:#CBC4B6; --accent:#211E19; --gold:#D1B678; --pop:#9E8040;
+  }
+  * { box-sizing: border-box; scrollbar-width: thin; }
+  html { scrollbar-color: var(--line-strong) transparent; }   
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font-family:Lato, system-ui, sans-serif; font-size:16px; line-height:1.65; }
+  a { color:var(--accent); text-decoration-color:#9E8040; text-underline-offset:2px; }
+  ::selection { background: color-mix(in oklab, var(--gold) 45%, transparent); color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .wm { font-family:Poppins, system-ui, sans-serif; font-weight:600; }
+  .dsp { font-family:Archivo, system-ui, sans-serif; font-weight:700; letter-spacing:-0.02em; }
+  .num { font-family:'IBM Plex Mono', ui-monospace, Menlo, monospace; }
+  .sheet { max-width:1040px; margin:0 auto; padding:0 24px; }
+  header { border-bottom:1px solid var(--line-strong); }
+  header .bar { max-width:1440px; margin:0 auto; padding:0 24px;
+                height:78px; display:flex; align-items:center; gap:24px; }
+  h1 { margin:0; font-size:clamp(30px,5vw,44px); line-height:1.05; }
+  h2 { margin:0; font-size:24px; line-height:1.25; }
+  footer { border-top:1px solid var(--ink); margin-top:64px; }
+  .tap { display:inline-flex; align-items:center; min-height:44px; }
+  .lead { margin-top:20px; font-size:17px; color:var(--ink-2); max-width:62ch; }
+
+  
+  section { margin-top:56px; padding-top:28px; border-top:1px solid var(--line-strong); }
+  .an { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+  section > h2 { margin-top:8px; }
+  section > p { color:var(--ink-2); max-width:62ch; }
+
+  
+  .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:28px; }
+  .plans.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  figure { margin:0; }
+  .frame { aspect-ratio:4/3; background:#fff; border:1px solid var(--line-strong);
+           display:flex; align-items:center; justify-content:center; overflow:hidden; }
+  .frame img { width:100%; height:100%; object-fit:contain; display:block; }
+  .frame.photo img { object-fit:cover; }
+  .frame.pix img { image-rendering:pixelated; }
+  figcaption { margin-top:12px; font-size:15px; color:var(--ink-2); }
+  figcaption b { color:var(--ink); }
+  .verdict { display:inline-block; margin-bottom:6px; padding:3px 8px; border-radius:3px;
+             font:600 11px/1.3 'IBM Plex Mono', ui-monospace, monospace; letter-spacing:.08em; text-transform:uppercase; }
+  .verdict.ok { background:var(--gold); color:var(--ink); }
+  .verdict.no { background:var(--ink); color:#fff; }
+  .verdict.warn { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); }
+  
+  .says { margin-top:10px; padding:10px 12px; border:1px solid var(--line-strong); border-radius:4px; background:var(--surface);
+          font-size:13px; line-height:1.5; color:var(--ink); }
+  .says .an { display:block; margin-bottom:2px; }
+  .made { font-size:12.5px; color:var(--ink-3); }
+
+  
+  .nots { list-style:none; margin:20px 0 0; padding:0; max-width:66ch; }
+  .nots li { display:grid; grid-template-columns:20px minmax(0,1fr); gap:8px; padding:8px 0;
+             border-bottom:1px solid var(--line); color:var(--ink-2); }
+  .nots li::before { content:'–'; color:var(--ink-3); }
+  .nots b { color:var(--ink); }
+
+
+  
+  .tbl { overflow-x:auto; margin-top:28px; border:1px solid var(--line-strong); background:var(--surface); }
+  table { border-collapse:collapse; width:100%; min-width:640px; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:12px 16px; border-bottom:1px solid var(--line); }
+  tr:last-child > * { border-bottom:0; }
+  thead th { font-size:13px; color:var(--ink-3); }
+  tbody th { color:var(--ink); } td { color:var(--ink-2); }
+  .steps { margin:20px 0 0; padding-left:24px; max-width:64ch; color:var(--ink-2); }
+  .steps li { padding:6px 0; } .steps b, section > p b { color:var(--ink); }
+  .src { font-size:13px; color:var(--ink-3) !important; }
+  .live { margin-top:28px; border:1px solid var(--line-strong); background:#1F2125; }
+  .live iframe { display:block; width:100%; aspect-ratio:4/3; border:0; }
+  .go { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; margin-top:20px; background:var(--gold);
+        color:var(--ink); font-weight:700; text-decoration:none; border-radius:3px; }
+  .more { list-style:none; margin:12px 0 0; padding:0; } .more a { display:inline-flex; align-items:center; min-height:44px; }
+
+  @media (max-width: 860px) {
+    .plans, .plans.two { grid-template-columns:minmax(0,1fr); gap:36px; }
+  }
+  
+  @media (max-width: 560px) { .live iframe { aspect-ratio:auto; height:min(560px, 80vh); height:min(560px, 80svh); } }
+  
+  header .bar > a.nl { color:var(--ink); text-decoration:none; font-size:15px; }
+  header .bar > a.nl:hover { text-decoration:underline; }
+  header .bar > a.go { background:var(--ink); color:var(--paper); text-decoration:none; font-weight:700; font-size:15px; padding:0 20px; border-radius:2px; white-space:nowrap; }
+  @media (max-width:700px) { header .bar { height:64px; } header .bar > a.sec { display:none; } }
+  @media (max-width:360px) { header .bar { gap:16px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a href="index.html" class="wm tap" style="font-size:21px;color:var(--ink);text-decoration:none">StyloPlan</a>
+    <a href="index.html#a03" class="nl tap sec">3D view</a>
+    <a href="index.html#a01" class="nl tap sec">How it works</a>
+    <a href="index.html#a05" class="nl tap sec">Pricing</a>
+    <a href="index.html#a09" class="nl tap sec">Questions</a>
+    <span style="flex-grow:1"></span>
+    <a href="projects.html" class="nl tap">Sign in</a>
+    <a href="projects.html?start" class="go tap">Start free</a>
+  </div>
+</header>
+
+<main class="sheet" style="padding-top:56px;padding-bottom:24px">
+  <h1 class="dsp">How to put an interactive 3D floor plan on your website</h1>
+  <p class="lead">
+    You need a 3D model of the plan, somewhere to host it, and a few lines of embed code to paste into the home’s page.
+    Most tools that make the model also host it and give you the code. Here is one running on this page, and how to add your own.
+  </p>
+
+  <section aria-labelledby="h-1">
+    <div class="an">01 · See it</div>
+    <h2 class="dsp" id="h-1">A two-storey house, in 3D</h2>
+    <p>Press it to open. Drag to turn it, zoom in, and change the floor.</p>
+    <div class="live">
+      <iframe src="embed.html?p=proj-wdkrqf35&amp;f=floor-wy1qftrz&amp;look=dark&amp;floors=all"
+        title="A two-storey house in 3D, floor by floor" loading="lazy" allowfullscreen></iframe>
+    </div>
+    <p>See it <a href="example.html">on a sample builder’s page</a>, beside the plan image.</p>
+  </section>
+  <section aria-labelledby="h-2">
+    <div class="an">02 · Add it</div>
+    <h2 class="dsp" id="h-2">Paste the code into your page</h2>
+    <ol class="steps">
+      <li><b>Copy the embed code</b> from the tool that made the 3D. It starts with <span class="num">&lt;iframe</span>.</li>
+      <li><b>Open the home’s page in your website editor</b> and add a block for code. WordPress calls it Custom HTML; other
+        builders call it Embed, Code or HTML.</li>
+      <li><b>Paste, save and publish.</b> Some website builders allow code only on certain plans.</li>
+      <li><b>Open the page on your own phone.</b> Turn the model, then scroll past it.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="h-3">
+    <div class="an">03 · Choose well</div>
+    <h2 class="dsp" id="h-3">What to ask before you pick a tool</h2>
+    <ul class="nots">
+      <li><span><b>Does it start from my PDF,</b> or do I have to draw the house again?</span></li>
+      <li><span><b>Can I correct it?</b> A window in the wrong place should take you a minute, not an email.</span></li>
+      <li><span><b>What does hosting cost,</b> and what happens to the 3D if I stop paying?</span></li>
+      <li><span><b>Does the page stay quick?</b> Best if it shows a picture first and loads the 3D only when pressed.</span></li>
+      <li><span><b>Does it work without an app</b> on a buyer’s phone?</span></li>
+    </ul>
+  </section>
+  <section aria-labelledby="h-4">
+    <div class="an">04 · 2D or 3D</div>
+    <h2 class="dsp" id="h-4">Show both</h2>
+    <p>The two answer different questions. A 2D plan gives the sizes at a glance and works in print and in a listing. A 3D view
+      shows how the rooms connect. Put the 2D plan first on the page and the 3D under it.</p>
+  </section>
+  <section aria-labelledby="h-5">
+    <div class="an">05 · With StyloPlan</div>
+    <h2 class="dsp" id="h-5">The 3D comes with the floor plan</h2>
+    <p>Upload the plan, confirm the rooms and sizes, and make the image. The 3D is built from it: walls, windows, doors and
+      stairs, read from your drawing. You look over the windows and doors, then copy a link or the code. There is no hosting
+      fee, and it stays up as long as your account does.</p>
+    <p>It is a clean model of the layout, not a photorealistic tour, and fittings such as counters stay on the floor as your plan draws them.</p>
+    <p>The first floor is free, with a small StyloPlan mark and no card. After that it is
+      <span class="num">$8.63</span> to <span class="num">$12.50</span> a floor, bought once; credits never expire.</p>
+    <a class="go" href="projects.html?start">Try it on your own plan</a>
+  </section>
+  <section aria-labelledby="h-6">
+    <div class="an">06 · More</div>
+    <h2 class="dsp" id="h-6">Related questions</h2>
+    <ul class="more">
+      <li><a href="architect-plan-to-marketing-floor-plan.html">Turn an architect’s plan into a marketing floor plan</a></li>
+      <li><a href="convert-floor-plan-to-3d.html">Convert a floor plan to 3D</a></li>
+      <li><a href="market-a-home-before-its-built.html">Market a home before it’s built</a></li>
+      <li><a href="guide.html">Which floor plan file to send</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="sheet num" style="padding:22px 24px;font-size:11.5px;color:var(--ink-3);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <span>© <span data-year>2026</span> StyloPlan</span><script>/* The year turns over by itself; never earlier than the year this was written. */document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=Math.max(2026,new Date().getFullYear())})</script>
+    <a href="mailto:support@styloplan.com" style="color:var(--ink-3);display:inline-flex;align-items:center;
+      min-height:44px;padding:0 4px;margin:-13px -4px">support@styloplan.com</a>
+<a href="index.html" style="color:var(--ink-3);display:inline-flex;align-items:center;
+      min-height:44px;padding:0 4px;margin:-13px -4px">styloplan</a>
+  </div>
+</footer>
+</body>
+</html>

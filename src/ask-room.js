@@ -1,0 +1,3 @@
+export function askEmail(t){const n=String(t??"").trim();return n.length<=254&&/^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$/.test(n)?n:""}export function askSetting(t){const n=t?.floors?.find(e=>e.ask)?.ask;return{on:n?.on===!0,email:askEmail(n?.email)}}export function askOf(t){const{on:n,email:e}=askSetting(t);return n&&e?{email:e}:null}export function askHref({email:t,home:n,room:e,dim:o}){const r=askEmail(t);if(!r)return"";const a=n?` in ${n}`:"",s=[n,e].filter(Boolean).join(": "),i=`Hi, I have a question about the ${e}${o?` (${o})`:""}${a}.\r
+\r
+`;return`mailto:${encodeURIComponent(r).replace("%40","@")}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(i)}`}

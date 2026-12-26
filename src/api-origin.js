@@ -1,0 +1,1 @@
+export const API_ORIGIN="https://sijpjnejuqxtmkmmklhm.supabase.co/functions/v1/api",BUILT_CONFIG={supabaseUrl:"https://sijpjnejuqxtmkmmklhm.supabase.co",supabaseAnonKey:"sb_publishable_8I9TgQH_13m6t1qfwti54g_ofHUm_Ek"},apiUrl=s=>`${API_ORIGIN}${s}`;

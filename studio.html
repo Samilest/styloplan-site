@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com 'sha256-Jc/isErUVHsRyR9GIOytXHQlUplZJfqXpIAOX5PtyHA=' 'sha256-i2g3vIBZfYBCjqlbgtUcqhtwHpHrvlH0gfXzumK74c0=' 'sha256-fXMsWQMkL8zo3PYoBkQ5QqkKyN6MUv0qvjy0oO71eeo=' 'sha256-VEkjxLJawlN0eNDgd9XtrWSX7uOBfJDi+kcVtnM1B34=' 'sha256-q75e7DZHem7r4MDMZqNpr7VDsCThGEKPxsdMm5ufZ4Q=' 'sha256-tTAKG79B0yT6HiUtfq4BJqRemmgrSLF5pDRsM8qBYsw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co; connect-src 'self' data: blob: https://sijpjnejuqxtmkmmklhm.supabase.co wss://sijpjnejuqxtmkmmklhm.supabase.co; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+
+<script>(function(){try{if(window.top===window.self||window.top.location.origin===location.origin)return}catch(e){}document.documentElement.style.setProperty("display","none","important");try{window.top.location.replace(location.href)}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Studio · StyloPlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;600;700&family=Inter:wght@400;600;700&family=Montserrat:wght@400;600;700&family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Lato:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./src/ui.css?v=de04f7a694b2">
+<script>try{var t=localStorage.getItem("pr-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
+<style>
+  
+  body { --page-max: 1600px; }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 24px; padding: 8px 24px 32px;
+         align-items: start; }
+  .panel + .panel { margin-top: 16px; }
+  
+  #historyPanel[hidden] { display: none; }
+  .brand-sum { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; align-items: center; margin: 0 0 12px; font-size: 13px; }
+  .brand-sum dt { color: var(--ink-2); }
+  .brand-sum dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  .brand-sum .sw-dot { display: inline-block; width: 20px; height: 20px; border-radius: 4px; margin-right: 8px; vertical-align: middle;
+                       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+  #brandMore { margin-top: 12px; }
+  .brand-sum .flag { color: var(--warn); }
+  .fx-note { padding: 0; }
+  #checkPanel[hidden] { display: none; }
+  .wrong-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                          cursor: pointer; list-style: none; }
+  .wrong-fold > summary::-webkit-details-marker { display: none; }
+  .wrong-fold > summary h3 { margin: 0; }
+  .wrong-fold > summary::after { content: ''; flex: none; width: 7px; height: 7px; margin-right: 4px;
+                                 border-right: 1.5px solid var(--ink-2); border-bottom: 1.5px solid var(--ink-2);
+                                 transform: translateY(-2px) rotate(45deg); transition: transform var(--d-micro) var(--ease); }
+  .wrong-fold[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+  .wrong-fold[open] > summary { margin-bottom: 8px; }
+  .wrong-fold > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  @media (pointer: coarse) { .wrong-fold > summary { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .wrong-fold > summary::after { transition: none; } }
+  #checkPanel .fx-note b { display: block; margin: 0 0 4px; }
+  #checkPanel .fx-list .fx-acts .btn { padding-inline: 8px; }
+  .fx-note[hidden] { display: none; }
+  .sweep-handle.marks-shown .sweep-hint { display: none; }
+  .fx-note b { font-size: 15px; }
+  .fx-note p { margin: 4px 0 8px; max-width: 64ch; }
+  .fx-note .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fx-list { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  
+  
+  
+  .fx-list li { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 6px; }
+  .fx-list .fx-what { flex: 1 1 120px; }
+  .fx-list .fx-acts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin-left: auto; }
+  .fx-list .fx-what { font-size: var(--t-15); font-weight: 600; min-width: 0; line-height: 1.3; }
+  
+  .fx-list .fx-what .fx-room { display: block; font-size: 13px; font-weight: 400; color: var(--ink-2); }
+  .fx-list .fx-ok { min-width: 32px; padding-inline: 8px; }
+  
+  .fx-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 4px 0 12px; }
+  .fx-top[hidden], .fx-top > [hidden] { display: none; }
+  #checkPanel .fx-note:not([hidden]) ~ .wrong-fold { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .wr-free { margin: 0 0 4px; font-size: 13px; }
+  .fx-list .fx-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; flex: none;
+                   background: var(--fx-ring); color: #16181B; font: 700 12px Archivo, system-ui, sans-serif; }
+  .fx-list .fx-room { font-size: var(--t-15); font-weight: 600; }
+  .fx-list .fx-why { font-size: 13px; color: var(--ink-2); }
+  .fx-foot { margin: 0 0 8px; }
+  
+  
+  .wr-list { display: flex; flex-direction: column; margin: 4px -12px 8px; }
+  .wr-list > div[hidden] { display: none; }
+  
+  .wr-opt { display: grid; grid-template-columns: minmax(0, 1fr) 12px; gap: 4px 12px; align-items: center;
+            width: 100%; box-sizing: border-box; padding: 12px; text-align: left; white-space: normal;
+            border: 1px solid transparent; border-radius: 4px; background: none; color: var(--ink);
+            font: inherit; text-decoration: none; cursor: pointer; }
+  .wr-list > * + * .wr-opt, .wr-list > .wr-opt + .wr-opt, .wr-list > div + .wr-opt { border-top-color: var(--line); }
+  .wr-opt:hover { background: var(--surface-2); border-color: var(--line-strong); }
+  .wr-opt:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .wr-opt b { font-size: var(--t-15); font-weight: 600; min-width: 0; }
+  .wr-opt small { grid-column: 1; min-width: 0; color: var(--ink-2); font-size: 13px; line-height: 1.45; }
+  .wr-tag { grid-row: 3; grid-column: 1; justify-self: start; margin-top: 4px; font: 500 11px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+            padding: 3px 8px; border-radius: 3px; white-space: nowrap;
+            color: var(--ink-2); background: color-mix(in oklab, var(--ink) 9%, transparent); }
+  .wr-tag--paid { color: var(--paid-ink); background: var(--paid); }
+  .wr-tag[hidden] { display: none; }
+  .wr-chev { grid-row: 1 / 4; grid-column: 2; width: 7px; height: 7px; border-right: 1.5px solid var(--ink-2);
+             border-bottom: 1.5px solid var(--ink-2); transform: rotate(-45deg); }
+  #fxUndoBtn { margin: 0 0 8px; }
+  #fxUndoBtn[hidden] { display: none; }
+  :root { --fx-ring: #E8A33A; }
+  
+  aside > #historyPanel[hidden]:first-child + .panel { margin-top: 0; }
+  .hist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .hist li { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center;
+             padding: 8px; border-radius: 4px; }
+  .hist li.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  
+  .hist li { position: relative; }
+  .hist li > .btn { position: static; }
+  .hist li > .btn::after { content: ""; position: absolute; inset: 0; border-radius: 4px; }
+  .hist li:not(.on):hover { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+  .hist img { width: 56px; height: 56px; object-fit: contain; border-radius: 2px; display: block; background: var(--line); }
+  .hist b { display: block; font-size: var(--t-15); font-weight: 600; }
+  .hist small { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .hist .in-use, .cmp .in-use { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .08em;
+                  text-transform: uppercase; color: var(--ink-2); }
+  #compareBtn { margin-top: 8px; }
+  
+  dialog.cmp { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px 32px;
+               border: 0; border-radius: 0; box-sizing: border-box; background: #0C0D0E; color: #ECEAE5; }
+  dialog.cmp[open] { display: flex; flex-direction: column; gap: 16px; }
+  dialog.cmp::backdrop { background: #0C0D0E; }
+  .cmp-head { display: flex; align-items: center; gap: 16px; }
+  .cmp-head h2 { margin: 0; font: 600 18px Archivo, system-ui, sans-serif; color: inherit; }
+  .cmp-count { flex: 1; color: #A8A49C; font-size: var(--t-15); }
+  .cmp-row { flex: 1; min-height: 0; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+             overscroll-behavior-x: contain; scrollbar-width: none; outline: none; }
+  .cmp-row::-webkit-scrollbar { display: none; }
+  .cmp-row figure { margin: 0; flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 12px; scroll-snap-align: start; }
+  
+  .cmp-pic { flex: 0 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .cmp-pic img { border-radius: 2px; }
+  .cmp-pic img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .cmp-row figcaption { display: flex; align-items: center; gap: 12px; min-height: 36px; }
+  .cmp-row figcaption span { flex: 1; min-width: 0; }
+  .cmp-row figcaption small { color: #A8A49C; font-size: 13px; margin-left: 6px; }
+  .cmp .in-use { color: #A8A49C; }
+  .cmp-foot { margin: 0; text-align: center; color: #A8A49C; font-size: 13px; }
+  @media (max-width: 767px) {
+    dialog.cmp { padding: 16px; }
+    .cmp-row { gap: 16px; }
+    .cmp-row figure { flex: 0 0 100%; }
+    .cmp-foot { display: none; }
+  }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  
+  .roles { display: block; margin-top: 12px; border: 1px solid var(--line);
+           border-radius: var(--r-ctl); overflow: hidden; background: var(--surface); }
+  .roles > div { display: flex; align-items: center; gap: 12px; padding: 8px 12px; }
+  .roles > div + div { border-top: 1px solid var(--line); }
+  .roles label { flex: 1; display: block; margin: 0; font-size: var(--t-13); color: var(--ink); }
+  
+  .roles .sw { position: relative; width: 24px; height: 24px; flex: none;
+               border: 1px solid var(--line-strong); border-radius: 5px;
+               overflow: hidden; cursor: pointer; }
+  .roles .sw input[type=color] {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    padding: 0; margin: 0; border: 0; background: none; opacity: 0; cursor: pointer;
+  }
+  
+  .roles .sw:focus-within {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .roles .sw input[type=color]:focus,
+  .roles .sw input[type=color]:focus-visible { outline: none; }
+  
+  .roles .hex {
+    width: 88px; flex: none; padding: 4px 8px; text-align: right;
+    font-family: var(--mono); font-size: 12px; text-transform: uppercase;
+  }
+  .roles .hex.bad { border-color: var(--err); color: var(--err); }
+  .sw { display: flex; border-radius: 3px; overflow: hidden; }
+  .sw i { width: 10px; height: 22px; display: block; }
+  label.fld { display: block; font-size: var(--t-12); color: var(--ink-2); margin: 12px 0 4px; }
+  #preview { width: 100%; display: block; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  
+  #renderNote { font-size: 12px; color: var(--ink-2); }
+  #renderNote.ok   { color: var(--ok); }
+  #renderNote.warn { color: var(--warn); }
+  #renderNote.err  { color: var(--err); }
+  
+  
+  
+  
+  #renderProgress {
+    position: absolute; inset: 0; display: grid; place-content: center; gap: 14px;
+    justify-items: center; text-align: center;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    opacity: 0; visibility: hidden; transition: opacity .24s ease, visibility 0s linear .24s;
+    z-index: 4; pointer-events: none; border-radius: inherit;
+  }
+  #renderProgress.on { opacity: 1; visibility: visible; transition: opacity .24s ease; }
+  #renderProgress #rpStage { font: 500 11px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  #renderProgress .rp-meta { font: 400 11px/1 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: .08em; color: var(--cube); font-variant-numeric: tabular-nums; }
+  #renderProgress #rpAttempt:empty { display: none; }
+  
+  #renderProgress .rp-draft { display: none; }
+  #renderProgress.corner { inset: 12px auto auto 12px; display: flex; align-items: center; gap: 10px;
+    padding: 6px 12px 6px 6px; background: color-mix(in srgb, var(--bg) 92%, transparent);
+    border: 1px solid var(--line); border-radius: 4px; }
+  #renderProgress.corner .loadcube { transform: scale(.46); margin: -14px; }
+  #renderProgress.draft .rp-draft { display: inline; font: 600 11px/1.4 'IBM Plex Mono', ui-monospace, monospace;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--cube); }
+  #renderProgress .hint { display: none; }   
+  
+  #renderProgress { --cube: #B89A56; }
+  :root[data-theme="dark"] #renderProgress { --cube: #D1B678; }
+  #renderProgress .loadcube { position: relative; display: block; width: 52px; height: 52px; order: -1; margin-bottom: 4px;
+    color: var(--cube); transform-origin: 26.00px 24.70px; animation: lcTurn 26.4s infinite; }
+  #renderProgress .loadcube i { position: absolute; display: block; height: 1.25px; margin-top: -.625px; transform-origin: 0 50%; }
+  #renderProgress .loadcube i > b { display: block; height: 100%; transform-origin: 0 50%; animation: 4.4s linear infinite both; }
+  #renderProgress .loadcube i > b > b { display: block; height: 100%; background: currentColor; border-radius: 1px; transform-origin: 100% 50%; animation: 4.4s linear infinite both; }
+  #renderProgress .loadcube i.bk { opacity: .45; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4.6px); }
+  @keyframes lcD0{0%,0%{transform:scaleX(0)}9.778%,100%{transform:scaleX(1)}}@keyframes lcE0{0%,67.045%{transform:scaleX(1)}74.868%,100%{transform:scaleX(0)}}
+  @keyframes lcD1{0%,9.778%{transform:scaleX(0)}12.611%,100%{transform:scaleX(1)}}@keyframes lcE1{0%,74.868%{transform:scaleX(1)}77.134%,100%{transform:scaleX(0)}}
+  @keyframes lcD2{0%,12.611%{transform:scaleX(0)}14.432%,100%{transform:scaleX(1)}}@keyframes lcE2{0%,77.134%{transform:scaleX(1)}78.591%,100%{transform:scaleX(0)}}
+  @keyframes lcD3{0%,14.432%{transform:scaleX(0)}15.826%,100%{transform:scaleX(1)}}@keyframes lcE3{0%,78.591%{transform:scaleX(1)}79.706%,100%{transform:scaleX(0)}}
+  @keyframes lcD4{0%,15.826%{transform:scaleX(0)}17.045%,100%{transform:scaleX(1)}}@keyframes lcE4{0%,79.706%{transform:scaleX(1)}80.682%,100%{transform:scaleX(0)}}
+  @keyframes lcD5{0%,17.045%{transform:scaleX(0)}18.265%,100%{transform:scaleX(1)}}@keyframes lcE5{0%,80.682%{transform:scaleX(1)}81.658%,100%{transform:scaleX(0)}}
+  @keyframes lcD6{0%,18.265%{transform:scaleX(0)}19.658%,100%{transform:scaleX(1)}}@keyframes lcE6{0%,81.658%{transform:scaleX(1)}82.772%,100%{transform:scaleX(0)}}
+  @keyframes lcD7{0%,19.658%{transform:scaleX(0)}21.48%,100%{transform:scaleX(1)}}@keyframes lcE7{0%,82.772%{transform:scaleX(1)}84.229%,100%{transform:scaleX(0)}}
+  @keyframes lcD8{0%,21.48%{transform:scaleX(0)}24.313%,100%{transform:scaleX(1)}}@keyframes lcE8{0%,84.229%{transform:scaleX(1)}86.496%,100%{transform:scaleX(0)}}
+  @keyframes lcD9{0%,24.313%{transform:scaleX(0)}34.091%,100%{transform:scaleX(1)}}@keyframes lcE9{0%,86.496%{transform:scaleX(1)}94.318%,100%{transform:scaleX(0)}}
+  @keyframes lcTurn{7.386%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}10.417%{transform:rotate(60deg);animation-timing-function:linear}24.053%{transform:rotate(60deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}27.083%{transform:rotate(120deg);animation-timing-function:linear}40.72%{transform:rotate(120deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}43.75%{transform:rotate(180deg);animation-timing-function:linear}57.386%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}60.417%{transform:rotate(240deg);animation-timing-function:linear}74.053%{transform:rotate(240deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}77.083%{transform:rotate(300deg);animation-timing-function:linear}90.72%{transform:rotate(300deg);animation-timing-function:cubic-bezier(.65,0,.35,1)}93.75%{transform:rotate(360deg);animation-timing-function:linear}0%{transform:rotate(0deg);animation-timing-function:linear}100%{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce) {
+    #renderProgress .loadcube, #renderProgress .loadcube b { animation: none; }
+  }
+  
+  
+  
+  .fmt-pick { display: flex; gap: var(--s-2); flex-wrap: wrap; min-width: 0; }
+  
+  .fmt-pick .look-toggle { margin-left: var(--s-2); }
+  .fmt-tabs { display: flex; gap: 0; min-width: 0; background: var(--surface);
+              border: 1px solid var(--line-strong); border-radius: var(--r-ctl); overflow: hidden; }
+  .fmt-tabs button { min-width: 0; border: 0; border-radius: 0; }
+  .fmt-tabs button + button { border-left: 1px solid var(--line-strong); }
+  .fmt-tabs > .glider { border-radius: 0; }
+  
+  .fmt-tabs > .glider { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .fmt-tabs > button.active { color: var(--accent); }
+  
+  .fmt-bar { display: flex; gap: var(--s-3); align-items: baseline; justify-content: space-between;
+             flex-wrap: wrap; margin-bottom: var(--s-3); }
+  
+  .render-side { display: flex; flex-direction: column; gap: var(--s-2); margin-left: auto; min-width: 0; }
+  .render-act { display: flex; justify-content: flex-end; }
+  
+  .render-info { contain: inline-size; min-width: 20rem; border: 1px solid var(--line);
+                 border-radius: var(--r-ctl); background: var(--surface-2); }
+  .render-info > summary { display: flex; align-items: center; gap: var(--s-2);
+                           padding: var(--s-1) var(--s-3); min-height: 32px; cursor: pointer;
+                           font-size: var(--t-12); color: var(--ink-2); list-style: none; }
+  .render-info > summary::-webkit-details-marker { display: none; }
+  .render-info > summary:hover { color: var(--ink); }
+  .render-info > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .ri-icon { position: relative; flex: none; display: inline-grid; place-items: center;
+             width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor;
+             font: 700 var(--t-11)/1 var(--sans); }
+  
+  .ri-dot { position: absolute; top: -3px; right: -4px; width: 8px; height: 8px; border-radius: 50%;
+            background: var(--accent); box-shadow: 0 0 0 2px var(--surface-2); }
+  .ri-label { flex: 1; }
+  .ri-chev { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+             transform: translateY(-2px) rotate(45deg); transition: transform var(--d-micro) var(--ease); }
+  .render-info[open] .ri-chev { transform: translateY(1px) rotate(-135deg); }
+  .ri-body { padding: 0 var(--s-3) var(--s-2); font-size: var(--t-12); line-height: 1.5; color: var(--ink-2); }
+  .ri-body #renderNote { margin-top: var(--s-2); min-height: 0; }
+  .ri-body #renderNote:empty { display: none; }
+  @media (pointer: coarse) { .render-info > summary { min-height: 44px; } }
+  @media (prefers-reduced-motion: reduce) { .ri-chev { transition: none; } }
+  
+  @media (max-width: 900px) {
+    .fmt-bar { flex-direction: column; align-items: stretch; }
+    .fmt-bar > * { width: 100%; }
+    .fmt-tabs button { flex: 1 1 0; padding: 0 var(--s-2); }
+    .render-act > * { flex: 1 1 auto; }
+    .render-info { min-width: 0; }
+    .render-group { justify-content: center; }
+    
+    .render-group { flex-wrap: wrap; }
+    .render-group > .btn { flex: 1 1 auto; }
+    
+    .render-group > #rerenderBtn { flex: 0 0 auto; margin-left: auto; }
+    
+    .fmt-pick { align-items: center; gap: 8px 12px; }
+    .fmt-pick > .fmt-tabs { flex: 1 0 100%; }
+    .fmt-pick .look-toggle { margin-left: 0; }
+    
+    .panel:has(> .fmt-bar #renderGroup:not([hidden])):has(#renderInfo:not(.news, .told)) { display: flex; flex-direction: column; }
+    .panel:has(> .fmt-bar #renderGroup:not([hidden])):has(#renderInfo:not(.news, .told)) :is(.fmt-bar, .render-side) { display: contents; }
+    .panel:has(> .fmt-bar #renderGroup:not([hidden])) .fmt-pick { margin-bottom: 8px; }
+    .panel:has(> .fmt-bar #renderGroup:not([hidden])):has(#renderInfo:not(.news, .told)) .render-act { margin-bottom: 12px; }
+    .panel:has(> .fmt-bar #renderGroup:not([hidden])) #renderInfo:not(.news, .told) { order: 5; margin-top: 12px; }
+  }
+  
+  .render-group { display: flex; gap: 8px; align-items: center; }
+  
+  @media (min-width: 901px) {
+    .render-group { flex: 1 1 auto; }
+    .render-group > .btn:not(#rerenderBtn) { flex: 1 1 0; }
+    .render-group:has(> #open3d:not([hidden])) { display: grid; grid-template-columns: 1fr 1fr auto; }
+    
+    .render-group > .btn:not(#rerenderBtn) { padding-inline: 10px; }
+    .render-group > .btn { white-space: nowrap; }
+  }
+  
+  #toExport { anchor-name: --dl; }
+  .dl-chev { display: inline-block; width: 7px; height: 7px; margin: -4px 0 0 8px; vertical-align: middle;
+             border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg); }
+  .dl-menu { margin: auto; padding: 4px; min-width: 248px; border: 1px solid var(--line); border-radius: var(--r-ctl);
+             background: var(--surface); color: var(--ink); box-shadow: var(--e-2); }
+  .dl-menu button:not(.btn-link) { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 44px;
+             padding: 8px 12px; border: 0; border-radius: var(--r-chip); background: transparent; color: var(--ink); text-align: left; cursor: pointer; font: inherit; }
+  .dl-menu button:not(.btn-link):hover, .dl-menu button:not(.btn-link):focus-visible { background: var(--neutral-soft); }
+  .dl-menu b { font-size: var(--t-15); font-weight: 600; }
+  .dl-menu span { font-size: 12px; color: var(--ink-2); }
+  .dl-menu .dl-sep { margin-top: 4px; border-top: 1px solid var(--line); border-radius: 0 0 var(--r-chip) var(--r-chip); }
+  .dl-menu button:disabled { opacity: .55; cursor: default; }
+  .dl-foot { margin: 4px 0 0; padding: 8px 12px; max-width: 300px; border-top: 1px solid var(--line);
+             font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+  @supports (anchor-name: --a) {
+    .dl-menu { position-anchor: --dl; position-area: block-end span-inline-end; margin: 4px 0 0;
+               position-try-fallbacks: block-end span-inline-start, block-start span-inline-end; }
+  }
+  
+  #labelTurn button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  
+  
+  .ai-note { border: 1px solid var(--line); border-radius: var(--r-ctl);
+    padding: 8px 12px; background: var(--surface-2); }
+  .ai-note > summary { cursor: pointer; font-size: var(--t-13); color: var(--ink-2);
+    list-style: none; }
+  .ai-note > summary::-webkit-details-marker { display: none; }
+  
+  .ai-note > summary::before { content: '\203A'; display: inline-block;
+    margin-right: 6px; transition: transform var(--d-micro) var(--ease); }
+  .ai-note[open] > summary::before { transform: rotate(90deg); }
+  .ai-note > summary:hover { color: var(--ink); }
+  @media (prefers-reduced-motion: reduce) { .ai-note > summary::before { transition: none; } }
+  
+  
+  .canvas-wrap { position: relative; margin-inline: auto; --shape: 10; max-width: max(640px, calc((100dvh - 120px) * var(--shape))); }
+  .render-group .btn--quiet { border: 1px solid var(--line-strong); }
+  .render-group .btn--quiet:hover,
+  .render-group .btn--quiet:focus-visible { border-color: var(--ink-3); }
+  
+  .scope-head { display: flex; flex-direction: column; gap: 1px; margin: 0 0 4px;
+                padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .scope-head b { font-size: var(--t-13); font-weight: 600; color: var(--ink); }
+  .scope-head span { font-size: 11px; color: var(--ink-2); }
+  .logo-row { display: flex; gap: 8px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  .logo-row input[type=file] { flex: 1; min-width: 120px; font-size: var(--t-12); }
+  #bLogoPreview { height: 30px; max-width: 96px; object-fit: contain;
+                  border: 1px solid var(--line); border-radius: 4px;
+                  padding: 4px; background: #fff; }
+  
+  .linkbtn { font-size: 12px; color: var(--accent); text-decoration: none; }
+  .linkbtn:hover { text-decoration: underline; }
+  
+  
+  
+  #rerenderBtn { min-height: 32px; padding: 0 12px; font-weight: 600; font-size: 13px; }
+  @media (pointer: coarse) { #rerenderBtn { min-height: 44px; } }
+  
+  :root { --idle: #211E19; --idle-ink: #FFFFFF; --idle-edge: #000000; --idle-press: #3A3630; }
+  :root[data-theme="dark"] { --idle: #111315; --idle-ink: #ECEAE5; --idle-edge: #2E3236; --idle-press: #23262A; }
+  
+  
+  
+  
+  #renderBtn { min-height: 36px; padding: 0 16px; font-weight: 600; min-width: 20rem; }
+  @media (max-width: 760px) { #renderBtn { min-width: 0; width: 100%; } }
+  
+  @media (pointer: coarse) { #renderBtn { min-height: 44px; } }
+  
+  .canvas-wrap { position: relative; }
+  
+  #renderBtn:not([disabled]) { animation: render-breathe 4.8s ease-in-out infinite; }
+  #renderBtn:hover, #renderBtn:focus-visible { animation: none; }
+  @keyframes render-breathe {
+    0%, 32%, 100% { background: var(--idle); color: var(--idle-ink); border-color: var(--idle-edge); }
+    50%, 82% { background: var(--paid); color: var(--paid-ink); border-color: var(--paid-edge); }
+  }
+  @media (prefers-reduced-motion: reduce) { #renderBtn { animation: none !important; } }
+  
+  .brand-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0 0 12px; padding: 12px 16px;
+                font-size: 13px; color: var(--ink-2); border: 1px solid var(--line); border-radius: var(--r-ctl); }
+  .brand-hint[hidden] { display: none; }
+  .brand-hint__say { flex: 1 1 200px; }
+  .brand-hint b { display: block; color: var(--ink); font-weight: 600; }
+  .brand-hint input[type="text"] { flex: 1 1 180px; width: auto; min-width: 0; max-width: 280px; margin: 0; }
+  .brand-hint .row { margin: 0; gap: 8px; align-items: center; flex: none; }
+  @media (max-width: 560px) { .brand-hint input[type="text"] { max-width: none; flex-basis: 100%; } }
+  
+  
+  .preview-state { display: flex; gap: var(--s-2); align-items: baseline; flex-wrap: wrap;
+                   font-size: var(--t-13); line-height: 1.45; color: var(--ink-2);
+                   margin-bottom: 8px; }
+  .behind-line { display: flex; gap: 12px; align-items: center;
+                 font-size: var(--t-15); line-height: 1.45; color: var(--ink); padding: 12px; margin-bottom: 8px; border-radius: 4px;
+                 background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .preview-state b { font-weight: 600; color: var(--ink); }
+  
+  #preview { cursor: default; }
+  #preview.grabbable { cursor: grab; }
+  #preview.grabbing { cursor: grabbing; }
+  
+  #preview.brushing { cursor: none; touch-action: none; }
+  
+  #preview.brush-pick { cursor: zoom-in; outline: 2px solid var(--accent); outline-offset: -2px; }
+  .brush-pick-hint { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 5;
+    display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box;
+    padding: 8px 8px 8px 14px; background: var(--surface); color: var(--ink); border: 1px solid var(--accent);
+    border-radius: 4px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); font-size: 13px; line-height: 1.35; }
+  .brush-pick-hint[hidden] { display: none; }
+  
+  .brush-pick-hint { pointer-events: none; }
+  .brush-pick-hint button { pointer-events: auto; }
+  .brush-pick-hint b { display: block; font-weight: 600; font-size: var(--t-15); }
+  .brush-pick-hint span { color: var(--ink-2); }
+  
+  @media (max-width: 600px) {
+    .brush-pick-hint { position: static; transform: none; width: 100%; max-width: none; margin-bottom: 8px; }
+  }
+  #preview.boxing { cursor: crosshair; touch-action: none; }
+  #preview.brush-look { cursor: grab; touch-action: none; }
+  #preview.brush-pan { cursor: grab; }
+  #preview.brush-panning { cursor: grabbing; }
+  
+  .brush-mode { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .brush-mode[hidden] { display: none; }
+  .brush-mode button { font: inherit; font-size: 13px; padding: 6px 12px; min-height: 32px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+  .brush-mode button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+  @media (pointer: coarse) { .brush-mode button { min-height: 44px; } }
+  .sweep-handle.brush-off { display: none !important; }
+  
+  .brush-bar { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 50;
+    display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; width: max-content; max-width: calc(100% - 24px);
+    padding: 8px 8px 8px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+    border-radius: 4px; box-shadow: 0 6px 20px rgba(0, 0, 0, .35); font-size: 13px; }
+  .brush-bar[hidden], .brush-bar [hidden] { display: none; }
+  .brush-bar b { font-weight: 600; }
+  .brush-bar label { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+  .brush-bar input[type=range] { width: 80px; }
+  .tool { margin-top: 12px; padding: 16px; background: var(--paper); border-radius: var(--r-ctl); display: none; }
+  .tool.open { display: block; }
+  
+  #labelTool.open { position: fixed; z-index: 40; bottom: 20px; left: 50%;
+    transform: translateX(-50%); width: min(420px, calc(100vw - 32px));
+    margin-top: 0; box-shadow: 0 10px 34px rgba(0,0,0,.22);
+    border: 1px solid var(--line); }
+  .tool h4 { margin: 0 0 8px; font-size: 11px; font-weight: 600; letter-spacing: .09em;
+             text-transform: uppercase; color: var(--accent); }
+  .tool .grow { flex: 1; }
+  #labelToolName { font-weight: 600; font-size: 13px; }
+</style>
+<!-- modulepreload, written by tools/build-site.mjs -->
+<link rel="modulepreload" href="./src/ask.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/supabase-client.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/api-origin.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/google-signin.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/project-look.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/artifacts.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/palettes.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/look-memory.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/theme3d.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/chrome.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/floor-context.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/store.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/house-style.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/versions.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/listing.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/auth-ui.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/captcha.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/buy.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/packs.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/events.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/compositor.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/formats.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/footer.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/spec-strip.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/patch.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/plan-trim.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/ink.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/recolour.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/text-runs.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/xmp.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/stamp.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/text-guard.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/pdf.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/glide.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/sweep-fit.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/registration.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/label-frame.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/fit-cache.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/build-id.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/model3d/read-cache.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/eraser.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/plan-colours-ui.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/garage.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/room-guide.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-style.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-plan.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/l1-client.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/mock-l1.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/sample-project.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/aspect.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/sheet-part.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/api.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/credit-jobs.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/style-client.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/anchors.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/direction-letters.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/baked-text.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/refused-places.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/hatch-guard.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/render-history.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/render-keep.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/fixture-check.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/erase-shape.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/report-ui.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/cloud-artifacts.js?v=de04f7a694b2" fetchpriority="low">
+<link rel="modulepreload" href="./src/review/stage-math.js?v=de04f7a694b2" fetchpriority="low">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="app-header"></header>
+<script>/* THE HEADER AS IT WAS WHEN THE LAST PAGE WAS LEFT, in this page's first frame (keepHeader, src/chrome.js). */(function(){try{var h=document.querySelector("header.app-header"),s=JSON.parse(sessionStorage.getItem("pr.header")||"null");if(!h||!s||h.firstChild)return;var q=new URLSearchParams(location.search),f=location.pathname.split("/").pop()||"index.html";if(f==="index.html")f="projects.html";h.className=s.cls;h.innerHTML=s.html;if(s.floor!==(q.get("p")||"")+"/"+(q.get("f")||""))h.querySelectorAll(".crumbs,.pipeline").forEach(function(n){n.remove()});h.querySelectorAll(".pipeline a[data-href]").forEach(function(a){a.href=a.getAttribute("data-href");a.removeAttribute("data-href")});h.querySelectorAll(".pipeline a[href],.libnav a").forEach(function(a){if((a.getAttribute("href")||"").split("?")[0]===f)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});var o=s.mark,n=o&&h.querySelector("."+o.bar+" a[aria-current]");if(n&&!matchMedia("(prefers-reduced-motion: reduce)").matches){var b=h.getBoundingClientRect(),r=n.getBoundingClientRect();if(r.width&&Math.abs(r.left-b.left-o.x)>2){var m=document.createElement("i");m.className="nav-slide";m.setAttribute("aria-hidden","true");var E=Math.max(o.w,r.width)*1.25;m.style.cssText="top:"+(r.bottom-2)+"px;width:"+E+"px;transform:translateX("+(b.left+o.x)+"px) scaleX("+o.w/E+")";document.body.appendChild(m);h.classList.add("slide-"+o.bar);m.getBoundingClientRect();var L=r.left,X=r.width,s0=performance.now(),k=s0;m.style.transform="translateX("+L+"px) scaleX("+X/E+")";requestAnimationFrame(function step(){var t=h.querySelector("."+o.bar+" a[aria-current]"),q=t&&t.getBoundingClientRect(),now=performance.now();if(q&&q.width&&(q.left!==L||q.width!==X)){L=q.left;X=q.width;if(X>E){E=X;m.style.width=E+"px"}m.style.transform="translateX("+L+"px) scaleX("+X/E+")";m.style.top=q.bottom-2+"px";k=now}if((now-k<350||!h.hasAttribute("data-drawn")||document.fonts&&document.fonts.status!=="loaded")&&now-s0<2500)requestAnimationFrame(step);else{m.remove();h.classList.remove("slide-"+o.bar)}})}}}catch(e){}})();</script>
+<div class="page-head">
+  <h1>Style &amp; brand</h1>
+  <span class="sub" id="who"></span>
+  <div class="actions">
+    
+  </div>
+</div>
+<main id="main" tabindex="-1">
+  <aside>
+    
+    <section class="panel" id="historyPanel" hidden>
+      <h3>Renders</h3>
+      <div class="subtle" style="margin:-2px 0 8px">Pick the one to use. Switching is free; your exports and 3D use the render in use.</div>
+      <ul id="historyList" class="hist"></ul>
+      <button type="button" class="btn btn--secondary btn--sm" id="compareBtn">Compare side by side</button>
+    </section>
+    
+    <dialog class="look cmp" id="compareDlg" aria-labelledby="cmpTitle">
+      <div class="cmp-head">
+        <h2 id="cmpTitle">Compare renders</h2>
+        <span class="cmp-count" aria-live="polite"></span>
+        <button type="button" class="btn btn--secondary btn--sm" id="cmpClose">Close</button>
+      </div>
+      <div class="cmp-row" tabindex="-1"></div>
+      <p class="cmp-foot">Switching is free. Your exports and 3D use the render in use.</p>
+    </dialog>
+    
+    <dialog class="look cmp" id="refusedDlg" aria-labelledby="refTitle">
+      <div class="cmp-head">
+        <h2 id="refTitle">What was not kept</h2>
+        <span class="cmp-count" id="refCount" aria-live="polite"></span>
+        <button type="button" class="btn btn--secondary btn--sm" id="refClose">Close</button>
+      </div>
+      <div class="cmp-row" tabindex="-1" id="refRow"></div>
+      <p class="cmp-foot" id="refFoot"></p>
+    </dialog>
+    
+    <section class="panel">
+      <h3>This plan</h3>
+      <label class="check"><input type="checkbox" id="labelsOn" checked> Room labels</label>
+      
+      <label class="check"><input type="checkbox" id="specsOn" checked> Beds and baths</label>
+      
+      <div id="hiddenLabels" class="subtle" style="margin-top:8px" hidden></div>
+      <label class="fld" for="titleTxt">Plan title (optional)</label>
+      
+      <input type="text" id="titleTxt" value="" placeholder="e.g. Main Floor">
+    </section>
+
+    <section class="panel" id="brandPanel">
+      <h3>Brand</h3>
+      <div class="subtle" style="margin:-2px 0 8px">From your kit <b id="sumKit">your brand kit</b>. Change it there for every project.</div>
+      
+      <dl class="brand-sum">
+        <dt>Colours</dt><dd id="sumColours"></dd>
+        <dt>Font</dt><dd id="sumFont"></dd>
+        <dt>Footer</dt><dd id="sumFooter"></dd>
+      </dl>
+      <div class="row">
+        <a class="btn btn--secondary btn--sm" id="editKit" href="brandkits.html">Edit kit <span class="go" aria-hidden="true">→</span></a>
+        <span class="grow"></span>
+        <span class="subtle" id="bSaved" aria-live="polite"></span>
+      </div>
+      <details class="more" id="brandMore">
+        <summary>Adjust here</summary>
+        
+        <div class="scope-head"><b>This project</b><span>Free. Your kit sets where they start.</span></div>
+        
+        <label class="fld" id="planColLabel" style="margin-top:0">Plan colours</label>
+        <div id="planCol"></div>
+        <div class="subtle" id="planColNote" style="margin-top:8px"></div>
+      
+      
+      <label class="check" style="margin-top:2px" id="monoLabel"><input type="checkbox" id="monoOn"> Tint the plan in one brand colour</label>
+      <div class="subtle" id="monoLocked" hidden style="margin-top:-2px">Available once the plan is rendered.</div>
+      <div class="roles" id="monoRow" hidden>
+        <div><span class="sw"><input type="color" id="cMono" value="#8A6E4B"></span><label for="cMono">Brand colour</label>
+          <input type="text" id="hMono" class="hex" spellcheck="false" maxlength="7" aria-label="Brand colour code"></div>
+      </div>
+      <div class="subtle" id="monoNote" hidden style="margin-top:8px">The whole plan renders in tints of this colour, from its darkest walls to its lightest paper.</div>
+      <div class="roles" style="margin-top:12px">
+        <div><span class="sw"><input type="color" id="cBg"></span><label for="cBg">Canvas</label>
+          <input type="text" id="hBg" class="hex" spellcheck="false" maxlength="7" aria-label="Canvas colour code"></div>
+        <div><span class="sw"><input type="color" id="cWalls"></span><label for="cWalls">Text</label>
+          <input type="text" id="hWalls" class="hex" spellcheck="false" maxlength="7" aria-label="Text colour code"></div>
+      </div>
+      
+      <div class="row" style="margin-top:10px">
+        <button id="resetPalette" class="btn btn--quiet btn--sm">Reset to brand kit</button>
+      </div>
+        <label class="fld" for="fontSel">Font</label>
+        <select id="fontSel">
+          <option>Inter</option><option>Roboto</option><option>Montserrat</option>
+          <option>DM Sans</option><option>Playfair Display</option><option>Cormorant Garamond</option>
+        </select>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="discOn" checked> Disclaimer line</label>
+        <label class="fld" for="discTxt">Disclaimer text</label>
+        
+        <input type="text" id="discTxt">
+        <div class="scope-head" style="margin-top:20px"><b>Every plan using this kit</b><span id="kitScope">Applies to every plan using this kit</span></div>
+      <label class="fld" for="bLogo">Logo</label>
+      <div class="logo-row">
+        <input type="file" id="bLogo" accept="image/png,image/svg+xml,image/jpeg">
+        <img id="bLogoPreview" alt="" hidden>
+        <button id="bLogoClear" class="btn btn--secondary btn--sm btn--quiet" hidden>Remove</button>
+      </div>
+      <label class="fld" for="bCompany">Company name</label>
+      
+      <input type="text" id="bCompany" placeholder="Leave empty if your logo already has it">
+      <label class="fld" for="bTagline">Contact line</label>
+      <input type="text" id="bTagline" placeholder="Web address, phone, or a strapline">
+      </details>
+    </section>
+
+    
+    <section class="panel" id="checkPanel" hidden>
+    
+    
+    <div class="fx-note" id="fxNote" hidden role="status">
+      <b id="fxTitle"></b>
+      <p class="subtle">The render may have drawn something your drawing does not have. Compare each spot with your plan.</p>
+      <div class="fx-top">
+        <button type="button" class="btn btn--sm" id="fxAgain" hidden>Render again</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="fxKeep">Keep this render</button>
+      </div>
+      
+      <ul class="fx-list" id="fxList"></ul>
+      <p class="subtle fx-foot" id="fxFoot" hidden>Remove fills the spot with the floor around it. It is free, Undo puts it back, and walls and your drawing are never touched.</p>
+    </div>
+    <button type="button" class="btn btn--quiet btn--sm" id="fxUndoBtn" hidden>Undo removal</button>
+    
+    <div class="fx-note" id="fxSkip" hidden role="status">
+      <b>Not checked for added details</b>
+      <p class="subtle" id="fxSkipWhy"></p>
+    </div>
+      <details id="wrongFold" class="wrong-fold">
+      <summary><h3 id="wrongTitle">Something wrong with the image?</h3></summary>
+    
+    <p class="subtle wr-free">Each fix is free unless it says a price.</p>
+    <div class="wr-list">
+      <div id="brushAny" hidden>
+        <button type="button" class="wr-opt" id="brushAnyBtn">
+          <b>Something extra is in the image</b><span class="wr-chev" aria-hidden="true"></span>
+          <small>A piece of wall, a door, furniture or a mark your plan does not have. Paint over it and the floor around it fills in. Walls on your drawing are kept.</small>
+        </button>
+      </div>
+      <a class="wr-opt" id="wrDrawing" href="review.html">
+        <b>A wall, door or window is wrong</b><span class="wr-tag wr-tag--paid" id="wrDrawingTag">1 credit</span><span class="wr-chev" aria-hidden="true"></span>
+        <small>Fixed on the drawing in Review, then the image is made again from it.</small>
+      </a>
+      <a class="wr-opt" id="wrLabels" href="review.html">
+        <b>A room name or size is wrong</b><span class="wr-chev" aria-hidden="true"></span>
+        <small>Fixed in Review. Names are laid on top of the image, so nothing is drawn again.</small>
+      </a>
+      
+      <div id="wrReportRow" hidden>
+        <button type="button" class="wr-opt" id="wrReport">
+          <b>Report a problem</b><span class="wr-chev" aria-hidden="true"></span>
+          <small>Show us where and say what. We read every report.</small>
+        </button>
+      </div>
+    </div>
+    
+    <details class="ai-note" id="aiNote" hidden style="margin-top:12px">
+      <summary>What to check on this render</summary>
+      <p class="subtle" style="margin:6px 0 0">
+        The image is drawn from the drawing you confirmed. Compare it with your
+        plan, and look for:
+      </p>
+      <ul class="subtle" style="margin:6px 0 0; padding-left:18px">
+        <li>a stair, closet or small room merged into the space beside it</li>
+        <li>a car drawn anywhere that is not a garage</li>
+        <li>a window or door that has moved, or is missing</li>
+        <li>anything in a room that is not on your plan</li>
+      </ul>
+      <p class="subtle" style="margin:6px 0 0">
+        Room names, dimensions and your branding are added by us afterwards, so
+        those always match what you confirmed. If the plan itself is not right,
+        fix the drawing in Review, then render again.
+      </p>
+    </details>
+      </details>
+    </section>
+
+  </aside>
+
+  <section class="panel">
+    
+    <div class="fmt-bar">
+      <div class="fmt-pick">
+        <div class="fmt-tabs" id="fmtTabs">
+          <button data-fmt="square" class="btn btn--secondary active">Square</button>
+          <button data-fmt="landscape" class="btn btn--secondary">Landscape</button>
+          <button data-fmt="portrait" class="btn btn--secondary">Portrait</button>
+        </div>
+        
+        
+        
+        <span class="look-label">Plan look</span>
+        <div class="look-toggle" id="themeSeg" role="group" aria-label="Plan look">
+          <button type="button" data-theme="light">Light</button>
+          <span class="sep" aria-hidden="true">/</span>
+          <button type="button" data-theme="dark">Dark</button>
+        </div>
+      </div>
+      
+      <div class="render-side">
+        <div class="render-act">
+          
+          <button id="renderBtn" class="btn btn--paid" hidden>
+            Render <span class="cost">1 credit</span>
+          </button>
+          
+          
+          <div class="render-group" id="renderGroup" hidden>
+
+            
+            
+            
+            
+            
+            
+            <button type="button" id="toExport" class="btn btn--primary" popovertarget="dlMenu" aria-haspopup="menu">Download <span class="dl-chev" aria-hidden="true"></span></button>
+            <div id="dlMenu" class="dl-menu" popover>
+              <button type="button" id="dlJpg"><b>Branded image, JPG</b><span>For listings and brochures</span></button>
+              <button type="button" id="dlPng"><b>Branded image, PNG</b><span>Sharper lines, larger file</span></button>
+              <button type="button" id="dlPdf"><b>Branded page, PDF</b><span>For print and client approval</span></button>
+              <button type="button" id="dlBare" class="dl-sep"><b>MLS-safe image, PNG</b><span>No logo, name or disclaimer. Most boards need this one</span></button>
+              
+              <div id="wireBlock" hidden><button type="button" id="dlWire"><b>Wireframe, PNG</b><span id="wireNote">A record of the plan exactly as you confirmed it.</span></button></div>
+              <p class="dl-foot">The plan prints to about 5 in / 13 cm at 300 dpi. MLS rules differ by board, so check yours.</p>
+              
+              <p class="dl-foot" id="freeMarkNote" hidden>Your free floor carries a small "Made with StyloPlan" mark. <button type="button" class="btn-link" id="freeMarkBuy">Any pack removes it</button>.</p>
+            </div>
+            <a id="open3d" class="btn btn--secondary" href="view3d.html" hidden>Open 3D view <span class="go" aria-hidden="true">→</span></a>
+            <button id="rerenderBtn" class="btn btn--paid"
+                    title="Draws this plan again and replaces your current render.">
+              Render again <span class="cost">1 credit</span>
+            </button>
+          </div>
+        </div>
+        
+        
+        
+        
+        
+        
+        <details class="render-info" id="renderInfo">
+          <summary>
+            <span class="ri-icon" aria-hidden="true">i<span class="ri-dot" id="renderInfoDot" hidden></span></span>
+            <span class="ri-label">Credits and notes</span>
+            <span class="ri-chev" aria-hidden="true"></span>
+          </summary>
+          <div class="ri-body">
+            <div id="creditLine">Our code draws it from the drawing you confirmed, with nothing added. 1 credit renders this floor plan in both looks, light and dark, as often as you need, and the 3D view comes with it.<br>The credit is taken only once the look is drawn: a drawing that fails costs nothing.</div>
+            
+            <div id="lookNote" hidden></div>
+            <div id="renderNote"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+    
+    <div class="brand-hint" id="brandHint" hidden>
+      <div class="brand-hint__say"><b id="brandHintSays">Put your name on it?</b>
+      <span>It goes on every plan, and you can change it later. Free.</span></div>
+      <input type="text" id="bhCompany" placeholder="Company name" aria-label="Company name" autocomplete="organization">
+      <div class="row">
+        <button type="button" class="btn btn--secondary btn--sm" id="bhLogo">Add your logo</button>
+        <button type="button" class="btn btn--quiet btn--sm" id="bhLater">Not now</button>
+      </div>
+    </div>
+    
+    <div id="previewState" class="preview-state" hidden></div>
+    
+    <div id="behindLine" class="behind-line" role="status" hidden>
+      <span><b>This render is from before your latest changes.</b> <span id="behindWhy"></span> Press <b>Render again</b> to update it.</span>
+    </div>
+    
+    <div id="notRendered" class="behind-line" role="status" hidden>
+      <span><b>This is our drawing, not your finished image.</b> Press <b>Render</b> to make it.</span>
+    </div>
+    
+    <div class="canvas-wrap">
+      <canvas id="preview"></canvas>
+      
+      <div id="renderProgress" aria-live="polite">
+        <span class="loadcube" aria-hidden="true"><i style="left:7.99px;top:14.30px;width:20.80px;transform:rotate(-30.00deg)"><b style="animation-name:lcD0"><b style="animation-name:lcE0"></b></b></i><i style="left:26.00px;top:3.90px;width:20.80px;transform:rotate(30.00deg)"><b style="animation-name:lcD1"><b style="animation-name:lcE1"></b></b></i><i style="left:44.01px;top:14.30px;width:20.80px;transform:rotate(150.00deg)"><b style="animation-name:lcD2"><b style="animation-name:lcE2"></b></b></i><i style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(-150.00deg)"><b style="animation-name:lcD3"><b style="animation-name:lcE3"></b></b></i><i style="left:7.99px;top:14.30px;width:20.80px;transform:rotate(90.00deg)"><b style="animation-name:lcD4"><b style="animation-name:lcE4"></b></b></i><i style="left:7.99px;top:35.10px;width:20.80px;transform:rotate(30.00deg)"><b style="animation-name:lcD5"><b style="animation-name:lcE5"></b></b></i><i style="left:26.00px;top:45.50px;width:20.80px;transform:rotate(-90.00deg)"><b style="animation-name:lcD6"><b style="animation-name:lcE6"></b></b></i><i style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(90.00deg)"><b style="animation-name:lcD7"><b style="animation-name:lcE7"></b></b></i><i style="left:26.00px;top:45.50px;width:20.80px;transform:rotate(-30.00deg)"><b style="animation-name:lcD8"><b style="animation-name:lcE8"></b></b></i><i style="left:44.01px;top:35.10px;width:20.80px;transform:rotate(-90.00deg)"><b style="animation-name:lcD9"><b style="animation-name:lcE9"></b></b></i><i class="bk" style="left:7.99px;top:35.10px;width:20.80px;transform:rotate(-30.00deg)"></i><i class="bk" style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(30.00deg)"></i><i class="bk" style="left:26.00px;top:24.70px;width:20.80px;transform:rotate(-90.00deg)"></i></span>
+        <span class="rp-draft">Draft</span>
+        <span id="rpStage" class="working swap">Preparing</span>
+        <span class="rp-meta"><span id="rpAttempt"></span><span id="rpElapsed"></span></span>
+        <span class="hint" id="rpHint">Usually 20 to 40 seconds. You can leave this tab open.</span>
+      </div>
+      <div class="brush-pick-hint" id="brushPickHint" hidden role="status">
+        <div><b id="brushPickSay">Click the spot that should not be there</b><span id="brushPickHow">Then mark it with a box or a brush.</span></div>
+        <button type="button" class="btn btn--secondary btn--sm" id="brushPickCancel">Cancel</button>
+      </div>
+      <div class="brush-bar" id="brushBar" hidden role="toolbar" aria-label="Remove a spot">
+        <b id="brushSay" role="status"></b>
+        <span class="brush-mode" id="brushMode" role="radiogroup" aria-label="How to mark it">
+          <button type="button" role="radio" aria-checked="true" data-mode="box">Box</button><button type="button" role="radio" aria-checked="false" data-mode="brush">Brush</button>
+        </span>
+        <label id="brushSizeWrap">Brush <input type="range" id="brushSize" min="1" max="3" step="1" value="2" aria-label="Brush size"></label>
+        <button type="button" class="btn btn--secondary btn--sm" id="brushClear">Start over</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="brushCancel">Cancel</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="brushUndo" title="Ctrl+Z" hidden>Undo</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="brushRedo" title="Ctrl+Y" hidden>Redo</button>
+        <button type="button" class="btn btn--primary btn--sm" id="brushFill">Fill</button>
+        <button type="button" class="btn btn--primary btn--sm" id="brushAnyway" hidden>Take it out anyway</button>
+        <button type="button" class="btn btn--primary btn--sm" id="brushKeep" hidden>Keep it</button>
+      </div>
+      <div id="sweepHandle" class="sweep-handle" hidden role="slider" tabindex="0"
+           aria-label="Sweep across to compare with the drawing you confirmed"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="sweep-grip" aria-hidden="true">‹›</span>
+        <span class="sweep-hint" aria-hidden="true">Drag to compare with our drawing</span>
+      </div>
+      
+      <script>try{if(localStorage.getItem('pr.sweepUsed'))document.getElementById('sweepHandle').classList.add('used')}catch(e){}</script>
+    </div>
+    
+    <div class="subtle" id="labelHint" style="margin-top:8px">Click a label to move or resize it. Arrow keys nudge the selected one.</div>
+    <div class="subtle" id="labelCheck" style="margin-top:4px"></div>
+    <div class="tool" id="labelTool">
+      <h4 id="labelToolHead">Label</h4>
+      
+      <div class="row"><span id="labelToolName"></span></div>
+      <div class="row">
+        <button class="btn btn--secondary btn--sm" id="labelReset">Reset position</button>
+        
+        <button class="btn btn--secondary btn--sm" id="labelHide">Don't print this</button>
+        <span class="grow"></span>
+        <button class="btn btn--secondary btn--sm" id="labelDone">Done</button>
+      </div>
+      <label class="fld" for="labelSize">Text size <span id="labelSizeVal" class="subtle"></span></label>
+      <div class="row">
+        <button class="btn btn--secondary btn--sm" id="labelSizeDown" aria-label="Smaller">−</button>
+        <input type="range" id="labelSize" min="8" max="44" step="1" class="grow">
+        <button class="btn btn--secondary btn--sm" id="labelSizeUp" aria-label="Larger">+</button>
+      </div>
+      <div class="row"><button class="btn btn--secondary btn--sm" id="labelSizeAuto">Match the others</button></div>
+      
+      <label class="fld" id="labelTurnLbl">Direction</label>
+      <div class="row" id="labelTurn" role="group" aria-labelledby="labelTurnLbl">
+        <button class="btn btn--secondary btn--sm" data-turn="auto" aria-pressed="false">Automatic</button>
+        <button class="btn btn--secondary btn--sm" data-turn="across" aria-pressed="false">Across</button>
+        <button class="btn btn--secondary btn--sm" data-turn="up" aria-pressed="false">Up the room</button>
+      </div>
+      
+      <div class="subtle" id="labelSizeNote" style="margin-top:8px" hidden></div>
+    </div>
+  </section>
+</main>
+
+<script>/* A PAGE THAT DID NOT START SAYS SO (Saman, 2026-12-20). One file of the fifty not arriving left the page drawn and dead: no header, buttons that did nothing, no word. Loaded again once by itself, then told, with a button. renderChrome (src/chrome.js) says it started. The same line in every app page (test/page-starts.test.mjs). */(function(){var K="pr.again",told;function tell(){if(window.prStarted||told)return;told=document.createElement("div");told.id="prStuck";told.setAttribute("role","alert");told.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:480px;margin:0 auto;padding:16px;display:flex;gap:16px;align-items:center;justify-content:space-between;background:#211E19;color:#fff;border:1px solid #CBC4B6;border-radius:4px;font:16px/1.4 Lato,system-ui,sans-serif";var s=document.createElement("span"),b=document.createElement("button");s.textContent="This page did not finish loading.";b.type="button";b.textContent="Reload";b.style.cssText="min-height:44px;padding:0 16px;border:0;border-radius:3px;background:#D1B678;color:#211E19;font:700 16px Lato,system-ui,sans-serif;cursor:pointer";b.onclick=function(){location.reload()};told.append(s,b);document.body.append(told)}addEventListener("error",function(e){var t=e.target;if(window.prStarted||!t||t.tagName!=="SCRIPT"||t.type!=="module")return;var last=0;try{last=+sessionStorage.getItem(K)||0;if(Date.now()-last>60000){sessionStorage.setItem(K,Date.now());location.reload();return}}catch(x){}tell()},true);setTimeout(tell,20000)})()</script>
+<script type="module">import{askConfirm as In}from"./src/ask.js?v=de04f7a694b2";import{onAuthChange as fr,authState as Tn}from"./src/auth.js?v=de04f7a694b2";import{surveyLooks as mr,projectLook as pr,lookNote as wr}from"./src/project-look.js?v=de04f7a694b2";import{lookToOpen as gr,rememberLook as Mn}from"./src/look-memory.js?v=de04f7a694b2";import{lookOfImage as br}from"./src/model3d/theme3d.js?v=de04f7a694b2";import{renderChrome as ke}from"./src/chrome.js?v=de04f7a694b2";import{track as $e,trackOnce as yr,watchClicks as vr}from"./src/events.js?v=de04f7a694b2";vr([["#fmtTabs button[data-fmt]","studio_format",e=>({fmt:e.dataset.fmt})],["#themeSeg [data-theme]","studio_look",e=>({look:e.dataset.theme})],["#planCol [data-plan]","studio_colours"],["#labelsOn, #specsOn","studio_toggle",e=>({what:e.id})],["#wrongTitle","studio_wrong_opened"],["#brushAnyBtn","studio_brush"],["#compareBtn","studio_compare"],["#bhLogo, #bLogo","studio_logo"],["#toExport","studio_download_menu"]]),document.addEventListener("change",e=>{e.target?.id==="bCompany"&&yr("studio_brand_name",{filled:!!e.target.value.trim()})},!0);import{floorHref as Ht,planTitleOf as kr}from"./src/floor-context.js?v=de04f7a694b2";import{composeFormat as Re,toPngBlob as Ft,toWebJpgBlob as xr,isPrintable as $n,drawLabels as Sr,layoutLabels as Cr,wallGrid as Lr,LABEL_REF_WIDTH as Er,minLabelSize as Ir,minLabelSizeIn as Tr,STAIR_WORD_SIZE as Mr}from"./src/compositor.js?v=de04f7a694b2";import{makeRecorder as $r}from"./src/text-runs.js?v=de04f7a694b2";import{stampLabels as Rr,stampNote as Br}from"./src/review/stamp.js?v=de04f7a694b2";import{textBoxes as Ar}from"./src/review/text-guard.js?v=de04f7a694b2";import{canvasToPdfBlob as Dr}from"./src/pdf.js?v=de04f7a694b2";import{planContentBox as Be}from"./src/plan-trim.js?v=de04f7a694b2";import{glide as Rn,arrive as Nr,afterPaint as Bn}from"./src/glide.js?v=de04f7a694b2";import{applyPatches as Pr}from"./src/patch.js?v=de04f7a694b2";import{sweepFit as Hr}from"./src/sweep-fit.js?v=de04f7a694b2";import{frameFit as Ot,primeFit as Fr,registeredOn as Or,applyT as Wr,invertT as Ur,boxPlaced as An,stairBoxPlaced as Dn,lookOfCheck as jr,adopt as Nn,adoptStair as Pn,FIT_FRAME as Wt}from"./src/label-frame.js?v=de04f7a694b2";import{cachedFit as Hn}from"./src/fit-cache.js?v=de04f7a694b2";import{applyErases as ut}from"./src/review/eraser.js?v=de04f7a694b2";import{derived as Kr,LOOK_DEFAULTS as _r,paletteFor as Z,DEFAULT_TINT as zr,planPalette as ue,planChoice as Ue,planOfKey as qr,engineColours as Yr}from"./src/palettes.js?v=de04f7a694b2";import{paintPlanColours as Jr}from"./src/plan-colours-ui.js?v=de04f7a694b2";import{carsVar as Vr}from"./src/garage.js?v=de04f7a694b2";import{roomsVar as Xr}from"./src/room-guide.js?v=de04f7a694b2";import{makeStyledMock as Gr}from"./src/mock-style.js?v=de04f7a694b2";import{makeMockLogo as Qr}from"./src/mock-plan.js?v=de04f7a694b2";import{runL1 as Zr,fetchHealth as ea}from"./src/l1-client.js?v=de04f7a694b2";import{DEFAULT_DISCLAIMER as Fn}from"./src/footer.js?v=de04f7a694b2";import*as ee from"./src/store.js?v=de04f7a694b2";import{renderStyled as ta,coverBakedText as na,bakedTextBoxes as On}from"./src/style-client.js?v=de04f7a694b2";import{register as oa}from"./src/review/registration.js?v=de04f7a694b2";import{refusedPlaces as ra,closestAttempt as aa}from"./src/refused-places.js?v=de04f7a694b2";import{detectBakedText as ia}from"./src/review/text-guard.js?v=de04f7a694b2";import{findHatchedAreas as sa}from"./src/review/hatch-guard.js?v=de04f7a694b2";import{getArtifact as fe,getArtifactUrl as Wn,restoreScope as la,DRAFT as q,styledKind as ft,styledKeyKind as mt,resolveStyled as Un,putReject as ca,clearRejects as da}from"./src/artifacts.js?v=de04f7a694b2";import{sourceFingerprint as ha}from"./src/versions.js?v=de04f7a694b2";import{listRenders as ua,useRender as fa,currentRenderId as je,storeEdit as ma,hasEdits as pa,undoEdits as wa,textClearance as Ke,drawnWith as jn,hiCopy as ga}from"./src/render-history.js?v=de04f7a694b2";import{renderKey as Kn,reuseVerdict as ba,renderVerdict as _n,keepRender as _e,olderTracing as ya,behindDrawing as zn,standInWanted as va,drawnCode as ka,sameDrawn as qn}from"./src/render-keep.js?v=de04f7a694b2";import{CODE_IDS as xa}from"./src/build-id.js?v=de04f7a694b2";const ze=ka(xa);import{inventedFixtures as Sa}from"./src/review/fixture-check.js?v=de04f7a694b2";import{eraseShape as Yn,cloneBrush as Ca,drawingOnRender as Jn}from"./src/review/erase-shape.js?v=de04f7a694b2";import{ApiError as Vn,postAI as Ut}from"./src/api.js?v=de04f7a694b2";import{newJobId as Xn}from"./src/credit-jobs.js?v=de04f7a694b2";import{openSignIn as La}from"./src/auth-ui.js?v=de04f7a694b2";import{startReport as Ea}from"./src/report-ui.js?v=de04f7a694b2";import{uploadArtifact as Ia,downloadArtifact as Ta}from"./src/cloud-artifacts.js?v=de04f7a694b2";import{openBuy as Gn,toast as Ma}from"./src/buy.js?v=de04f7a694b2";import{listingFor as $a,listingParts as Ra}from"./src/listing.js?v=de04f7a694b2";import{wheelZoom as Ba,zoomCrop as Qn,panCrop as Zn,toolKey as Aa,typingIn as Da}from"./src/review/stage-math.js?v=de04f7a694b2";const r=e=>document.getElementById(e),Y=e=>new Promise((t,n)=>{const o=new Image;o.onload=()=>t(o),o.onerror=n,o.src=e}),{ctx:g}=await ke();let h=null;if(g){const e=g.floor.verified;if(!e){try{sessionStorage.setItem("bounced",JSON.stringify({from:"studio",floor:g.floor.id,message:"Studio opens once this floor is confirmed. Finish the checks below and press Confirm & style."}))}catch{}throw location.replace(Ht("review.html",g.project.id,g.floor.id)),new Error("redirecting to review")}h={...e,specs:$a(g.project,g.floor)||{},mock:!1,artifactScope:e.artifactScope||g.scope}}else h=JSON.parse(sessionStorage.getItem("confirmedProject")||"null");let j=!h||h.mock!==!1,te="",Ae="",oe="";if(h){const e=h.artifactScope||q;await la(e),h.wireframeUrl=await Wn(e,"wireframe"),h.wireframeUrl?Ae=(await ha(await fe(e,"wireframe")))?.sha||"":j=!0}else{const e=await Zr(null,"mock",()=>{});h={...e,mock:!0,artifactScope:q,labels:e.extraction.spaces.filter(t=>t.name).map((t,n)=>({id:`s${n}`,name:t.name,dim:t.dim,x:t.anchor.x,y:t.anchor.y})),specs:{beds:2,baths:1,sqft:1240,confirmed:!0},confirmedBy:"sample",confirmedAt:new Date().toISOString()}}h.labels=(h.labels||[]).filter($n);for(const e of h.labels)e.anchor0=e.anchor0||{x:e.x,y:e.y};{const e=h.labels.filter(n=>n.kind!=="equipment").length,t=Ra(h.specs);r("who").classList.toggle("figs",t.length>0),r("who").textContent=`${e} room${e===1?"":"s"} labelled · `+(t.length?t.join(" / "):h.specs.house&&!h.specs.confirmed?"whole-home beds and baths not confirmed yet (Review, on any floor)":"no listing figures confirmed")}if(h.reusedFrom?.confirmedAt){const e=new Date(h.reusedFrom.confirmedAt).toLocaleDateString(void 0,{year:"numeric",month:"long",day:"numeric"}),t=document.createElement("span");t.className="sub",t.style.cssText="display:block;margin-top:2px",t.textContent=`Reused verified plan. Reviewed ${Na(h.reusedFrom.confirmedBy)} on ${e}. Styling only.`,r("who").after(t)}function Na(e){return e?`by ${e}`:""}const qe=await ea(),L=ee.kitOf(g?.project);let xe=null,eo="";L?.logoDataUrl&&(xe=await Y(L.logoDataUrl).catch(()=>null));let K=ee.projectAppearance(g?.project);const to=()=>K?.font||L?.font;to()&&(r("fontSel").value=to());function pt(e){K=ee.mergeAppearance(K,e),g?.project?.id&&ee.setProjectAppearance(g.project.id,e)}let c=Z(L,gr({floorId:g?.floor?.id,kitLook:L?.palette?.theme==="dark"?"dark":"light"}),K),J="square",no=!1,v=null,m=null,D=null;const V=new Map,De=e=>e==="dark"?"light":"dark";async function jt(e,t){if(!V.has(t)){const n=await Un(e,t).catch(()=>null),o=n&&(n.theme===t||n.theme===null)?await Y(n.url).catch(()=>null):null;V.set(t,o?kt(o):null)}return V.get(t)}function oo(e,t){return e&&t&&Math.abs(t.width/t.height-e.width/e.height)<.002&&(e.hi=t),e}function ro(){const e=v,t=e?.hi;return t?("contentBox"in t||(t.contentBox=Be(e)),t):e}function Ne(){return!v||v.isWireframe||v.isDraft||!D?null:("contentBox"in v||(v.contentBox=Be(v)),Ot(D,v,[V.get(De(c.theme))]))}const ao=e=>e?.position?Dn(e):An(e),wt=(e,t=null)=>{const n=Ne();return n?Wr(e,t&&ao(t)?n.box:n.T):{x:e.x,y:e.y}},Pa=e=>{const t=Ne();return t?Ur(e,t.T):{x:e.x,y:e.y}};function Kt(e){if(!ao(e))return;const t=Ne();t?e.position?Pn(e,t):Nn(e,t):e.frame=Wt}let F=0;const _t=[["cBg","hBg","background"],["cWalls","hWalls","walls"]];let X={brand:L?.planTint?.brand||zr,mode:"off"};function Ye(){const e=X.mode==="mono";r("monoOn").checked=e,r("monoRow").hidden=!e,r("monoNote").hidden=!e,r("cMono").value=X.brand,r("hMono").value=String(X.brand).toUpperCase(),r("hMono").classList.remove("bad"),io("cMono")}const gs=_r;function io(e){const t=r(e);t?.parentElement?.classList.contains("sw")&&(t.parentElement.style.background=t.value)}function Ha(){if(!r("planCol"))return;const e=c.theme;Jr(r("planCol"),e,c.plan,Fa,`Plan colours, ${e} look`);const t=ue(e,Ue(L,e,null))?.name;r("planColNote").textContent=c.plan===Ue(L,e,null)?`From your kit (${t}). Each look has its own.`:`This project's own. Your kit uses ${t}.`}async function Fa(e){const t=c.theme,n=Ue(L,t,null);pt({plan:{[t]:e===n?null:e}}),await zt()}async function zt(){const e=c.theme;if(c=Z(L,e,K,I?c.drawnIn:void 0),re(),At(),ae(),j||!qe.live||!h.wireframeUrl){Se();return}const t=I&&!j&&h.artifactScope&&await Ke(h.artifactScope,e).catch(()=>null)==="drawn";if(I&&c.drawnIn!==void 0&&c.drawnIn===c.plan){C();return}if(t&&await It(),t&&Et()){rn();return}if(I){const n=ue(e,c.plan)?.name;M(`This project now uses ${n}. Render again draws the plan in ${n}.`,"warn"),ce(),C();return}qt[e]=!0,et===e&&M(`Drawing the ${e} look in ${ue(e,c.plan)?.name}…`),C()}const qt={light:!1,dark:!1};function re(){Ha();for(const[e,t,n]of _t)r(e).value=c[n],r(t).value=String(c[n]).toUpperCase(),r(t).classList.remove("bad"),io(e);for(const e of r("themeSeg").querySelectorAll("button[data-theme]"))e.classList.toggle("active",e.dataset.theme===c.theme),e.setAttribute("aria-pressed",String(e.dataset.theme===c.theme))}let so={look:null,split:!1,rendered:{light:[],dark:[]},unrendered:[]},Yt=1,Jt=[];async function me(){if(!g||(Yt=(g.project.floors||[]).length,Yt<2))return;const e=async t=>{try{const n=await Wn(t,"styled");return n?br(await Y(n)):null}catch{return null}};Jt=await mr(g.project,e),so=pr(Jt)}function ae(){const e=r("lookNote");if(!e)return;const{text:t,tone:n}=wr(so,c.theme,Yt,{survey:Jt,target:c.plan,here:g?.floor?.id});e.hidden=!t,e.textContent=t,e.className=n==="warn"?"msg warn":"subtle",e.style.margin="8px 0 0"}for(const e of r("themeSeg").querySelectorAll("button[data-theme]"))e.onclick=()=>{if(c.theme!==e.dataset.theme){c=Z(L,e.dataset.theme,K),Mn(g?.floor?.id,c.theme);for(const t of r("themeSeg").querySelectorAll("button[data-theme]"))t.classList.toggle("active",t.dataset.theme===c.theme),t.setAttribute("aria-pressed",String(t.dataset.theme===c.theme));Bn(()=>{re(),Ye(),ae(),Se()}),r("open3d").href.includes("look=")&&(r("open3d").href=r("open3d").href.replace(/look=(light|dark)/,`look=${c.theme}`))}};const gt=/^#[0-9a-f]{6}$/i;function lo(e,t){c[e]!==t&&(c={...c,id:"custom",[e]:t},pt({colours:{[c.theme]:{background:c.background,walls:c.walls}}}),re(),C())}for(const[e,t,n]of _t){r(e).addEventListener("change",()=>lo(n,r(e).value)),r(t).addEventListener("input",()=>{r(t).classList.toggle("bad",!gt.test(r(t).value.trim()))});const o=()=>{const i=r(t).value.trim();gt.test(i)?lo(n,i.toLowerCase()):re()};r(t).addEventListener("change",o),r(t).addEventListener("keydown",i=>{i.key==="Enter"&&o()})}const bt=e=>{const t={...X,...e};t.mode===X.mode&&t.brand===X.brand||(X=t,Ye(),C())};r("monoOn").addEventListener("change",()=>bt({mode:r("monoOn").checked?"mono":"off"})),r("cMono").addEventListener("change",()=>bt({brand:r("cMono").value,mode:"mono"})),r("hMono").addEventListener("input",()=>{r("hMono").classList.toggle("bad",!gt.test(r("hMono").value.trim()))});const co=()=>{const e=r("hMono").value.trim();gt.test(e)?bt({brand:e.toLowerCase(),mode:"mono"}):Ye()};r("hMono").addEventListener("change",co),r("hMono").addEventListener("keydown",e=>{e.key==="Enter"&&co()}),r("resetPalette").onclick=()=>{const e=c.theme,t=I?c.drawnIn:void 0,n=Z(L,e,null,t),o=c.plan!==Ue(L,e,null);if(!(_t.every(([,,a])=>c[a]===n[a])&&X.mode==="off"&&!o)){if(pt({colours:{[e]:null},plan:{[e]:null}}),X={...X,mode:"off"},Ye(),o){zt();return}c=Z(L,e,K,t),re(),C()}};const Vt=e=>Kn(e.theme,qe.engineKey,h.erases,Ae),yt=e=>Ue(L,e,K),vt=e=>Kn(e,qe.engineKey,h.erases,Ae,yt(e)),Pe=e=>Yr(ue(e,yt(e))),N=()=>c.theme.charAt(0).toUpperCase()+c.theme.slice(1),ho=e=>e?.hits?.length?` (${e.hits.join(", ")})`:` (${e?.words??0} piece${e?.words===1?"":"s"})`;async function He(e,t=c.theme){const n=await fe(e,mt(t));if(n)return(await n.text()).trim();const o=await fe(e,"styled-key");return o?(await o.text()).trim():null}function kt(e){const t=document.createElement("canvas");return t.width=e.naturalWidth||e.width,t.height=e.naturalHeight||e.height,t.getContext("2d").drawImage(e,0,0),t}let uo=null,Xt=[];function Oa(e){const t=e.naturalWidth||e.width,n=e.naturalHeight||e.height,o=`${t}x${n}|${(h.labels||[]).length}`;if(o===uo)return Xt;const i=document.createElement("canvas");return i.width=t,i.height=n,i.getContext("2d").drawImage(e,0,0),Xt=On(i,h.labels||[]).letters,uo=o,Xt}function Wa(e){const t=document.createElement("canvas");t.width=e.width,t.height=e.height;const n=t.getContext("2d");return n.fillStyle="#ffffff",n.fillRect(0,0,t.width,t.height),n.drawImage(e,0,0),n.globalCompositeOperation="difference",n.fillStyle="#ffffff",n.fillRect(0,0,t.width,t.height),n.globalCompositeOperation="source-over",t}function Ua(e){const t=/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(e||"").trim());if(!t)return 255;const n=t[1].length===3?t[1].replace(/./g,i=>i+i):t[1],o=parseInt(n,16);return .299*(o>>16&255)+.587*(o>>8&255)+.114*(o&255)}async function fo(e){const t=ut(e,h.erases),n=document.createElement("canvas");n.width=t.naturalWidth||t.width,n.height=t.naturalHeight||t.height,n.getContext("2d").drawImage(t,0,0);const o=h.labels||[],{value:i}=await Hn("bakedText:"+JSON.stringify(o),[n],()=>On(n,o));na(n,o,i);const s=Ua(c.background)<128?Wa(n):n,l=document.createElement("canvas");l.width=n.width,l.height=n.height;const f=l.getContext("2d");return f.fillStyle=c.background,f.fillRect(0,0,l.width,l.height),f.globalAlpha=.28,f.drawImage(s,0,0),l.contentBox=Be(t),l.isWireframe=!0,l}let I=!1,ja=!1,Gt=[],mo=0;async function pe(){const e=++mo,t=r("historyPanel"),n=r("historyList"),o=h.artifactScope||q,i=c.theme,a=j||!h.artifactScope?[]:await ua(o,i).catch(()=>[]);if(e!==mo)return;Gt.forEach(d=>URL.revokeObjectURL(d)),Gt=[],n.replaceChildren(),t.hidden=a.length<2;const s=d=>d?new Date(d).toLocaleString(void 0,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"Before render history",l=d=>(d.n?`Render ${d.n}`:"Earlier render")+(d.drawn,""),f=async d=>await fa(o,i,d.slot)?(V.delete(i),await me().then(ae),await ke(),await Se(),!0):!1,u=[];for(const d of a){const w=document.createElement("li");w.classList.toggle("on",d.slot==="cur");const y=document.createElement("img"),p=URL.createObjectURL(d.blob);Gt.push(p),y.src=p,y.alt="",u.push({r:d,u:p,name:l(d),date:s(d.at)});const b=document.createElement("div"),k=document.createElement("b");k.textContent=l(d);const x=document.createElement("small");x.textContent=s(d.at);const B=d.slot==="cur"?oe||zn(d.key,h.erases,Ae):zn(d.key,h.erases,Ae);if(B&&x.append(document.createElement("br"),B==="drawing"?"From an earlier drawing":"Before your latest changes"),b.append(k,x),w.append(y,b),d.slot==="cur"){const S=document.createElement("span");S.className="in-use",S.textContent="In use",w.append(S)}else{const S=document.createElement("button");S.type="button",S.className="btn btn--secondary btn--sm",S.textContent="Use this",S.setAttribute("aria-label",`Use ${k.textContent}, ${x.textContent}`),S.onclick=async()=>{S.disabled=!0,await f(d)||(S.disabled=!1)},w.append(S)}n.append(w)}r("compareBtn").onclick=()=>Ka(u.slice().sort((d,w)=>(d.r.n??0)-(w.r.n??0)),f)}function Ka(e,t){const n=r("compareDlg"),o=n.querySelector(".cmp-row"),i=n.querySelector(".cmp-count");o.replaceChildren(...e.map(({r:u,u:d,name:w,date:y})=>{const p=document.createElement("figure"),b=document.createElement("div");b.className="cmp-pic";const k=document.createElement("img");k.src=d,k.alt=`${w}, ${y}`,b.append(k);const x=document.createElement("figcaption"),B=document.createElement("span"),S=document.createElement("b");S.textContent=w;const _=document.createElement("small");if(_.textContent=y,B.append(S,_),x.append(B),u.slot==="cur"){const R=document.createElement("span");R.className="in-use",R.style.flex="none",R.textContent="In use",x.append(R)}else{const R=document.createElement("button");R.type="button",R.className="btn btn--paid btn--sm",R.textContent="Use this",R.setAttribute("aria-label",`Use ${w}, ${y}`),R.onclick=async()=>{R.disabled=!0,await t(u)?n.close():R.disabled=!1},x.append(R)}return p.append(b,x),p}));const a=[...o.children],s=u=>u.offsetLeft-a[0].offsetLeft,l=()=>a.reduce((u,d,w)=>Math.abs(s(d)-o.scrollLeft)<Math.abs(s(a[u])-o.scrollLeft)?w:u,0),f=()=>{const u=a[0]&&a[0].offsetWidth>=o.clientWidth-1;i.textContent=u?`${Math.min(l()+1,a.length)} of ${a.length}`:`${a.length} renders`};o.onscroll=f,n.onkeydown=u=>{if(u.key!=="ArrowLeft"&&u.key!=="ArrowRight")return;u.preventDefault();const d=Math.max(0,Math.min(a.length-1,l()+(u.key==="ArrowRight"?1:-1)));o.scrollTo({left:s(a[d]),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})},r("cmpClose").onclick=()=>n.close(),n.showModal(),o.scrollLeft=0,f()}async function Se(){A=null;const e=++F;oe="";const t=h.wireframeUrl?j?"Sample plan. This is a placeholder, not a real render.":qe.live?null:"Live mode is off, so this is a placeholder render.":"No wireframe for this floor yet. Start at Upload.";if(t){M(`⚠ Placeholder: ${t}`,"warn"),v=Gr(c),I=!0,ce("placeholder"),e===F&&C();return}const n=h.artifactScope||q;pe();{const x=await je(n,c.theme).catch(()=>"");te&&x!==te&&(h.patches||[]).some(B=>!B.render)&&(h.patches=h.patches.filter(B=>B.render),tt()),te=x}!D&&h.wireframeUrl&&(D=ut(await Y(h.wireframeUrl),h.erases));const o=Vt(c);let i=null;const a=await Un(n,c.theme),s=a?await He(n,a.theme||c.theme):null,{cachedUrl:l,hitTheme:f,oldEngine:u,stale:d,otherDrawing:w,otherLook:y}=ba({hit:a,storedKey:s,theme:c.theme,engineKey:qe.engineKey,erases:h.erases,drawing:Ae});let p=w;if(l&&!p&&String(s||"").split("|").length<4)try{const{artifactTimes:x}=await import("./src/cloud-artifacts.js?v=de04f7a694b2");p=ya(s,await x(n),ft(a.theme||c.theme))}catch{}if(l){const x=await Y(l).catch(()=>null),B=x?await Ke(n,a.theme||c.theme):null,S=x&&!B?ia(x,h.labels):{ok:!0,hits:[]};if(x&&S.ok){oe=p?"drawing":d?"corrections":"";const _=B==="drawn"?qr(s):null;if(c=Z(L,c.theme,K,_),re(),v=kt(x),B==="drawn"){const U=await ga(n,a.theme||c.theme),le=U?await Y(URL.createObjectURL(U)).catch(()=>null):null;le&&oo(v,kt(le))}I=!0;const R=f?f.charAt(0).toUpperCase()+f.slice(1):N();if(p)M(`${N()} render reused, but it was made from an earlier drawing of this floor, not the drawing you confirmed. Press Render to style this drawing.`,"warn");else if(u)M(`${R} render reused. It was made by an earlier version of our renderer. Press Render if you want it remade with the current one.`,"warn");else if(d)M(`${N()} render reused, but it was made before your latest corrections to the drawing. Press Render to include them.`,"warn");else if(B==="drawn"&&c.drawnIn!==c.plan&&qt[c.theme]){qt[c.theme]=!1,ce("rendered"),await Qt(n),e===F&&(C(),zt());return}else if(B==="drawn"&&c.drawnIn!==c.plan){const U=ue(c.theme,c.drawnIn)?.name,le=ue(c.theme,c.plan)?.name;M(`${N()} look drawn in ${U?`the ${U} colours`:"the earlier colours"}. This project now uses ${le}. Render again draws it in ${le}, at no cost.`,"warn")}else M(B==="drawn"?`${N()} look drawn by our code from your confirmed drawing, with nothing added. No credit spent.`:`${N()} render reused. No credit spent.`,"ok");ce("rendered"),await Qt(n),e===F&&C();return}x&&(i=`⚠ The saved render has text drawn into it${ho(S)}. Press Render to replace it.`)}c=Z(L,c.theme,K),re(),v=await fo(await Y(h.wireframeUrl)),I=!1;const b=y?y.charAt(0).toUpperCase()+y.slice(1):null;!i&&et===c.theme?M(`Drawing the ${c.theme} look in ${ue(c.theme,c.plan)?.name}…`):M(i||(b?`This floor is rendered in ${b}, not ${N()}. Switch to ${b} to see it, or press Render for a ${N()} render.`:""),i||b?"warn":""),ce("preview"),await Qt(n),e===F&&C()}async function Qt(e){if(!D)return;const t=await jt(e,De(c.theme)),n=I&&v&&!v.isWireframe?v:null;if(n){const{value:s}=await Hn("frameFit",[D,n,t],()=>Ot(D,n,[t]));Fr(D,n,[t],s)}const o=async s=>{const l=s===c.theme&&n?n:await jt(e,s);return l?Ot(D,l,[await jt(e,De(s))]):null};let i=0;for(const s of h.labels.filter(An)){const l=jr(s),f=l?await o(l):await o(c.theme)||await o(De(c.theme));Nn(s,f)&&i++}const a=(h.staircases||[]).filter(s=>s.position&&Dn(s));if(a.length){const s=await o(c.theme)||await o(De(c.theme));for(const l of a)Pn(l,s)&&i++}i&&We()}let A=null;const Je=()=>`${J}|${c.theme}|${Oe()}`;async function xt(){if(!I||!z||!h?.wireframeUrl)return null;const e={...z,brand:{...z.brand,preview:!0},formatId:J,labels:[],staircases:[]},t=await Y(h.wireframeUrl),n=await fo(t),o=e.patches?.length?Pr(v,e.patches):v,i=V.get(De(c.theme)),a=!e.patches?.length&&D&&Ne()||Hr(ut(t,h.erases),o,{also:[i&&D?Or(D,i):null]});let s=n;if(a.by==="registered"){s=document.createElement("canvas"),s.width=o.width,s.height=o.height;const l=s.getContext("2d");l.fillStyle=c.background,l.fillRect(0,0,s.width,s.height),l.imageSmoothingQuality="high",l.drawImage(n,a.T.dx*s.width,a.T.dy*s.height,a.T.sx*s.width,a.T.sy*s.height),s.contentBox=Be(o)}return{stamp:Je(),fit:a.by,render:Re({...e,planImage:ro()}),drawing:Re({...e,planImage:s,...a.by==="registered"?{patches:[]}:{}})}}let Zt=null,O=!1,W=0;function _a(){if(!I||A?.stamp===Je()||Zt)return;const e=()=>{Zt=null,!(!I||A?.stamp===Je())&&xt().then(t=>{t&&(A=t)}).catch(()=>{})};Zt=(window.requestIdleCallback||(t=>setTimeout(t,300)))(e,{timeout:1500})}function Ve(e){if(!A)return;const t=r("preview"),n=t.getContext("2d");if(A.shown?.w!==t.width||A.shown?.h!==t.height){const i=a=>{const s=document.createElement("canvas");return s.width=t.width,s.height=t.height,fn(s.getContext("2d"),a,t.width,t.height),s};A.shown={w:t.width,h:t.height,render:i(A.render),drawing:i(A.drawing)}}if($&&!Ze&&A.shown.of!==$){const i=document.createElement("canvas");i.width=t.width,i.height=t.height,fn(i.getContext("2d"),$,t.width,t.height),A.shown.render=i,A.shown.of=$}n.save(),n.drawImage(A.shown.render,0,0);const o=Math.round(e/100*t.width);o>0&&(n.beginPath(),n.rect(0,0,o,t.height),n.clip(),n.drawImage(A.shown.drawing,0,0),n.restore(),n.save(),n.strokeStyle="rgba(255,255,255,.85)",n.lineWidth=1.5*be(),n.beginPath(),n.moveTo(o,0),n.lineTo(o,t.height),n.stroke()),n.restore()}const St=14;let we=0,Xe=0,ge=null;function po(e){const t=performance.now();if(ge){const n=(t-ge.t)/1e3;n>0&&(Xe=.7*((e-ge.p)/n)+.3*Xe)}ge={t,p:e}}function en(){we&&cancelAnimationFrame(we),we=0}function wo(){en();const e=W,t=ge&&performance.now()-ge.t<80?Xe:0;ge=null,Xe=0;const n=()=>{we=0,O=!1,ie(0),C()};if(e>=2){O=!1,E();return}if(e<.5||document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches){n();return}const o=performance.now(),i=a=>{const s=(a-o)/1e3,l=Math.exp(-St*s),f=(e+(t+St*e)*s)*l,u=(t-St*(t+St*e)*s)*l;if(f<=0||f<.25&&Math.abs(u)<5||s>1.5){n();return}ie(f),we=requestAnimationFrame(i)};we=requestAnimationFrame(i)}function ie(e){W=Math.max(0,Math.min(100,e));const t=r("sweepHandle");t.style.left=`${W}%`,t.setAttribute("aria-valuenow",String(Math.round(W))),O&&Ve(W)}function ce(e=I?"rendered":"preview"){Ge(),r("renderBtn").hidden=I,Ja(),r("renderGroup").hidden=e!=="rendered";const t=r("open3d");if(g?.project?.id&&g?.floor?.id){t.href=`${Ht("view3d.html",g.project.id,g.floor.id)}&look=${c.theme}`;const i=Ht("review.html",g.project.id,g.floor.id);r("wrDrawing").href=`${i}#fix`,r("wrLabels").href=`${i}#labels`,t.hidden=e!=="rendered"}else t.hidden=!0;r("sweepHandle").hidden=e!=="rendered",r("aiNote").hidden=e!=="rendered",r("checkPanel").hidden=e!=="rendered";for(const i of["dlPng","dlJpg","dlPdf","dlBare"])r(i).disabled=!I;const n=e==="rendered";r("monoOn").disabled=!n,r("monoLabel").classList.toggle("is-locked",!n),r("monoLocked").hidden=n,!n&&X.mode==="mono"&&bt({mode:"off"});const o=r("previewState");o.hidden=e!=="placeholder",r("notRendered").hidden=e!=="preview",r("behindLine").hidden=e!=="rendered"||!oe,r("behindWhy").textContent=oe==="drawing"?"It shows an earlier drawing of this floor, not the one you confirmed.":"It does not show what you changed in Review.",eo=e,Cn(),e==="placeholder"&&(o.innerHTML='<b>Placeholder image, not a real render.</b><span class="why">Upload your own plan to see a real render.</span>')}let Fe=null,Ct={light:0,dark:0};const Lt=e=>e===!0?1:Number.isInteger(e)&&e>0?e:0,za=()=>Lt(Ct[c?.theme]),Et=()=>za()>0,bs=()=>c?.theme==="dark"?"light":"dark";async function tn(){try{const{sourceFingerprint:e}=await import("./src/versions.js?v=de04f7a694b2");return(await e(await fe(h.artifactScope,"source")))?.sha||""}catch{return""}}async function It(){if(!(!g?.floor?.id||j)){try{const e=await Ut("/api/look-pass",{floorId:g.floor.id,plan:await tn()});Ct={light:Lt(e?.light),dark:Lt(e?.dark)}}catch{Ct={light:0,dark:0}}Ge()}}const qa=["renderBtn","rerenderBtn"],Ya={renderBtn:"Render",rerenderBtn:"Render again"};let Tt=!1,go=0;async function Ja(){const e=++go,t=await on().catch(()=>!1);e===go&&(Tt=t,Ge())}function bo(){const e=r("checkPanel"),t=e.parentElement,n=!r("fxNote").hidden||!r("fxSkip").hidden;n&&e!==t.firstElementChild?t.prepend(e):!n&&e!==t.lastElementChild&&t.append(e)}function Ge(){const e=Et(),t=r("wrDrawingTag");t&&(t.textContent="1 credit",t.hidden=e);const n=Fe===0&&!e,o=Fe===1;for(const s of qa){const l=r(s);l&&(l.innerHTML=n?"Get more credits":`${Ya[s]} <span class="cost">${e?"free":o?"last credit":"1 credit"}</span>`,l.classList.toggle("is-topup",n),l.title=n?"Your account has no render credits left.":e?"This plan's credit covers it.":o?"This is the last render credit on your account.":s==="rerenderBtn"?"Draws this plan again and replaces your current render.":"")}const i=r("rerenderBtn");Tt&&i.classList.remove("is-topup"),i.disabled=Tt,i.hidden=Tt;const a=r("fxAgain");a&&(a.innerHTML=r("rerenderBtn").innerHTML)}let z=null;const yo=()=>!j&&!!Tn()?.user&&Tn()?.clean===!1;fr(({credits:e,user:t})=>{Fe=e,Ge(),r("wrReportRow").hidden=!t;const n=yo();r("freeMarkNote")&&(r("freeMarkNote").hidden=!n),z&&z.freeMark!==n&&C(),t&&It()});const vo=(e,t)=>`pr.renderJob:${e}:${t}`,ko=async(e,t)=>await je(e,t).catch(()=>"")||await He(e,t).catch(()=>"")||"";async function Va(e,t,n){if(!n)return;const o=await ko(e,t);if(o)try{localStorage.setItem(vo(e,t),JSON.stringify({id:o,jobId:n}))}catch{}}async function Xa(e,t){try{const n=JSON.parse(localStorage.getItem(vo(e,t))||"null"),o=await ko(e,t);return n&&o&&n.id===o?n.jobId:null}catch{return null}}r("wrReport").onclick=async()=>{if(!g?.project?.id||!v||v.isWireframe||v.isDraft)return;const e=h.artifactScope||q,t=c.theme;Ea({host:r("preview"),surface:"2d",look:t,what:"image",projectId:g.project.id,floorId:g.floor.id,jobId:await Xa(e,t),prepare:async()=>{const n=await fe(e,mt(t)).catch(()=>null),o=await Ta(e,mt(t)).catch(()=>null);if(!(n&&o&&(await n.text()).trim()===(await o.text()).trim()))for(const a of[ft(t),mt(t)]){const s=await fe(e,a).catch(()=>null);s&&await Ia(e,a,s)}}})},r("freeMarkBuy").onclick=()=>{Gn("Any pack takes the StyloPlan mark off every image you have made, and adds the credits.")||nn()};function nn(){const t=(g?.project?.floors?.length||1)>1?"Finish this home: One Home covers two more floors, both looks, for $25.":"Your free floor is used. One Home covers two more floors, both looks, for $25.";Gn(t)||M("Top-ups are not switched on yet. Nothing here is lost: your plan, labels and branding stay exactly as they are.","warn")}const xo=async()=>{A?.stamp!==Je()&&(A=await xt())},So=e=>{const t=r("preview").getBoundingClientRect();return t.width?(e-t.left)/t.width*100:0};r("sweepHandle").addEventListener("pointerdown",e=>{e.preventDefault(),r("sweepHandle").setPointerCapture(e.pointerId),en(),O=!0,r("sweepHandle").classList.add("used");try{localStorage.setItem("pr.sweepUsed","1")}catch{}ge=null,Xe=0,ie(So(e.clientX)),po(W),xo().then(()=>{O&&Ve(W)})}),r("sweepHandle").addEventListener("pointermove",e=>{!O||we||(ie(So(e.clientX)),po(W))});const Qe=()=>{O&&!we&&wo()};r("sweepHandle").addEventListener("pointerup",Qe),r("sweepHandle").addEventListener("pointercancel",Qe),r("sweepHandle").addEventListener("keydown",e=>{const t={ArrowLeft:-4,ArrowRight:4,Home:-100,End:100}[e.key];t!==void 0&&(e.preventDefault(),en(),O=!0,ie(e.shiftKey?W+t*3:W+t),xo().then(()=>{O&&Ve(W)}))}),r("sweepHandle").addEventListener("blur",Qe),r("sweepHandle").addEventListener("keydown",e=>{e.key==="Escape"&&(e.preventDefault(),Qe())}),document.addEventListener("pointerdown",e=>{O&&!e.target.closest?.("#sweepHandle")&&Qe()});let Ze=!1,ne=!1;async function Co(e){const t=()=>e===F&&I,n=()=>{ne=!1};if(document.hidden||matchMedia("(prefers-reduced-motion: reduce)").matches){n(),C();return}let o=null;try{o=await xt()}catch{o=null}if(!t()||O){n();return}if(!o){n(),C();return}A=o,O=!0,Ze=!0,n();const i=r("sweepHandle");i.classList.add("revealing");const a=performance.now(),s=1400,l=u=>u<.5?2*u*u:1-(-2*u+2)**2/2,f=u=>{const d=()=>{Ze=!1,i.classList.remove("revealing")};if(!t()){d(),O=!1;return}if(!Ze||!O){d();return}const w=Math.min(1,(u-a)/s);ie(100*(1-l(w))),w<1?requestAnimationFrame(f):(d(),wo())};ie(100),requestAnimationFrame(f)}for(const e of["pointerdown","keydown"])r("sweepHandle").addEventListener(e,()=>{Ze=!1,r("sweepHandle").classList.remove("revealing")},{capture:!0});r("renderBtn").onclick=()=>Fe===0&&!Et()?nn():rn(),r("dlMenu").addEventListener("click",e=>{e.target.closest("button")&&r("dlMenu").hidePopover?.()}),r("rerenderBtn").onclick=async()=>{if(await on())return Lo();const e=Et();if(Fe===0&&!e)return nn();await In({title:"Render this plan again?",body:[e?"Free: this plan's credit covers it. The new render replaces this one on the page.":"Costs 1 credit, which covers this plan in both looks, as often as you need. The new render replaces this one on the page.","This one is kept under Renders, so you can switch back to it for free if the new one is worse."],confirm:"Render again",danger:!0})&&rn()};async function Ga(e,t,n,o=null){const i=vt(c.theme);try{M(`The image model's render did not line up with our drawing. Keeping the ${N()} look drawn from your confirmed drawing…`,""),await new Promise(u=>{const d=()=>r("rpStage").dataset.to?setTimeout(d,16):requestAnimationFrame(()=>setTimeout(u,30));d()});const a=Date.now();let s=null,l="page";if(o&&o.look===(c.theme==="dark"?"dark":"light"))try{({canvas:s,where:l}=await o.promise)}catch(u){console.warn("[render] the early stand-in failed, drawing it here:",u?.message||u)}if(!s){const{drawFree:u}=await import("./src/drawn-client.js?v=de04f7a694b2");({canvas:s}=u(n,h.labels,{theme:c.theme,erases:h.erases,colours:Pe(c.theme)}))}const f=await new Promise((u,d)=>s.toBlob(w=>w?u(w):d(new Error("no image")),"image/png"));return await _e(e,c.theme,f,i,"drawn",ze),oe="",c=Z(L,c.theme,K,yt(c.theme)),re(),V.set(c.theme,s),await me().then(ae),pe(),await ke(),$e("render_stand_in",{seconds:Math.round((Date.now()-a)/1e3),theme:c.theme,where:l}),{canvas:s}}catch(a){return console.warn("[render] the drawn stand-in failed:",a?.message||a),null}}async function on(){if(j||!h.artifactScope||!I)return!1;const e=h.artifactScope,t=c.theme,[n,o,i]=await Promise.all([He(e,t).catch(()=>null),Ke(e,t).catch(()=>null),jn(e,t).catch(()=>"")]);return qn({cleared:o,storedKey:n,wantKey:vt(t),storedCode:i,code:ze})}function Lo(){M(`This ${N()} look is already drawn from your confirmed drawing as it is now. Change the drawing or its corrections in Review, and Render draws it again. Nothing was charged.`,"ok"),sn()}let Mt=0,et=null;async function rn(){const e=++F;Mt++;const t=h.artifactScope||q,n=c.theme,o=vt(n),i=!I,a=I,s=v;r("renderBtn").disabled=!0,M("");const l=Date.now();if(a&&await on()){Lo(),r("renderBtn").disabled=!1,ce();return}const f=To();i||f.corner(),f.stage("standin"),r("rpHint").textContent="Drawn by our code from your confirmed drawing. Usually under half a minute.";let u=null;try{const d=await Y(h.wireframeUrl);let w=null,y="page",p=null;try{const{startDrawFree:S}=await import("./src/drawn-client.js?v=de04f7a694b2");u=S(d,h.labels,{theme:n,erases:h.erases,hi:!0,colours:Pe(n)}),{canvas:w,where:y,hi:p}=await u.promise}catch(S){console.warn("[render] the worker did not draw it, drawing it here:",S?.message||S)}if(!w){await new Promise(R=>requestAnimationFrame(()=>setTimeout(R,30)));const{drawFree:S,HI_SCALE:_}=await import("./src/drawn-client.js?v=de04f7a694b2");({canvas:w}=S(d,h.labels,{theme:n,erases:h.erases,colours:Pe(n)})),p=S(d,h.labels,{theme:n,erases:h.erases,scale:_,colours:Pe(n)}).canvas}if(e!==F||c.theme!==n)return;const b=await Ut("/api/draw",{floorId:j?null:g?.floor?.id,plan:await tn(),theme:n,jobId:Xn()}),k=It(),x=await new Promise((S,_)=>w.toBlob(R=>R?S(R):_(new Error("no image")),"image/png")),B=p?await new Promise(S=>p.toBlob(S,"image/webp",.92)):null;await _e(t,n,x,o,"drawn",ze,B),oe="",A=null,c=Z(L,n,K,yt(n)),re(),ne=i&&e===F,v=oo(w,p),I=!0,V.set(n,w),await me().then(ae),pe(),await ke(),$e("render_done",{seconds:Math.round((Date.now()-l)/1e3),engine:"ours",theme:n,where:y,covered:!!b?.covered,again:a}),M(`${N()} look drawn by our code from the lines of your confirmed drawing, with nothing added. It is kept under Renders.`,"ok"),Eo(w),e===F?ne?Co(e):C():ne=!1,k.then(()=>Qa(t,n,d)).catch(S=>console.warn("[render] the other look was not drawn:",S?.message||S))}catch(d){ne=!1,I=a,v=s,C(),$e("render_failed",{seconds:Math.round((Date.now()-l)/1e3),engine:"ours",gate:d?.actionable?d.code:null,reason:d?.actionable?null:d?.message}),d instanceof Vn&&d.actionable?Io(d):M(`The look could not be drawn: ${d.message}. Nothing was charged.`,"err")}finally{u?.cancel(),f.stop(),r("renderBtn").disabled=!1,ce()}}async function Qa(e,t,n){const o=Mt,i=t==="dark"?"light":"dark";if(j||!g?.floor?.id||Lt(Ct[i])<1)return;const a=vt(i),[s,l,f]=await Promise.all([He(e,i).catch(()=>null),Ke(e,i).catch(()=>null),jn(e,i).catch(()=>"")]);if(s&&l!=="drawn"||qn({cleared:l,storedKey:s,wantKey:a,storedCode:f,code:ze}))return;const{startDrawFree:u}=await import("./src/drawn-client.js?v=de04f7a694b2");et=i;try{const{canvas:d,hi:w}=await u(n,h.labels,{theme:i,erases:h.erases,hi:!0,colours:Pe(i)}).promise;if(o!==Mt)return;await Ut("/api/draw",{floorId:g.floor.id,plan:await tn(),theme:i,jobId:Xn()});const y=await new Promise((b,k)=>d.toBlob(x=>x?b(x):k(new Error("no image")),"image/png")),p=w?await new Promise(b=>w.toBlob(b,"image/webp",.92)):null;if(o!==Mt)return;await _e(e,i,y,a,"drawn",ze,p)}finally{et===i&&(et=null)}V.delete(i),await me().then(ae),pe(),c.theme===i?Se():/with nothing added/.test(r("renderNote").textContent)&&r("renderNote").append(` The ${i} look is ready too.`)}async function ys(){const e=++F,t=h.artifactScope||q,n=Vt(c),o=!I,i=v;let a=!1,s=!1;r("renderBtn").disabled=!0,M("");const l=To();o||l.corner();const f=Date.now();let u=null;try{const d=await Y(h.wireframeUrl);try{const{startDrawFree:T}=await import("./src/drawn-client.js?v=de04f7a694b2");u=T(d,h.labels,{theme:c.theme,erases:h.erases,colours:Pe(c.theme)})}catch(T){console.warn("[render] the early stand-in did not start:",T?.message||T)}o&&u&&u.promise.then(({canvas:T})=>{if(s||e!==F||u.look!==(c.theme==="dark"?"dark":"light"))return;const ve=document.createElement("canvas");ve.width=T.width,ve.height=T.height,ve.getContext("2d").drawImage(T,0,0),ve.isDraft=!0,v=ve,a=!0,l.draft(),M(`A draft of the ${N()} look, drawn by our code from your confirmed drawing while the image model draws the detailed render. Downloads open when it is done.`,""),C()}).catch(()=>{});const w=Vr(h.labels),y=Xr(h.labels),p=await ta(d,h.labels,{theme:c.theme,vars:{CARS:w,ROOMS:y},floorId:j?null:g?.floor?.id,holdRefund:!0,erases:h.erases},(T,ve)=>{e===F&&l.stage(T,ve)});s=!0,It(),A=null,ne=o&&!a&&_n(p).accepted;const b=i,k=I;v=kt(p.image);const{accepted:x,refused:B}=_n(p);x&&(oe="",await _e(t,c.theme,p.url,n,p.text?.overruled?"judge":null),await Va(t,c.theme,p.jobId),V.set(c.theme,v),await me().then(ae),pe(),await ke());const S=!x&&!p.registration.ok;S&&(v=b),de=S&&p.refused?.length?{source:p.source,refused:p.refused}:null;let _=!1;const R=S&&!va({shownBefore:k,storedKey:k?await He(t).catch(()=>null):null,wantKey:n});let U=null;try{const T=S&&!R&&e===F;T&&(l.stage("standin"),r("rpHint").textContent="The image model did not match your plan. Our code is drawing it from your drawing instead. Usually under half a minute."),U=T?await Ga(t,n,d,u):null}finally{U||(_=!!await p.claimRefund?.())}U&&(v=U.canvas),de&&(de.standIn=!!U),I=x||!!U||S&&k;const le=T=>T&&`${T.ok?"ok":T.why||"refused"}${Number.isFinite(T.aspectDev)?` out ${(T.aspectDev*100).toFixed(1)}%`:""}${Number.isFinite(T.recall)?` walls ${T.recall.toFixed(2)}`:""} ${T.seconds}s`,Pt=p.tries||[];$e("render_done",{seconds:Math.round((Date.now()-f)/1e3),attempts:p.attempts,accepted:x,refused:B,theme:c.theme,draft:a,stand_in:!!U,kept_own:R,try1:le(Pt[0]),try2:le(Pt[1]),try3:le(Pt[2])}),await da(t);for(const T of p.refused||[])try{await ca(t,T.attempt,await(await fetch(T.url)).blob())}catch{}p.refused?.length&&console.log("[render] refused attempts kept for this floor:",p.refused.map(T=>`#${T.attempt} aspectDev=${(T.aspectDev*100).toFixed(2)}% ${T.reason}`));const ur=p.attempts>1?` after ${p.attempts} attempts`:"";if(x)M(`${N()} render ready${ur}. Walls and text checked.`,"ok"),Eo(p.image);else if(U)M(`This ${N()} look is drawn by our code from the lines of your confirmed drawing, with nothing added. The image model's render added, moved or left out part of the building, so it was not kept. Your credit paid for this one, and it is kept under Renders. Render again tries the image model once more.`,"ok"),ln(),sn();else if(R)M(`The new ${N()} render added, moved or left out part of the building, so it was not kept${_?", and your credit was returned":""}. The render you had stays in use.`,"ok"),ln(),sn();else if(p.registration.ok)M(`⚠ There may be text drawn into this render${ho(p.text)}. Look at the preview. If you see no words, it is fine to use.`,"warn"),ni(p,t,n);else{const T=/^Outline not confirmed/.test(p.registration.reason||"")?" If our drawing still has dimension lines, a north arrow or a title outside the building, erase them in Review: the render leaves them out, so the outlines cannot match.":"";M(T?`The styled image was not kept${_?", and your credit was returned":""}. It did not line up with our drawing: the image model added, moved or left out part of the building. See where below. If our drawing still has lines outside the building, such as dimension lines or a title, erase them in Review. Otherwise press Render to try again, and if it keeps happening, tell us with Report a problem, under Something wrong with the image.`:`The styled image was not kept${_?", and your credit was returned":""}. ${p.registration.reason} Press Render to try again.`,"err"),ln(),ai()}e===F?x&&o&&!a?Co(e):(ne=!1,C()):ne=!1}catch(d){ne=!1,I=!1,a&&(v=i,C()),$e("render_failed",{seconds:Math.round((Date.now()-f)/1e3),gate:d?.actionable?d.code:null,reason:d?.actionable?null:d?.message}),d instanceof Vn&&d.actionable?Io(d):M(`Styling failed: ${d.message}`,"err")}finally{u?.cancel(),l.stop(),r("renderBtn").disabled=!1,ce()}}function Eo(e){const{regions:t}=sa(e);if(!t.length)return;const n=t.length,o=document.createElement("div");o.className="subtle",o.style.marginTop="6px",o.textContent=n===1?"One hatched area marks outdoor space. If it is a deck, porch or patio, leave it. ":`${n} hatched areas mark outdoor space. Leave any that are a deck, porch or patio. `,t.forEach((i,a)=>{const s=document.createElement("button");s.className="btn btn--quiet",s.style.marginLeft="6px",s.textContent=n===1?"Not outdoor, remove":`Remove #${a+1}`,s.onclick=()=>ei(i,s),o.append(s)}),r("renderNote").append(o)}function Za(e){const t=new Map;for(const o of e){const i=o.y.toFixed(5);t.has(i)||t.set(i,[]),t.get(i).push(o)}const n=[];for(const o of t.values()){o.sort((a,s)=>a.x-s.x);let i={...o[0]};for(const a of o.slice(1))a.x<=i.x+i.w+a.w*.1?(i.w=Math.max(i.x+i.w,a.x+a.w)-i.x,i.h=Math.max(i.h,a.h)):(n.push(i),i={...a});n.push(i)}return n}function ei(e,t){e.rects?.length&&(t.disabled=!0,t.textContent="Removing…",h.patches=[...h.patches||[],...Za(e.rects).map(n=>({...n,render:te}))],tt(),C(),t.textContent="Removed",ti())}function ti(){const e=an().length;if(!e)return;const t=document.createElement("div");t.className="subtle",t.style.marginTop="4px",t.innerHTML=`${e} area${e>1?"s":""} removed from this render. `;const n=document.createElement("button");n.className="btn btn--secondary btn--sm",n.textContent="Undo all",n.onclick=()=>{const o=an();h.patches=(h.patches||[]).filter(i=>!o.includes(i)),tt(),C(),n.remove()},t.append(n),r("renderNote").append(t)}const an=()=>(h.patches||[]).filter(e=>!e.render||e.render===te);function tt(){g&&ee.updateFloorPatches(g.project.id,g.floor.id,h.patches||[])}function Io(e){const t=r("renderNote"),n={not_signed_in:["Sign in to render. Everything else here works without an account.","Sign in"],no_credits:[null,null],daily_cap:["Rendering is paused until tomorrow. This is a daily limit, not a problem with your plan.",null]},[o,i]=n[e.code]||[e.message,null];if(e.code==="no_credits"&&(Fe=0,Ge()),!o||(M(o,"warn"),!i))return;const a=document.createElement("button");a.className="btn btn--secondary btn--sm",a.style.marginLeft="8px",a.textContent=i,a.dataset.needsAnswer="",a.onclick=()=>{La(),t.contains(a)&&a.remove()},t.append(a)}function ni(e,t,n){const o=r("renderNote"),i=document.createElement("button");i.className="btn btn--secondary btn--sm",i.style.marginLeft="8px",i.textContent="I checked. No text",i.dataset.needsAnswer="",i.onclick=async()=>{await _e(t,c.theme,e.url,n,"user"),oe="",pe(),await me().then(ae),ja=!0,I=!0,await ke(),ce("rendered"),o.textContent=`${N()} render in use. You confirmed there is no text in it.`,C()},o.append(i)}function oi(e,t){if(e.dataset.to===t||!e.dataset.to&&e.textContent===t)return;if(clearTimeout(e._swap),document.hidden||!e.offsetParent||matchMedia("(prefers-reduced-motion: reduce)").matches){e.classList.remove("is-out","is-in"),delete e.dataset.to,e.textContent=t;return}e.dataset.to=t,e.classList.add("is-out"),e._swap=setTimeout(()=>{e.textContent=t,delete e.dataset.to,e.classList.replace("is-out","is-in"),e.offsetWidth,e.classList.remove("is-in")},parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--d-micro"))||120)}function To(){const e=r("renderProgress"),t=Date.now();e.classList.remove("draft","corner"),e.classList.add("on");const n=setInterval(()=>{r("rpElapsed").textContent=`${Math.round((Date.now()-t)/1e3)}s`},250),o={strip:"Preparing our drawing",render:"Drawing your plan",rejected:"Refining the match to your plan",verified:"Checking it against your plan",standin:"Drawing your plan"},i={first:"Usually 20 to 40 seconds. You can leave this tab open.",later:"Getting the match closer. This one takes a little longer."};return clearTimeout(r("rpStage")._swap),r("rpStage").classList.remove("is-out","is-in"),delete r("rpStage").dataset.to,r("rpStage").textContent=o.strip,r("rpHint").textContent=i.first,r("rpAttempt").textContent="",{stage(a,s){const l=/attempt (\d+)/i.exec(s||""),f=l?Number(l[1]):0;oi(r("rpStage"),a==="render"&&f>1?o.rejected:o[a]||a),r("rpAttempt").textContent="",f>1&&(r("rpHint").textContent=i.later)},draft(){e.classList.add("draft","corner")},corner(){e.classList.add("corner")},stop(){clearInterval(n),e.classList.remove("on","draft","corner")}}}let $=null;function sn(){r("renderInfo").open=!0,r("renderInfo").classList.add("told")}function M(e,t=""){const n=r("renderNote");n.className=t,n.textContent=e}let de=null;function ln(){if(!de)return;const e=r("renderNote"),t=document.createElement("button");t.type="button",t.className="btn btn--secondary btn--sm",t.style.cssText="display:inline-block; margin-top:8px; margin-right:8px",t.textContent="See what was not kept",t.onclick=()=>ri().catch(()=>M("The refused image could not be shown.","warn")),e.append(document.createElement("br"),t)}function Mo(e,t,n){const o=e.naturalWidth||e.width,i=e.naturalHeight||e.height,a=document.createElement("canvas");a.width=o,a.height=i;const s=a.getContext("2d");s.drawImage(e,0,0,o,i);const l=Math.max(4,Math.round(o/300)),f=l*3,u=(d,w)=>{s.save(),s.lineWidth=l,s.strokeStyle=w?"#C2410C":"#D4A017",w&&s.setLineDash([l*3,l*2]),s.strokeRect(d.x*o-f,d.y*i-f,d.w*o+2*f,d.h*i+2*f),s.restore()};for(const d of t.added)u(d[n],!1);for(const d of t.missing)u(d[n],!0);return a.style.maxWidth="100%",a.style.maxHeight="100%",a.style.objectFit="contain",a}async function ri(){const e=aa(de?.refused);if(!e||!de.source)return;const t=u=>new Promise((d,w)=>{const y=new Image;y.onload=()=>d(y),y.onerror=w,y.src=u}),n=await t(e.url),o=de.source,i=o instanceof HTMLImageElement||o instanceof HTMLCanvasElement?o:await t(o),a=ra(oa(i,n)),s=(u,d,w)=>{const y=document.createElement("figure"),p=document.createElement("div");p.className="cmp-pic",p.append(u);const b=document.createElement("figcaption"),k=document.createElement("span"),x=document.createElement("b");x.textContent=d;const B=document.createElement("small");return B.textContent=w,k.append(x,B),b.append(k),y.append(p,b),y};r("refRow").replaceChildren(s(Mo(i,a,"drawing"),"Our drawing","What was sent to be styled"),s(Mo(n,a,"render"),"Styled image","Not kept: never stored or exported"));const l=de.refused.length;r("refCount").textContent=l>1?`The closest of ${l} attempts`:"";const f=[];a.added.length&&f.push("Gold: the styled image has something here that our drawing does not, often a closet, a counter or a wall the image model added."),a.missing.length&&f.push("Dashed: a wall of our drawing that the styled image left out."),f.length||f.push("No single place stood out: the whole outline differs, which is what lines left outside the building usually do."),r("refFoot").textContent=`${f.join(" ")} ${de.standIn?"Your credit paid for the look our code drew in its place.":"Your credit was returned."}`,r("refusedDlg").showModal()}r("refClose").onclick=()=>r("refusedDlg").close();function ai(){const e=r("renderNote"),t=document.createElement("a");t.className="btn btn--secondary btn--sm",t.style.cssText="display:inline-block; margin-top:8px",t.href=`review.html${location.search}#fix`,t.textContent="Fix the drawing in Review",e.append(document.createElement("br"),t)}{const e=r("renderInfo"),t=r("renderInfoDot"),n=[r("renderNote"),r("lookNote")],o=()=>{const i=n.filter(l=>!l.hidden&&l.textContent.trim()),a=i.some(l=>/\berr\b/.test(l.className)||l.querySelector("[data-needs-answer]")),s=i.some(l=>/\b(warn|err)\b/.test(l.className)||l.querySelector("button"));e.classList.toggle("news",s||a),a&&(e.open=!0),t.hidden=e.open||!s};for(const i of n)new MutationObserver(o).observe(i,{childList:!0,characterData:!0,subtree:!0,attributes:!0,attributeFilter:["class","hidden"]});e.addEventListener("toggle",()=>{e.open&&(t.hidden=!0)}),o()}async function C(){if(At(),!v||ne)return;const e=r("fontSel").value;if(await document.fonts.load(`600 20px "${e}"`),await document.fonts.load(`400 20px "${e}"`),ne)return;const t=Kr(c),n={companyName:r("bCompany").value.trim(),tagline:r("bTagline").value.trim(),font:e,canvasBg:c.background,labelInk:t.labelInk,footerInk:t.footerInk,disclaimerOn:r("discOn").checked,disclaimerText:r("discTxt").value||Fn,logo:xe||Qr(t.footerInk),houseStyle:ee.houseStyleOf(L)},o=r("labelsOn").checked,i=a=>({...a,...wt(a,a)});if(z={planImage:ro(),labels:o?h.labels.map(i):[],staircases:o?(h.staircases||[]).map(a=>a.position?{...a,position:{...a.position,...wt(a.position,a)}}:a):[],patches:an(),brand:n,freeMark:yo(),specs:r("specsOn").checked?h.specs:null,meta:{title:r("titleTxt").value||null},planTone:X},$=Re({...z,brand:{...z.brand,preview:!0},formatId:J}),!no){no=!0;const a=Be(v),s=(a?a.w:1)*v.width,l=(a?a.h:1)*v.height,f=s/l,u=f>1.15?"landscape":f<.87?"portrait":"square";if(u!==J){J=u;for(const d of r("fmtTabs").querySelectorAll("button[data-fmt]"))d.classList.toggle("active",d.dataset.fmt===J);return C()}}E(),pn(),_a(),si()}let P=[],se=null,cn=null,Ce=null,Le=null;const ii={aligned:"This render does not line up closely enough with your drawing for us to look for added details, so nothing is marked. Compare it with your plan yourself before you publish.",failed:"We could not compare this render with your drawing, so nothing is marked. Compare it with your plan yourself before you publish."};function dn(){r("fxSkip").hidden=!Le,bo(),Le&&(r("fxSkipWhy").textContent=ii[Le])}const $o=e=>`${e.x0.toFixed(3)},${e.y0.toFixed(3)}`,Ro=()=>{try{return new Set(JSON.parse(localStorage.getItem(cn)||"[]"))}catch{return new Set}},Bo=(e,t,n)=>({x0:Math.round(e.x0*t),y0:Math.round(e.y0*n),x1:Math.round(e.x1*t),y1:Math.round(e.y1*n)});function si(){const e=I&&v&&!v.isWireframe&&D&&!j;if(r("brushAny").hidden=!e,m&&m.of!==v&&ot(),!e){(P.length||se||Le)&&(P=[],se=null,Le=null,Ee(),dn());return}if(se===v)return;const t=se=v;Le=null,dn();const n=a=>{se===t&&(Le=a,P=[],Ee(),dn(),E())},o=c.theme,i=h.artifactScope||q;setTimeout(async()=>{if(se!==t)return;if(await Ke(i,o).catch(()=>null)==="drawn"){if(se!==t)return;P=[],Ee(),E();return}if(se!==t)return;const a=Ne();if(!a){n("failed");return}const s=(h.labels||[]).map(b=>({...wt(b,b),name:b.name}));let l;try{l=Sa({wire:D,render:t,T:a.T,theme:o,labels:s})}catch(b){console.warn("places to look:",b),n("failed");return}if(l.skipped){n("aligned");return}const f=await je(i,o).catch(()=>"")||await He(i,o).catch(()=>"")||"";if(cn=`pr.fxOk:${i}:${o}:${f}`,ci(),se!==t)return;const u=Ro(),d=l.marks.filter(b=>!u.has($o(b)));if(P=d,Ee(),E(),!d.length)return;const w=t.width,y=t.height;Ce=Jn(D,a.T,w,y);const p=t.getContext("2d",{willReadFrequently:!0}).getImageData(0,0,w,y).data;for(const b of d){if(se!==t)return;if(b.kind==="wall"){b.removable=!1,b.why="wall",Ee();continue}try{const k=Yn(new Uint8ClampedArray(p),w,y,Bo(b,w,y),Ce,o==="dark");b.removable=k.removable,b.why=k.why}catch{b.removable=!1,b.why="error"}Ee(),await new Promise(k=>setTimeout(k,0))}},250)}const li=e=>e.kind==="wall"?"Added wall":e.why==="door"?"Added door":"Added detail",Ao=e=>e?e.charAt(0)+e.slice(1).toLowerCase():"";function Do(e){const t=Ro();for(const n of e)t.add($o(n));try{localStorage.setItem(cn,JSON.stringify([...t]))}catch{}P=P.filter(n=>!e.includes(n)),Ee(),E()}function Ee(){const e=P.length;if(r("fxNote").hidden=!e,bo(),r("wrongTitle").textContent=e?"Something else wrong?":"Something wrong with the image?",r("sweepHandle").classList.toggle("marks-shown",e>0),!e)return;const t=[...new Set(P.map(l=>l.room).filter(Boolean))],n=t.length===1&&P.every(l=>l.room)?` · ${e===1?"in":"all in"} the ${Ao(t[0])}`:"";r("fxTitle").textContent=`${e===1?"1 place":`${e} places`} to check${n}`;const o=P.every(l=>l.removable),i=P.some(l=>l.kind==="wall"||l.why==="door"),a=r("fxAgain");a.hidden=o,a.className=`btn btn--sm ${i?"btn--primary":"btn--secondary"}`,a.innerHTML=r("rerenderBtn").innerHTML;const s=r("fxList");s.replaceChildren(),P.forEach((l,f)=>{const u=document.createElement("li"),d=document.createElement("span");d.className="fx-n",d.textContent=String(f+1);const w=document.createElement("span");if(w.className="fx-what",w.textContent=li(l),l.room){const k=document.createElement("span");k.className="fx-room",k.textContent=Ao(l.room),w.append(k)}const y=document.createElement("div");y.className="fx-acts";const p=document.createElement("button");if(p.type="button",p.className="btn btn--secondary btn--sm",p.textContent="Compare",p.onclick=()=>di(l),y.append(p),l.removable){const k=document.createElement("button");k.type="button",k.className="btn btn--secondary btn--sm",k.textContent="Remove",k.onclick=()=>hi(l,k),y.append(k)}if(l.removable===!1&&l.why!=="door"){const k=document.createElement("button");k.type="button",k.className="btn btn--secondary btn--sm",k.textContent="Remove by hand",k.onclick=()=>Fo(l),y.append(k)}const b=document.createElement("button");b.type="button",b.className="btn btn--secondary btn--sm fx-ok",b.textContent="✓",b.title="Looks right: my plan has this",b.setAttribute("aria-label",`Looks right: place ${f+1}`),b.onclick=()=>Do([l]),y.append(b),u.append(d,w,y),s.append(u)}),r("fxFoot").hidden=!P.some(l=>l.removable)}r("fxAgain").onclick=()=>r("rerenderBtn").click(),r("fxKeep").onclick=()=>Do([...P]);async function ci(){const e=h.artifactScope||q;r("fxUndoBtn").hidden=!(h.artifactScope&&await pa(e,c.theme).catch(()=>!1))}function No(e){const t=$?.planPlacement;if(!t)return null;const n=Q,o=(t.x+e.x0*t.w)*n,i=(t.x+e.x1*t.w)*n,a=(t.y+e.y0*t.h)*n,s=(t.y+e.y1*t.h)*n;return{cx:(o+i)/2,cy:(a+s)/2,r:Math.max(i-o,s-a)*.85,x1:i}}function Po(e){if(!P.length)return;const t=be(),n=getComputedStyle(document.documentElement).getPropertyValue("--fx-ring").trim()||"#E8A33A";e.save(),P.forEach((o,i)=>{const a=No(o);if(!a)return;const s=Math.max(a.r,10*t);e.strokeStyle=n,e.lineWidth=2.5*t,e.beginPath(),e.arc(a.cx,a.cy,s,0,Math.PI*2),e.stroke();const l=a.cx+s*.72,f=a.cy-s*.72,u=9*t;e.fillStyle=n,e.beginPath(),e.arc(l,f,u,0,Math.PI*2),e.fill(),e.fillStyle="#16181B",e.font=`700 ${12*t}px Archivo, system-ui, sans-serif`,e.textAlign="center",e.textBaseline="middle",e.fillText(String(i+1),l,f+.5*t)}),e.restore()}function di(e){const t=No(e);if(!t)return;const n=r("preview");ie(Math.min(100,(t.x1+12*be())/n.width*100)),E(),n.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}async function hi(e,t){const n=v;if(!n||!Ce)return;t.disabled=!0,t.textContent="Removing…";const o=h.artifactScope||q,i=c.theme,a=n.width,s=n.height,l=document.createElement("canvas");l.width=a,l.height=s;const f=l.getContext("2d",{willReadFrequently:!0});f.drawImage(n,0,0);const u=f.getImageData(0,0,a,s);Yn(u.data,a,s,Bo(e,a,s),Ce,i==="dark"),f.putImageData(u,0,0),await Ho(l,o,i)}async function Ho(e,t,n){const o=await new Promise(a=>e.toBlob(a,"image/jpeg",.95));await ma(t,n,o);const i=te;if(te=await je(t,n).catch(()=>""),i)for(const a of h.patches||[])a.render===i&&(a.render=te);tt(),V.delete(n),await me().then(ae),await ke(),await Se(),pe()}const ui=[.004,.0077,.013];function Fo(e){const t=v;if(!t)return;const n=t.width,o=t.height,i=document.createElement("canvas");i.width=n,i.height=o,m={of:t,W:n,H:o,ink:i,view:null,fit:null,at:null,painting:!1,filled:null,any:!1,refused:"",mode:mi(),box:null,shapes:[],past:[],next:[],refill:null,stroke:null,ptrs:new Map,pan:null,pinch:null,press:null,space:!1,busy:!1},e&&nt((e.x0+e.x1)/2*n,(e.y0+e.y1)/2*o,Math.max((e.y1-e.y0)*o,(e.x1-e.x0)*n*.66)*4.2),r("sweepHandle").classList.add("brush-off"),G(),E(),fi()}function fi(){let e=r("preview").getBoundingClientRect();const t=r("brushPickHint");if(!t.hidden){const o=t.getBoundingClientRect();o.height&&(e={top:Math.min(o.top,e.top),bottom:Math.max(o.bottom,e.bottom)})}const n=document.querySelector(".app-header")?.getBoundingClientRect().bottom||0;e.top>=n+8&&e.bottom<=innerHeight-80||scrollTo({top:scrollY+e.top-n-12,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}function nt(e,t,n){m.view=Oo(e,t,n)}function Oo(e,t,n){const o=r("preview"),i=o.width/o.height;let a=Math.max(n,.12*m.H),s=a*i;return s>m.W&&(s=m.W,a=s/i),a>m.H&&(a=m.H,s=a*i),{sx:Math.max(0,Math.min(m.W-s,e-s/2)),sy:Math.max(0,Math.min(m.H-a,t-a/2)),sw:s,sh:a}}const Wo=()=>(r("preview").clientWidth<600?.12:.22)*m.H;function ot(){m=null,r("brushBar").hidden=!0,r("brushPickHint").hidden=!0,r("preview").classList.remove("brushing","boxing","brush-pick","brush-look","brush-pan","brush-panning"),r("sweepHandle").classList.remove("brush-off"),E()}function G(){const e=m,t=!e.view,n=!!e.filled;r("brushPickHint").hidden=!t,r("brushPickSay").textContent=matchMedia("(pointer: coarse)").matches?"Tap the spot that should not be there":"Click the spot that should not be there",r("brushPickHow").textContent=matchMedia("(pointer: coarse)").matches?"Then mark it with a box or a brush. Two fingers zoom and move.":"Then mark it with a box or a brush. Scroll to zoom, hold the space bar or the middle button to move, Esc to leave.",r("brushBar").hidden=t,r("brushSay").textContent=t?matchMedia("(pointer: coarse)").matches?"Tap the spot to paint over":"Click the spot to paint over":n?"Filled from the floor around it":e.refused||(e.mode==="box"?"Drag a box over what should not be there":"Paint over what should not be there"),r("brushMode").hidden=t||n;for(const o of r("brushMode").children)o.setAttribute("aria-checked",String(o.dataset.mode===e.mode));r("brushSizeWrap").hidden=t||n||e.mode==="box",r("brushClear").hidden=t||n||!e.any,r("brushFill").hidden=t||n||!!e.onDrawing,r("brushAnyway").hidden=!e.onDrawing||n,r("brushFill").disabled=!e.any,r("brushUndo").hidden=!n&&!e.past.length,r("brushRedo").hidden=n||!(e.refill||e.next.length),r("brushKeep").hidden=!n,r("brushCancel").hidden=n,r("preview").classList.toggle("brush-pick",t),r("preview").classList.toggle("brushing",!t&&!n&&e.mode!=="box"),r("preview").classList.toggle("boxing",!t&&!n&&e.mode==="box"),r("preview").classList.toggle("brush-look",n),rt()}function rt(){const e=m,t=r("preview").classList;t.toggle("brush-pan",!!(e.view&&e.space)),t.toggle("brush-panning",!!e.pan),e.view&&!e.filled&&(t.toggle("brushing",e.mode!=="box"&&!e.space&&!e.pan),t.toggle("boxing",e.mode==="box"&&!e.space&&!e.pan))}function $t(e){m.shapes=e,m.any=e.length>0,m.refill=null,m.refused="",m.onDrawing=!1;const t=m.ink.getContext("2d");t.clearRect(0,0,m.W,m.H);for(const n of e)Uo(t,n)}function Uo(e,t){if(e.fillStyle=e.strokeStyle="#E8A33A",!t.pts){e.fillRect(t.x0,t.y0,t.x1-t.x0,t.y1-t.y0);return}e.lineWidth=t.r*2,e.lineCap="round",t.pts.forEach((n,o)=>{const i=t.pts[o-1]||n;e.beginPath(),e.moveTo(i.x,i.y),e.lineTo(n.x+.01,n.y),e.stroke()})}function jo(e){m.past.push(m.shapes),m.next=[],$t(e)}function hn(e){const t=m;if(!(!t||t.painting||t.busy)){if(e==="undo"&&t.filled){const n=t.filled;t.filled=null,t.onDrawing=!1,t.refused="",t.refill=n}else if(e==="undo"&&t.past.length)t.next.push(t.shapes),$t(t.past.pop());else if(e==="redo"&&t.refill)t.filled=t.refill,t.refill=null;else if(e==="redo"&&!t.filled&&t.next.length)t.past.push(t.shapes),$t(t.next.pop());else return;G(),E()}}function Ko(e,t=.5,n=.5){const o=m;if(!o||o.painting||o.busy)return;if(!o.view){if(e<=1)return;const a=r("preview"),s=(t*a.width-o.fit.ox)/o.fit.k,l=(n*a.height-o.fit.oy)/o.fit.k;nt(s,l,o.H),o.hover=null,t=Math.max(0,Math.min(1,(s-o.view.sx)/o.view.sw)),n=Math.max(0,Math.min(1,(l-o.view.sy)/o.view.sh))}const i=o.view.sh;o.view=Qn(o.view,e,t,n,o.W,o.H,.06*o.H),e<1&&o.view.sh>=i-.5&&!o.filled&&(o.view=null,o.at=null),G(),E()}const mi=()=>{try{return localStorage.getItem("pr.brushMode")==="brush"?"brush":"box"}catch{return"box"}};for(const e of r("brushMode").children)e.onclick=()=>{m.mode=e.dataset.mode,m.at=null,m.box=null,m.stroke=null,m.painting=!1;try{localStorage.setItem("pr.brushMode",m.mode)}catch{}G(),E()};function pi(){const e=r("preview"),t=un(e,$);e.width=t,e.height=Math.round($.height*(t/$.width));const n=e.getContext("2d"),o=m;if(n.imageSmoothingQuality="high",!o.view){const a=Math.min(e.width/o.W,e.height/o.H);if(o.fit={k:a,ox:(e.width-o.W*a)/2,oy:(e.height-o.H*a)/2},n.fillStyle=getComputedStyle(e).backgroundColor||"#fff",n.fillRect(0,0,e.width,e.height),n.drawImage(o.of,o.fit.ox,o.fit.oy,o.W*a,o.H*a),o.any&&(n.save(),n.globalAlpha=.5,n.drawImage(o.ink,o.fit.ox,o.fit.oy,o.W*a,o.H*a),n.restore()),o.hover){const s=Oo(o.hover.x,o.hover.y,Wo()),l=be(),f=o.fit.ox+s.sx*a,u=o.fit.oy+s.sy*a,d=s.sw*a,w=s.sh*a;n.save(),n.fillStyle="rgba(16, 18, 20, .28)",n.beginPath(),n.rect(0,0,e.width,e.height),n.rect(f,u,d,w),n.fill("evenodd"),n.lineWidth=2*l,n.strokeStyle=c.theme==="dark"?"#D1B678":"#211e19",n.strokeRect(f,u,d,w),n.restore()}return}Math.abs(o.view.sw/o.view.sh/(e.width/e.height)-1)>.01&&nt(o.view.sx+o.view.sw/2,o.view.sy+o.view.sh/2,o.view.sh);const i=o.view;if(n.drawImage(o.filled||o.of,i.sx,i.sy,i.sw,i.sh,0,0,e.width,e.height),!o.filled){if(n.save(),n.globalAlpha=.5,n.drawImage(o.ink,i.sx,i.sy,i.sw,i.sh,0,0,e.width,e.height),n.restore(),o.box){const a=e.width/i.sw,s=be(),l=Jo(o.box);n.fillStyle="rgba(232,163,58,.5)",n.fillRect((l.x0-i.sx)*a,(l.y0-i.sy)*a,(l.x1-l.x0)*a,(l.y1-l.y0)*a),n.lineWidth=1.5*s,n.strokeStyle="#E8A33A",n.strokeRect((l.x0-i.sx)*a,(l.y0-i.sy)*a,(l.x1-l.x0)*a,(l.y1-l.y0)*a)}if(o.at&&o.mode!=="box"){const a=e.width/i.sw,s=_o()*a,l=be(),f=(o.at.x-i.sx)*a,u=(o.at.y-i.sy)*a;n.lineWidth=1.5*l,n.strokeStyle="#16181B",n.beginPath(),n.arc(f,u,s,0,Math.PI*2),n.stroke(),n.lineWidth=l,n.strokeStyle="#fff",n.beginPath(),n.arc(f,u,s+1.5*l,0,Math.PI*2),n.stroke()}}}const _o=()=>Math.max(3,Math.round(ui[+r("brushSize").value-1]*m.H));function at(e){const t=r("preview"),n=t.getBoundingClientRect(),o=(e.clientX-n.left)*(t.width/n.width),i=(e.clientY-n.top)*(t.height/n.height),a=m.view;return a?{x:a.sx+o*(a.sw/t.width),y:a.sy+i*(a.sh/t.height)}:{x:(o-m.fit.ox)/m.fit.k,y:(i-m.fit.oy)/m.fit.k}}const zo=()=>{const e=m;if(e.painting=!1,e.box=null,e.stroke){e.stroke=null;const{refused:t,onDrawing:n,refill:o}=e;$t(e.shapes),Object.assign(e,{refused:t,onDrawing:n,refill:o})}};function qo(e){const t=m,n=t.stroke;Uo(t.ink.getContext("2d"),{r:n.r,pts:n.pts.length?[n.pts[n.pts.length-1],e]:[e]}),n.pts.push(e)}const it=e=>{const t=r("preview").getBoundingClientRect();return{x:(e.clientX-t.left)/t.width,y:(e.clientY-t.top)/t.height}},Yo=()=>{const[e,t]=[...m.ptrs.values()];return{x:(e.x+t.x)/2,y:(e.y+t.y)/2,d:Math.hypot((e.x-t.x)*r("preview").clientWidth,(e.y-t.y)*r("preview").clientHeight)}};r("preview").addEventListener("mousedown",e=>{m&&e.button===1&&e.preventDefault()}),r("preview").addEventListener("pointerdown",e=>{const t=m;if(!t||t.busy||e.button!==0&&e.button!==1)return;t.ptrs.set(e.pointerId,it(e));try{r("preview").setPointerCapture(e.pointerId)}catch{}if(t.ptrs.size===2){zo(),t.press=null,t.pan=null,t.view||(nt(t.W/2,t.H/2,t.H),t.hover=null),t.pinch=Yo(),G(),E();return}if(t.ptrs.size>2)return;if(t.view&&(e.button===1||t.space||t.filled)){t.pan={id:e.pointerId,...it(e)},t.at=null,rt(),E();return}if(e.button!==0)return;if(!t.view){t.press={id:e.pointerId,x:e.clientX,y:e.clientY,p:at(e)};return}const n=at(e);t.painting=!0,t.mode==="box"?t.box={a:n,b:n}:(t.stroke={r:_o(),pts:[]},qo(n)),E()});const Jo=e=>({x0:Math.min(e.a.x,e.b.x),y0:Math.min(e.a.y,e.b.y),x1:Math.max(e.a.x,e.b.x),y1:Math.max(e.a.y,e.b.y)});r("preview").addEventListener("pointermove",e=>{const t=m;if(t){if(t.ptrs.has(e.pointerId)&&t.ptrs.set(e.pointerId,it(e)),t.pinch&&t.ptrs.size===2){const n=t.pinch,o=t.pinch=Yo();t.view=Zn(Qn(t.view,n.d>0&&o.d>0?o.d/n.d:1,n.x,n.y,t.W,t.H,.06*t.H),o.x-n.x,o.y-n.y,t.W,t.H),E();return}if(!t.pinch){if(t.pan?.id===e.pointerId){const n=it(e);t.view=Zn(t.view,n.x-t.pan.x,n.y-t.pan.y,t.W,t.H),Object.assign(t.pan,n),E();return}if(!t.view){e.pointerType==="mouse"&&(t.hover=at(e),E());return}if(!t.filled){if(t.at=t.space?null:at(e),t.painting){const n=at(e);t.box?t.box.b=n:t.stroke&&qo(n)}E()}}}});for(const e of["pointerup","pointercancel"])r("preview").addEventListener(e,t=>{const n=m;if(!(!n||!n.ptrs.delete(t.pointerId))){if(n.pinch){n.ptrs.size||(n.pinch=null);return}if(n.pan?.id===t.pointerId){n.pan=null,rt();return}if(n.press?.id===t.pointerId){const o=n.press;n.press=null,e==="pointerup"&&!n.view&&(t.pointerType==="mouse"||Math.hypot(t.clientX-o.x,t.clientY-o.y)<14)&&(nt(o.p.x,o.p.y,Wo()),n.hover=null,G(),E());return}if(n.painting){if(e==="pointercancel")zo();else{const o=n.box?Jo(n.box):n.stroke;n.painting=!1,n.box=null,n.stroke=null,(o.pts||o.x1-o.x0>=3&&o.y1-o.y0>=3)&&jo([...n.shapes,o])}G(),E()}}});r("preview").addEventListener("pointerleave",()=>{m&&(m.over=!1),m&&!m.painting&&(m.at=null,m.hover=null,E())}),r("preview").addEventListener("pointerenter",()=>{m&&(m.over=!0)}),r("preview").addEventListener("wheel",e=>{if(!m||(e.preventDefault(),m.ptrs.size))return;const t=it(e);Ko(Ba(e.deltaY,e.deltaMode),t.x,t.y)},{passive:!1}),r("brushClear").onclick=()=>{m.any&&jo([]),G(),E()},r("brushCancel").onclick=()=>ot(),r("brushPickCancel").onclick=()=>ot(),r("brushAnyway").onclick=()=>Vo(!0),r("brushFill").onclick=()=>Vo(!1);async function Vo(e){const t=m;if(!t||!t.any)return;const n=Ne();if(!n||!D){t.refused="Your drawing is still loading. Fill again in a moment.",G(),E();return}const o=r(e?"brushAnyway":"brushFill"),i=o.textContent;o.disabled=!0,o.textContent="Filling…",t.busy=!0,await new Promise(p=>setTimeout(p,30));const{W:a,H:s}=t,l=t.ink.getContext("2d",{willReadFrequently:!0}).getImageData(0,0,a,s).data,f=new Uint8Array(a*s);for(let p=0;p<a*s;p++)f[p]=l[p*4+3]>0?1:0;const u=document.createElement("canvas");u.width=a,u.height=s;const d=u.getContext("2d",{willReadFrequently:!0});d.drawImage(t.of,0,0);const w=d.getImageData(0,0,a,s);let y;try{const p=Ce&&Ce.length===a*s?Ce:Jn(D,n.T,a,s);y=Ca(w.data,a,s,f,p,c.theme==="dark",{overDrawing:e})}catch{y={ok:!1,why:"error"}}if(o.textContent=i,o.disabled=!1,t.busy=!1,m===t){if(t.onDrawing=y.why==="on the drawing",t.onDrawing){t.refused="This is on your drawing. If your plan does not have it, take it out anyway.",G(),E();return}if(!y.ok){t.refused=y.why==="lines left under the brush"?"Cover the whole shape, then Fill again":y.why==="pattern"?"The pattern here cannot be carried on cleanly. Erase it on the drawing in Review, then render again.":"No clean floor nearby to copy from. Erase it on the drawing in Review, then render again.",G(),E();return}d.putImageData(w,0,0),t.filled=u,t.refill=null,t.at=null,G(),E()}}r("brushUndo").onclick=()=>hn("undo"),r("brushRedo").onclick=()=>hn("redo"),r("brushKeep").onclick=async()=>{const e=m;if(e?.filled){r("brushKeep").disabled=!0,r("brushKeep").textContent="Saving…";try{await Ho(e.filled,h.artifactScope||q,c.theme)}finally{r("brushKeep").disabled=!1,r("brushKeep").textContent="Keep it"}m===e&&ot()}},r("brushAnyBtn").onclick=()=>Fo(null);for(const e of["keydown","keyup"])window.addEventListener(e,t=>{const n=m;if(!n||Da(t.target))return;if(t.key===" "){if(e==="keyup"?!n.space:!(n.over??r("preview").matches(":hover")))return;t.preventDefault();const i=e==="keydown";n.space!==i&&!n.painting&&(n.space=i,n.at=null,rt(),E());return}if(e==="keyup")return;const o=Aa(t);o&&(t.preventDefault(),o==="leave"?ot():o==="in"||o==="out"?Ko(o==="in"?1.5:1/1.5):hn(o))});window.addEventListener("blur",()=>{m?.space&&(m.space=!1,rt())}),r("fxUndoBtn").onclick=async()=>{const e=h.artifactScope||q,t=te;if(await wa(e,c.theme)){if(te=await je(e,c.theme).catch(()=>""),t)for(const n of h.patches||[])n.render===t&&(n.render=te);tt(),V.delete(c.theme),await Se(),pe()}};function un(e,t){const n=e.clientWidth;return n?Math.max(1,Math.min(t.width,Math.round(n*(window.devicePixelRatio||1)))):Math.min(t.width,980)}const Xo=[];function fn(e,t,n,o){let i=t;for(let a=0;i.width>n*2&&i.height>o*2;a++){const s=Xo[a]||(Xo[a]=document.createElement("canvas")),l=Math.ceil(i.width/2),f=Math.ceil(i.height/2);(s.width!==l||s.height!==f)&&(s.width=l,s.height=f);const u=s.getContext("2d");u.imageSmoothingQuality="high",u.clearRect(0,0,l,f),u.drawImage(i,0,0,l,f),i=s}e.imageSmoothingQuality="high",e.drawImage(i,0,0,n,o)}const be=()=>{const e=r("preview");return e.clientWidth?e.width/e.clientWidth:1};let mn=!1;function E(){if(!$)return;if(m)return pi();const e=r("preview");e.parentElement.style.setProperty("--shape",($.width/$.height).toFixed(4));const t=un(e,$),n=t/$.width;e.width=t,e.height=Math.round($.height*n);const o=e.getContext("2d");Q=n;const i=I&&W>0&&!r("sweepHandle").hidden;if(i&&A?.stamp===Je()){Ve(W);const a=Math.round(W/100*e.width);o.save(),o.beginPath(),o.rect(a,0,e.width-a,e.height),o.clip(),Zo(o),H&&tr(o),Po(o),o.restore();return}fn(o,$,e.width,e.height),Zo(o),H&&tr(o),Po(o),i&&!mn&&(mn=!0,xt().then(a=>{A=a,a||ie(0)}).catch(()=>{A=null,ie(0)}).finally(()=>{mn=!1,E()}))}let Go=0;new ResizeObserver(()=>{const e=r("preview");if(!(!$||!e.clientWidth||e.clientWidth===Go))if(Go=e.clientWidth,O){const t=un(e,$);e.width=t,e.height=Math.round($.height*(t/$.width)),Ve(W)}else E()}).observe(r("preview"));let Q=1,H=null,he=null;const st=()=>r("labelsOn").checked&&!!$?.labelBoxes,ye=e=>e==null?null:h.labels.find(t=>t.id===e)||null,Oe=()=>Vt(c),Qo=e=>I&&e.checkedFor===Oe(),wi=()=>h.labels.filter(e=>!Qo(e));function Ie(e){if(!I)return;const t=ye(e);if(!t){We();return}Kt(t),t.checkedFor=Oe(),t.frame=Wt,We(),pn()}let lt=null,ct=null;function Zo(e){if(!st())return;const t=I&&ct===Oe();e.save();const n=be();e.strokeStyle="rgba(194,87,31,.9)",e.lineWidth=1.5*n,e.setLineDash([4*n,3*n]);for(const o of $.labelBoxes){if(o.id===H)continue;const i=ye(o.id);(o.id===lt||t&&i&&!Qo(i))&&e.strokeRect(o.x*Q,o.y*Q,o.w*Q,o.h*Q)}e.restore()}const er=matchMedia("(pointer: coarse)").matches,gi=er?"Tap a label to move or resize it.":"Click a label to move or resize it. Arrow keys nudge the selected one.",bi=er?"Tap each label to check it on the render, and drag any that covers something.":"Click each label to check it on the render, and drag any that covers something. Arrow keys nudge the selected one.";function pn(){const e=r("labelCheck");if(!e)return;const t=st();if(r("labelHint").textContent=t&&I?bi:gi,!t||!I){e.replaceChildren(),e.classList.remove("done");return}const n=wi().length,o=h.labels.length;if(!n&&ct&&(ct=null,E()),n===o){e.replaceChildren(),e.classList.remove("done");return}if(!n)e.textContent=`All ${o} label${o===1?"":"s"} checked on this render.`;else{const i=ct===Oe(),a=document.createElement("button");a.type="button",a.className="btn btn--link",a.id="showUnchecked",a.textContent=i?"Hide them":"Show them",a.setAttribute("aria-pressed",String(i)),a.addEventListener("click",()=>{ct=i?null:Oe(),E(),pn()}),e.replaceChildren(`${n} of ${o} not checked yet. `,a)}e.classList.toggle("done",n===0)}function tr(e){const t=$.labelBoxes.find(o=>o.id===H);if(!t)return;e.save();const n=be();e.strokeStyle="#c2571f",e.lineWidth=2*n,e.setLineDash([6*n,4*n]),e.strokeRect(t.x*Q,t.y*Q,t.w*Q,t.h*Q),e.restore()}function wn(e){const t=r("preview"),n=t.getBoundingClientRect();return{x:(e.clientX-n.left)*(t.width/n.width)/Q,y:(e.clientY-n.top)*(t.height/n.height)/Q}}function Te(e){return ye(e)||(h.staircases||[]).find(t=>t.id===e)||null}const nr=e=>e&&e.position?e.position:e;function or(e){return[...$.labelBoxes].reverse().find(t=>e.x>=t.x&&e.x<=t.x+t.w&&e.y>=t.y&&e.y<=t.y+t.h)}r("preview").addEventListener("pointermove",e=>{if(m||!st())return;if(he){const n=wn(e),o=$.planPlacement,i=Te(he.id),a=nr(i);if(!a)return;Kt(i);const s=Pa({x:(n.x-he.dx-o.x)/o.w,y:(n.y-he.dy-o.y)/o.h});a.x=Math.min(1,Math.max(0,s.x)),a.y=Math.min(1,Math.max(0,s.y)),C();return}const t=or(wn(e));r("preview").classList.toggle("grabbable",!!t),(t?.id??null)!==lt&&(lt=t?.id??null,E())}),r("preview").addEventListener("pointerleave",()=>{m||lt==null||he||(lt=null,E())}),r("preview").addEventListener("pointerdown",e=>{if(m||!st())return;const t=wn(e),n=or(t);if(gn(n?n.id:null),!n)return;const o=$.planPlacement,i=Te(n.id),a=nr(i);if(!a)return;const s=wt(a,i);he={id:n.id,dx:t.x-(o.x+s.x*o.w),dy:t.y-(o.y+s.y*o.h)},r("preview").setPointerCapture(e.pointerId),r("preview").classList.add("grabbing")}),r("preview").addEventListener("pointerup",()=>{if(m||!he)return;const{id:e}=he;he=null,r("preview").classList.remove("grabbing"),Ie(e),C()}),window.addEventListener("keydown",e=>{if(m||!H||!st()||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||""))return;const t=(e.shiftKey?5:1)/1e3,n={ArrowLeft:[-t,0],ArrowRight:[t,0],ArrowUp:[0,-t],ArrowDown:[0,t]}[e.key];if(!n)return;e.preventDefault();const o=ye(H);Kt(o),o.x=Math.min(1,Math.max(0,o.x+n[0])),o.y=Math.min(1,Math.max(0,o.y+n[1])),Ie(o.id),C()});const Me=e=>!!(e&&e.position);function gn(e){H=e;const t=e?Te(e):null;if(r("labelTool").classList.toggle("open",!!t),!t){C();return}const n=Me(t);r("labelToolHead").textContent=n?"Stair direction":t.kind==="equipment"?"Equipment":"Room label",r("labelToolName").textContent=n?t.direction==="down"?"DN":t.direction==="up"?"UP":"Arrow only":(t.name||"").toUpperCase(),r("labelReset").hidden=n,r("labelHide").hidden=n,r("labelSizeAuto").textContent=n?"Default size":"Match the others",Rt(t),C()}let rr=null,bn=null;function yi(){const e=r("fontSel")?.value||"Inter",t=e+"|"+(h.labels||[]).map(o=>`${o.id}:${o.size??""}:${o.hidden?1:0}:${o.fitWidth??""}:${o.name||""}`).join("|");if(t===rr)return bn;const n=document.createElement("canvas").getContext("2d");return bn=Cr(h.labels||[],{scale:1,planW:Er,fontFamily:e,measure:(o,i,a)=>(n.font=`${a} ${i}px "${e}", sans-serif`,n.measureText(o).width)}),rr=t,bn}function dt(e){const t=Ir(v?.width,v?.height,e);return t?Math.ceil(t):e?8:14}function ar(e){if(Me(e))return Math.min(44,Math.max(dt(!0),e.size??Mr));const t=e.kind==="equipment",n=dt(t||e.small&&e.size!=null),o=44,i=e.size??yi().get(e.id)?.size??(t?15:26),a=e.size==null?Tr(v?.width,v?.height,J,t):0;return Math.min(o,Math.max(a||n,i))}function Rt(e){lr(e);const t=e.size==null,n=e.kind==="equipment"||Me(e),o=r("labelSize");o.min=dt(!0);const i=ar(e);o.value=i,r("labelSizeVal").textContent=t?Me(e)?`default, ${Math.round(i)}`:`matching the others, ${Math.round(i)}`:String(Math.round(i));const a=dt(!1),s=!t&&!n&&i<a,l=r("labelSizeNote");l.hidden=!s||Me(e),l.hidden||(l.innerHTML=`Smaller than a room name usually prints on this plan (${Math.round(a)}). Use it for a room too small for its name, such as a pantry or a closet: it reads small on a phone and in print.`)}function ir(e){const t=Te(H);if(!t)return;const n=r("labelSize");t.size=Math.min(Number(n.max),Math.max(Number(n.min),e)),t.kind!=="equipment"&&!Me(t)&&t.size<dt(!1)?t.small=!0:delete t.small,Rt(t),Ie(t.id),C()}r("labelSize").addEventListener("input",()=>ir(Number(r("labelSize").value)));const sr=e=>{const t=Te(H);t&&ir(Math.round(ar(t))+e)};r("labelSizeDown").onclick=()=>sr(-1),r("labelSizeUp").onclick=()=>sr(1);function lr(e){const t=!!e&&!Me(e)&&e.kind!=="equipment";if(r("labelTurn").hidden=r("labelTurnLbl").hidden=!t,!t)return;const n=e.turn===!0?"up":e.turn===!1?"across":"auto";for(const o of r("labelTurn").querySelectorAll("button[data-turn]"))o.setAttribute("aria-pressed",String(o.dataset.turn===n)),o.classList.toggle("on",o.dataset.turn===n)}r("labelTurn").addEventListener("click",e=>{const t=e.target.closest("button[data-turn]"),n=ye(H);!t||!n||(t.dataset.turn==="up"?n.turn=!0:t.dataset.turn==="across"?n.turn=!1:delete n.turn,lr(n),Ie(n.id),We(),C())}),r("labelSizeAuto").onclick=()=>{const e=Te(H);e&&(e.size=null,delete e.small,Rt(e),Ie(e.id),C())},r("labelHide").onclick=()=>{const e=ye(H);e&&(e.hidden=!0,We(),gn(null),yn())};function yn(){const e=r("hiddenLabels");if(!e)return;const t=(h.labels||[]).filter(n=>n.hidden&&(n.name||n.dim));if(e.hidden=t.length===0,!!t.length){e.innerHTML=`${t.length} not printed: `+t.map(n=>`<button class="linkbtn" data-back="${n.id}">${(n.name?n.name.toUpperCase():n.dim).replace(/</g,"&lt;")}</button>`).join(", ")+". Click one to bring it back.";for(const n of e.querySelectorAll("[data-back]"))n.onclick=()=>{const o=ye(n.dataset.back);o&&(o.hidden=!1,We(),yn(),C())}}}r("labelReset").onclick=()=>{const e=ye(H);!e||!e.anchor0||(e.x=e.anchor0.x,e.y=e.anchor0.y,e.frame=Wt,Ie(e.id),C())},r("labelDone").onclick=()=>{H&&Ie(H),gn(null)};function We(){g&&ee.updateFloorLabelGeometry(g.project.id,g.floor.id,h.labels,h.staircases)}const vn=()=>{r("bSaved").textContent="Saved to brand kit",clearTimeout(vn.t),vn.t=setTimeout(()=>{r("bSaved").textContent=""},2200)};function Bt(e){L&&(Object.assign(L,e),ee.saveKit(L),vn())}r("bCompany").addEventListener("input",C),r("bTagline").addEventListener("input",C),r("fontSel").addEventListener("change",()=>pt({font:r("fontSel").value===L?.font?null:r("fontSel").value})),r("bCompany").addEventListener("change",()=>Bt({companyName:r("bCompany").value.trim()})),r("bTagline").addEventListener("change",()=>Bt({tagline:r("bTagline").value.trim()}));function kn(e){r("bLogoPreview").hidden=!e,r("bLogoClear").hidden=!e,e&&(r("bLogoPreview").src=e)}r("bLogo").addEventListener("change",()=>{const e=r("bLogo").files[0];if(!e)return;const t=new FileReader;t.onload=async()=>{xe=await Y(t.result).catch(()=>null),kn(t.result),Bt({logoDataUrl:t.result}),C()},t.readAsDataURL(e)}),r("bLogoClear").addEventListener("click",()=>{xe=null,r("bLogo").value="",kn(null),Bt({logoDataUrl:null}),C()}),L&&(r("bCompany").value=L.companyName||"",r("bTagline").value=L.tagline||"",kn(L.logoDataUrl||null),r("kitScope").textContent=`Applies to every plan using “${L.name}”`,r("sumKit").textContent=L.name,r("editKit").href=`brandkits.html?kit=${encodeURIComponent(L.id)}`);let xn=!1,Sn=!1;try{Sn=!!localStorage.getItem(`pr.brandLater:${L?.id}`)}catch{}function Cn(){const e=!r("bCompany").value.trim()&&!xe,t=eo==="preview"&&!j&&!!L&&(xn||e&&!Sn);t&&(xn=!0),r("brandHint").hidden=!t,t&&(r("brandHintSays").textContent=e?"Put your name on it?":"On your image, and kept for every plan",r("bhLogo").textContent=xe?"Change the logo":"Add your logo",r("bhLater").textContent=e?"Not now":"Done",document.activeElement!==r("bhCompany")&&(r("bhCompany").value=r("bCompany").value))}r("bhCompany").addEventListener("input",()=>{r("bCompany").value=r("bhCompany").value,r("bCompany").dispatchEvent(new Event("input",{bubbles:!0}))}),r("bhCompany").addEventListener("change",()=>r("bCompany").dispatchEvent(new Event("change",{bubbles:!0}))),r("bhLogo").onclick=()=>r("bLogo").click(),r("bhLater").onclick=()=>{xn=!1,Sn=!0;try{localStorage.setItem(`pr.brandLater:${L?.id}`,"1")}catch{}Cn()};function At(){Cn();const e=i=>`<span class="sw-dot" style="background:${/^#[0-9a-f]{6}$/i.test(i)?i:"transparent"}"></span>`,t=r("monoOn").checked,n=ue(c.theme,c.plan)?.name||"";r("sumColours").innerHTML=t?`${e(r("hMono").value)}tinted in one colour`:`${e(r("hBg").value)}${e(r("hWalls").value)}${n?` ${n}`:""}`,r("sumFont").textContent=r("fontSel").value;const o=r("bCompany").value.trim()||(xe?"logo":"no name");if(r("sumFooter").innerHTML="",r("sumFooter").append(o),!r("discOn").checked){const i=document.createElement("span");i.className="flag",i.textContent=" · disclaimer off",r("sumFooter").append(i)}}r("brandPanel").addEventListener("input",At),r("brandPanel").addEventListener("change",At);for(const e of["labelsOn","specsOn","fontSel","titleTxt","discOn","discTxt"])r(e).addEventListener("input",C);g&&(r("specsOn").checked=!g.floor.specsHidden,r("specsOn").addEventListener("change",()=>{ee.setFloorSpecsHidden(g.project.id,g.floor.id,!r("specsOn").checked)})),r("fmtTabs").addEventListener("click",e=>{const t=e.target.closest("button[data-fmt]");if(!t||t.dataset.fmt===J)return;J=t.dataset.fmt;for(const o of r("fmtTabs").querySelectorAll("button[data-fmt]"))o.classList.toggle("active",o===t);const n=H&&Te(H);n&&Rt(n),Bn(()=>Promise.resolve(C()).then(()=>Nr(r("preview")),()=>{}))}),Rn(r("fmtTabs")),Rn(r("themeSeg"));const Ln=e=>String(e||"").replace(/[\\/:*?"<>|]/g," ").replace(/\s+/g," ").trim(),vi=e=>e.charAt(0).toUpperCase()+e.slice(1);function Dt(e,t){const n=Ln(g?.project?.name||h?.meta?.title)||"Floor plan",o=e.map(Ln).filter(Boolean).join(" - ");return`${n}${o?` (${o})`:""}.${t}`}const cr=()=>Ln(g?.floor?.name||"").trim();!r("titleTxt").value.trim()&&g&&(r("titleTxt").value=kr(g.project,g.floor)),g&&r("titleTxt").addEventListener("change",()=>{ee.setFloorTitle(g.project.id,g.floor.id,r("titleTxt").value)});const En=()=>[N(),cr()].filter(Boolean).join(" ");async function ht(e,t){const n=await e,o=document.createElement("a");o.href=URL.createObjectURL(n),o.download=t,o.click(),URL.revokeObjectURL(o.href),$e("download",{ext:String(t).split(".").pop(),format:J})}const dr=e=>Dt([En(),vi(J)],e),Nt=async()=>!oe||In({title:"Download the older render?",body:[`This render is from before your latest changes. ${r("behindWhy").textContent}`,"To get the current one, choose Render again first."],confirm:"Download anyway",danger:!0}),hr=()=>z?Re({...z,formatId:J}):null;r("dlPng").onclick=async()=>{if(!await Nt())return;const e=hr();e&&ht(Ft(e),dr("png"))},r("dlJpg").onclick=async()=>{if(!await Nt())return;const e=hr();e&&ht(xr(e),dr("jpg"))},r("dlPdf").onclick=async()=>{if(!z||!await Nt())return;const e=Re({...z,formatId:"portrait"});ht(Dr(e),Dt([En(),"Letter"],"pdf"))},r("dlBare").onclick=async()=>{if(!v||!await Nt())return;const e=r("dlBare");e.disabled=!0;try{const t=Re({...z,formatId:"fit",bare:!0});await ht(Ft(t),Dt([En(),"No Branding"],"png"))}finally{e.disabled=!1}},r("dlWire").onclick=async()=>{if(!h.wireframeUrl)return;const e=r("dlWire");e.disabled=!0;try{const t=await Y(h.wireframeUrl),n=ut(t,h.erases),o=n.naturalWidth||n.width,i=n.naturalHeight||n.height,a=Be(n)||{x:0,y:0,w:1,h:1},s=a.x*o,l=a.y*i,f=a.w*o,u=a.h*i,d=document.createElement("canvas");d.width=Math.round(f*4),d.height=Math.round(u*4);const w=d.getContext("2d");w.fillStyle="#ffffff",w.fillRect(0,0,d.width,d.height),w.imageSmoothingEnabled=!1,w.drawImage(n,s,l,f,u,0,0,d.width,d.height);const y={font:r("fontSel").value,labelInk:"#000000",houseStyle:ee.houseStyleOf(L)},p=(h.labels||[]).filter(x=>x.anchor0&&(Math.abs(x.x-x.anchor0.x)>.002||Math.abs(x.y-x.anchor0.y)>.002)).length,{printed:b,keptFromTracing:k}=Rr(w,a,h.labels||[],y,Sr,$r(),$n,Ar(n),Oa(n),Lr);r("wireNote").textContent=Br(b,k)+(p?` ${p} label${p>1?"s are":" is"} where you moved ${p>1?"them":"it"}.`:" None have been moved from where our drawing put them."),await ht(Ft(d),Dt([["Wireframe",cr()].filter(Boolean).join(" ")],"png"))}catch(t){console.error("wireframe download failed:",t),r("wireNote").textContent="The wireframe could not be prepared. Nothing was downloaded, and nothing on this floor has changed."}finally{e.disabled=!1}};const ki=!1;if(r("wireBlock").hidden=!ki,h.wireframeUrl||(r("dlWire").disabled=!0,r("dlWire").title="Available once this floor has a plan uploaded and reviewed."),r("discTxt").placeholder=Fn,!j&&h?.artifactScope){const e={light:!!await fe(h.artifactScope,ft("light")),dark:!!await fe(h.artifactScope,ft("dark"))},t=e.light!==e.dark?e.light?"light":"dark":null;t&&t!==c.theme&&(c=Z(L,t,K))}{const e=new URLSearchParams(location.search).get("look");(e==="dark"||e==="light")&&e!==c.theme&&(c=Z(L,e,K))}Mn(g?.floor?.id,c.theme),re(),Ye(),yn(),await me(),ae(),await document.fonts.ready,Se();try{const e=sessionStorage.getItem("pr.justConfirmed");e!==null&&(sessionStorage.removeItem("pr.justConfirmed"),Ma(`Confirmed${e&&e!=="an unidentified user"?` by ${e}`:""}. Your sign-off is on the verification report.`,"ok"))}catch{}
+</script>
+</body>
+</html>
