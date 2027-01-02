@@ -1,0 +1,1 @@
+export function creditSentence({covered:s=!1,left:r=null,neverBought:t=!1}={}){const e=t?"free credit":"credit";return s?"This plan's credit covers it.":r===0?"Your account has no credits left.":r===1?`Uses your last ${e}.`:r>1?`Uses 1 of your ${r} ${e}s.`:"Uses 1 credit."}
